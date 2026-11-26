@@ -2,7 +2,7 @@ import { initCatalogue } from './components/catalogue.js';
 import { initCartDrawer } from './components/cartDrawer.js';
 import { initEnquiryModal } from './components/enquiryModal.js';
 import { initNavigation } from './components/navigation.js';
-import { initWhatsappFloat } from './components/whatsappFloat.js';
+import { initConciergeWidget } from './components/conciergeWidget.js';
 
 /**
  * Application bootstrap — Maison Gabrielle Jewellery.
@@ -13,6 +13,7 @@ function bootstrap() {
   let cartDrawer;
   let navigation;
   let enquiryModal;
+  let conciergeWidget;
 
   function syncOverlays() {
     const cartOpen = cartDrawer?.isOpen() ?? false;
@@ -48,6 +49,10 @@ function bootstrap() {
     hasActiveOverlay
   });
 
+  conciergeWidget = initConciergeWidget({
+    onOpenEnquiry: (subject) => enquiryModal.open(subject)
+  });
+
   drawerBackdrop?.addEventListener('click', () => {
     cartDrawer.close();
     navigation.closeMobileNav(false);
@@ -58,10 +63,10 @@ function bootstrap() {
     if (navigation.isMobileNavOpen()) navigation.closeMobileNav(true);
     if (cartDrawer.isOpen()) cartDrawer.close();
     if (enquiryModal.isOpen()) enquiryModal.close();
+    if (conciergeWidget.isOpen()) conciergeWidget.close();
   });
 
   initCatalogue();
-  initWhatsappFloat();
 }
 
 if (document.readyState === 'loading') {

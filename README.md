@@ -28,7 +28,8 @@ maison-gabrielle-jewellery/
         ├── data/
         │   ├── products.js           # Collection catalogue data
         │   ├── inspirations.js       # High-jewellery inspiration gallery data
-        │   └── spectrum.js           # Coloured diamond spectrum data
+        │   ├── spectrum.js           # Coloured diamond spectrum data
+        │   └── concierge.js          # Private Concierge sample prompts & replies
         ├── state/
         │   └── store.js              # Cart & variant selection state + localStorage sync
         ├── utils/
@@ -40,7 +41,7 @@ maison-gabrielle-jewellery/
             ├── enquiryModal.js       # Private concierge modal (Email & WhatsApp)
             ├── navigation.js         # Mobile nav drawer & scroll-aware sticky header
             ├── toast.js              # Transient toast notifications
-            └── whatsappFloat.js      # Mobile floating WhatsApp compact-collapse behavior
+            └── conciergeWidget.js    # Private Concierge launcher, sample chatbot & WhatsApp switcher
 ```
 
 ## Local Development

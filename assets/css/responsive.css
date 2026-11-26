@@ -65,30 +65,17 @@
 }
 
 @media (max-width: 768px) {
-  .whatsapp-float {
+  .concierge-launcher {
     right: 16px;
-    bottom: 18px;
-    padding: 13px 20px;
-    transition:
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      padding 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      gap 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color var(--transition),
-      box-shadow var(--transition);
+    padding: 12px 18px;
+    font-size: 0.74rem;
   }
 
-  .whatsapp-float.is-compact {
-    padding: 14px;
-    gap: 0;
-  }
-
-  .whatsapp-float.is-compact span {
-    max-width: 0;
-    opacity: 0;
-  }
-
-  .whatsapp-float.is-compact svg {
-    transform: rotate(360deg);
+  .concierge-widget {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    height: min(500px, calc(100dvh - 24px));
   }
 }
 

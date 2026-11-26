@@ -1,0 +1,58 @@
+# Maison Gabrielle Jewellery
+
+Static editorial storefront and private concierge website for **Maison Gabrielle Jewellery** — rare gems, natural-diamond fine jewellery, bespoke commissions, and international jewellery consultancy.
+
+## Project Structure
+
+```text
+maison-gabrielle-jewellery/
+├── index.html                        # Semantic HTML markup only
+├── README.md                         # Project documentation
+├── .gitignore                        # Ignored OS / editor artifacts
+└── assets/
+    ├── css/
+    │   ├── main.css                  # Stylesheet entrypoint (imports layers in order)
+    │   ├── tokens.css                # Design tokens (colors, typography, spacing)
+    │   ├── base.css                  # Reset, typography helpers, containers, buttons
+    │   ├── layout.css                # Header, brand bar, desktop & mobile nav, footer
+    │   ├── sections.css              # Hero, Approach, Shop, Inspiration, Spectrum, Bespoke, Contact
+    │   ├── components.css            # Cart drawer, Enquiry modal, Toast, Floating WhatsApp
+    │   └── responsive.css            # Media queries & mobile breakpoints
+    ├── images/
+    │   ├── brand-gem-badge.svg       # Header brand pink diamond emblem (also favicon)
+    │   └── holstenson-pink.svg       # Bespoke "The Holstenson Pink" artwork
+    └── js/
+        ├── main.js                   # Application bootstrap & overlay coordination
+        ├── config/
+        │   └── site.js               # Brand, contact, currency, breakpoints, timings
+        ├── data/
+        │   ├── products.js           # Collection catalogue data
+        │   ├── inspirations.js       # High-jewellery inspiration gallery data
+        │   └── spectrum.js           # Coloured diamond spectrum data
+        ├── state/
+        │   └── store.js              # Cart & variant selection state + localStorage sync
+        ├── utils/
+        │   ├── format.js             # AED currency formatting
+        │   └── artwork.js            # SVG vector artwork generators
+        └── components/
+            ├── catalogue.js          # Collection, Inspiration & Spectrum renderers + interactions
+            ├── cartDrawer.js         # Slide-over shopping cart drawer
+            ├── enquiryModal.js       # Private concierge modal (Email & WhatsApp)
+            ├── navigation.js         # Mobile nav drawer & scroll-aware sticky header
+            ├── toast.js              # Transient toast notifications
+            └── whatsappFloat.js      # Mobile floating WhatsApp compact-collapse behavior
+```
+
+## Local Development
+
+Because the JavaScript uses native ES Modules (`<script type="module">`), serve the directory over HTTP rather than opening `index.html` directly via `file://`:
+
+```bash
+# Using Python
+python -m http.server 8000
+
+# Or using Node.js
+npx serve .
+```
+
+Then visit `http://localhost:8000`.

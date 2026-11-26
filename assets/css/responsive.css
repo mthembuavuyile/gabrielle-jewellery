@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .mobile-menu-trigger {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .brand-bar {
+    padding: 16px 76px;
+  }
+
+  .brand-monogram {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+  }
+
+  .brand-gem-badge {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: clamp(1.05rem, 3.6vw, 1.45rem);
+    letter-spacing: 0.14em;
+  }
+
+  .brand-sub {
+    font-size: 0.52rem;
+    letter-spacing: 0.36em;
+    margin-top: 4px;
+    padding-left: 0.36em;
+  }
+
+  .header-cart-trigger {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 8px 11px 8px 13px;
+  }
+
+  .header-cart-trigger:hover {
+    transform: translateY(-50%);
+  }
+
+  .pillars-grid,
+  .inspiration-grid,
+  .spectrum-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .concept-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .concept-row.reverse-mobile .concept-plaque {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .whatsapp-float {
+    right: 16px;
+    bottom: 18px;
+    padding: 13px 20px;
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      gap 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color var(--transition),
+      box-shadow var(--transition);
+  }
+
+  .whatsapp-float.is-compact {
+    padding: 14px;
+    gap: 0;
+  }
+
+  .whatsapp-float.is-compact span {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  .whatsapp-float.is-compact svg {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-bar {
+    padding: 14px 66px;
+  }
+
+  .mobile-menu-trigger {
+    left: 14px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .header-cart-trigger {
+    right: 14px;
+    padding: 7px 9px;
+    gap: 5px;
+  }
+
+  .header-cart-label {
+    display: none;
+  }
+
+  .brand-lockup {
+    gap: 8px;
+  }
+
+  .brand-gem-badge {
+    width: 22px;
+    height: 22px;
+  }
+
+  .pillars-grid,
+  .products-grid,
+  .inspiration-grid,
+  .spectrum-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 52px 0 64px;
+  }
+
+  .hero-actions,
+  .contact-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .contact-actions {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions .btn,
+  .contact-actions .btn {
+    width: 100%;
+  }
+
+  .section-sand,
+  .section-ivory {
+    padding: 62px 0;
+  }
+}

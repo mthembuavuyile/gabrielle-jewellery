@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="logoBadgeBg" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#D7C0B3" />
+      <stop offset="65%" stop-color="#B99C8E" />
+      <stop offset="100%" stop-color="#E8DAD1" />
+    </radialGradient>
+    <radialGradient id="logoPinkGem" cx="42%" cy="36%" r="62%">
+      <stop offset="0%" stop-color="#FFF0F5" />
+      <stop offset="32%" stop-color="#F8A8C2" />
+      <stop offset="72%" stop-color="#E25884" />
+      <stop offset="100%" stop-color="#9E1C4B" />
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="url(#logoBadgeBg)" />
+  <ellipse cx="32" cy="50" rx="18" ry="5" fill="rgba(72, 48, 38, 0.2)" />
+  <path d="M12 45 C14 38, 50 38, 52 45 C50 49, 14 49, 12 45 Z" fill="#E3C3AE" opacity="0.85" />
+  <polygon points="15,43 22,35 23,46" fill="#F8F9FB" stroke="#D5D8DE" stroke-width="0.6" />
+  <polygon points="49,43 42,35 41,46" fill="#F8F9FB" stroke="#D5D8DE" stroke-width="0.6" />
+  <path d="M32 10 C40 21, 46 31, 46 39 A14 14 0 0 1 18 39 C18 31, 24 21, 32 10 Z" fill="url(#logoPinkGem)" stroke="#FCE4EC" stroke-width="0.7" />
+  <polygon points="32,14 40,33 32,47 24,33" fill="rgba(255,255,255,0.34)" />
+  <polygon points="32,19 37,33 32,43 27,33" fill="rgba(255,255,255,0.22)" />
+  <line x1="32" y1="10" x2="32" y2="53" stroke="rgba(255,255,255,0.52)" stroke-width="0.7" />
+  <line x1="19" y1="37" x2="45" y2="37" stroke="rgba(255,255,255,0.45)" stroke-width="0.7" />
+  <circle cx="29" cy="28" r="2.2" fill="rgba(255,255,255,0.75)" />
+</svg>

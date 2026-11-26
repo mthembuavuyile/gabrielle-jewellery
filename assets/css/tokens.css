@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Design Tokens — Maison Gabrielle Jewellery
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-ivory: #FAF8F5;
+  --bg-sand: #F4EFEA;
+  --bg-card: #FFFFFF;
+  --bg-plaque: linear-gradient(145deg, #F3EAE3 0%, #E6D5C9 100%);
+
+  /* Typography & Ink */
+  --ink-primary: #1E1C1A;
+  --ink-secondary: #5F5952;
+  --ink-muted: #888077;
+  --accent-bronze: #9C8265;
+
+  /* Borders */
+  --border-light: #E6DFD6;
+  --border-mid: #CFC6BA;
+
+  /* Font Families */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif-body: 'Lora', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Motion */
+  --container: 1120px;
+  --transition: 0.25s ease;
+}

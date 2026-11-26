@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Page Sections — Hero, Approach, Shop, Inspiration, Spectrum, Bespoke, Contact
+   ========================================================================== */
+
+/* Shared Section Surfaces */
+.section-sand {
+  background-color: var(--bg-sand);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding: 84px 0;
+}
+
+.section-ivory {
+  background-color: var(--bg-ivory);
+  padding: 84px 0;
+}
+
+.section-bordered-top {
+  border-top: 1px solid var(--border-light);
+}
+
+/* Hero Section */
+.hero {
+  padding: clamp(36px, 6vh, 84px) 0 clamp(52px, 8vh, 108px);
+  background: linear-gradient(118deg, #FAF2EF 0%, #FCF8F6 44%, #FFFFFF 100%);
+}
+
+.hero-inner {
+  max-width: 600px;
+}
+
+.hero .eyebrow {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #9A8A83;
+  margin-bottom: clamp(12px, 2vh, 20px);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, min(4.6vw, 7vh), 4.15rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #1E1C1A;
+  margin-bottom: clamp(16px, 2.5vh, 26px);
+}
+
+.hero-copy {
+  font-family: var(--font-serif-body);
+  font-size: clamp(0.95rem, 1.15vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: #5C5650;
+  margin-bottom: clamp(22px, 3vh, 34px);
+  max-width: 545px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Section: Pillars (Our Approach & Consultancy) */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pillar-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 36px 30px;
+}
+
+.pillar-num {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--accent-bronze);
+  margin-bottom: 14px;
+}
+
+.pillar-title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 400;
+  line-height: 1.22;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+
+.pillar-text {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+/* Section: The Collection (Shop) */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #FAF9F7;
+  border: 1px solid #F0ECE6;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-light);
+  padding: 4px 9px;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.media-view-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-mid);
+  padding: 6px 11px;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  backdrop-filter: blur(4px);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.media-view-toggle:hover,
+.media-view-toggle.active {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #FFFFFF;
+}
+
+.product-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.product-desc {
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 18px;
+}
+
+.product-bottom {
+  margin-top: auto;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.product-price {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.product-each {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.variant-group {
+  margin-bottom: 16px;
+}
+
+.variant-label {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 9px;
+}
+
+.variant-current {
+  color: var(--ink-primary);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.variant-swatch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  transition: color var(--transition);
+}
+
+.variant-swatch-thumb {
+  width: 46px;
+  height: 46px;
+  padding: 2px;
+  border: 1px solid var(--border-light);
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.variant-swatch-thumb svg {
+  width: 100%;
+  height: 100%;
+}
+
+.variant-swatch-name {
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.variant-swatch:hover .variant-swatch-thumb {
+  border-color: var(--ink-secondary);
+}
+
+.variant-swatch:hover {
+  color: var(--ink-primary);
+}
+
+.variant-swatch.active .variant-swatch-thumb {
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 1px var(--ink-primary);
+}
+
+.variant-swatch.active {
+  color: var(--ink-primary);
+}
+
+.variant-swatch.active .variant-swatch-name {
+  font-weight: 600;
+}
+
+/* Section: Jewellery Inspiration */
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.inspo-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 14px 14px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.inspo-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #F7F5F2;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.inspo-title {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.inspo-desc {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+}
+
+.inspo-tag {
+  margin-top: auto;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+}
+
+/* Section: Coloured Diamond Spectrum */
+.spectrum-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.spectrum-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 14px 14px 20px;
+  text-align: center;
+}
+
+.spectrum-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #FFFFFF;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spectrum-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.spectrum-desc {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* Section: Signature Concepts (Bespoke) */
+.concepts-list {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+}
+
+.concept-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.concept-plaque {
+  background: var(--bg-plaque);
+  border: 1px solid #E2D2C6;
+  aspect-ratio: 4 / 3;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.concept-symbol {
+  font-size: 1.55rem;
+  color: #8E745D;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.concept-plaque-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.concept-plaque-sub {
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8E745D;
+}
+
+.concept-photo-box {
+  aspect-ratio: 4 / 3;
+  background: #0D0B0C;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.concept-photo-box img,
+.concept-photo-box svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.concept-copy-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+
+.concept-copy-text {
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  margin-bottom: 24px;
+}
+
+/* Section: Consultancy CTA */
+.consultancy-cta {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* Section: Contact */
+.contact-section {
+  padding: 88px 0 64px;
+  text-align: center;
+  background-color: var(--bg-ivory);
+  border-top: 1px solid var(--border-light);
+}
+
+.contact-copy {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  max-width: 560px;
+  margin: 0 auto 30px;
+  line-height: 1.72;
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+}

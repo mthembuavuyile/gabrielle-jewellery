@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <radialGradient id="noirBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#261C1E" />
+      <stop offset="65%" stop-color="#110E0F" />
+      <stop offset="100%" stop-color="#070606" />
+    </radialGradient>
+    <linearGradient id="skinLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFB8A4" />
+      <stop offset="60%" stop-color="#C99A84" />
+      <stop offset="100%" stop-color="#9A6D59" />
+    </linearGradient>
+    <linearGradient id="skinRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5C0AE" />
+      <stop offset="65%" stop-color="#C89882" />
+      <stop offset="100%" stop-color="#8D614E" />
+    </linearGradient>
+    <radialGradient id="holstensonPinkGrad" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFF0F5" />
+      <stop offset="28%" stop-color="#F8BBD0" />
+      <stop offset="65%" stop-color="#EC407A" />
+      <stop offset="90%" stop-color="#AD1457" />
+      <stop offset="100%" stop-color="#6A0836" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#noirBg)" />
+  <circle cx="200" cy="142" r="88" fill="rgba(236, 64, 122, 0.14)" />
+  <path d="M55,255 C95,212 135,178 164,158 C176,150 183,163 172,175 C148,200 122,235 98,280 Z" fill="url(#skinLeft)" />
+  <path d="M342,248 C302,208 265,175 236,158 C224,151 217,164 228,176 C252,200 278,236 302,280 Z" fill="url(#skinRight)" />
+  <g transform="translate(200, 140)">
+    <path d="M0,-66 C26,-32 46,2 46,32 A46,46 0 0 1 -46,32 C-46,2 -26,-32 0,-66 Z" fill="url(#holstensonPinkGrad)" stroke="#FCE4EC" stroke-width="0.9" />
+    <polygon points="0,-46 24,14 0,58 -24,14" fill="rgba(255,255,255,0.22)" />
+    <polygon points="0,-66 24,14 0,0 -24,14" fill="rgba(255,255,255,0.34)" />
+    <polygon points="-24,14 0,0 0,58 -42,30" fill="rgba(136,14,79,0.28)" />
+    <polygon points="24,14 0,0 0,58 42,30" fill="rgba(255,255,255,0.16)" />
+    <line x1="0" y1="-66" x2="0" y2="78" stroke="rgba(255,255,255,0.5)" stroke-width="0.7" />
+    <line x1="-45" y1="26" x2="45" y2="26" stroke="rgba(255,255,255,0.45)" stroke-width="0.7" />
+    <line x1="-28" y1="-16" x2="28" y2="62" stroke="rgba(255,255,255,0.3)" stroke-width="0.6" />
+    <line x1="28" y1="-16" x2="-28" y2="62" stroke="rgba(255,255,255,0.3)" stroke-width="0.6" />
+    <circle cx="-11" cy="-14" r="3" fill="#FFFFFF" opacity="0.9" />
+  </g>
+</svg>

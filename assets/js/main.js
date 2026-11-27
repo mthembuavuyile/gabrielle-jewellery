@@ -3,6 +3,7 @@ import { initCartDrawer } from './components/cartDrawer.js';
 import { initEnquiryModal } from './components/enquiryModal.js';
 import { initNavigation } from './components/navigation.js';
 import { initConciergeWidget } from './components/conciergeWidget.js';
+import { initNewsletter } from './components/newsletter.js';
 
 /**
  * Application bootstrap — Maison Gabrielle Jewellery.
@@ -67,6 +68,7 @@ function bootstrap() {
   });
 
   initCatalogue();
+  initNewsletter();
 }
 
 if (document.readyState === 'loading') {

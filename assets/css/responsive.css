@@ -143,4 +143,12 @@
   .section-ivory {
     padding: 62px 0;
   }
+
+  .newsletter-section {
+    padding: 50px 0;
+  }
+
+  .newsletter-submit {
+    padding: 12px 20px;
+  }
 }

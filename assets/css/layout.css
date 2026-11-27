@@ -83,43 +83,45 @@
 .header-cart-trigger {
   position: absolute;
   right: 28px;
-  top: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #FFFFFF;
-  padding: 10px 14px 10px 16px;
-  border: 1px solid #1F1D1B;
-  border-radius: 999px;
-  background: #1F1D1B;
-  box-shadow: 0 6px 16px rgba(30, 28, 26, 0.18);
-  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
-}
-
-.header-cart-trigger:hover {
-  background: #35322E;
-  border-color: #35322E;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(30, 28, 26, 0.22);
-}
-
-.cart-count-pill {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 21px;
-  height: 21px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  font-size: 0.64rem;
-  font-weight: 500;
+  color: var(--ink-primary);
+  background: transparent;
+  border: none;
+  padding: 0;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+.header-cart-trigger:hover {
+  color: var(--accent-bronze);
+}
+
+.cart-count-pill {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: 0;
+}
+
+.cart-count-pill[hidden] {
+  display: none;
 }
 
 .mobile-menu-trigger {
@@ -132,14 +134,14 @@
   height: 40px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-light);
-  background: #FFFFFF;
+  border: none;
+  background: transparent;
   color: var(--ink-primary);
-  transition: border-color var(--transition), background-color var(--transition);
+  transition: opacity var(--transition);
 }
 
 .mobile-menu-trigger:hover {
-  border-color: var(--ink-primary);
+  opacity: 0.65;
 }
 
 .burger-lines {

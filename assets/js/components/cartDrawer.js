@@ -41,9 +41,12 @@ export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquir
 
   function render() {
     const items = getCart();
+    const count = getCartCount();
     if (headerCartCountEl) {
-      headerCartCountEl.textContent = String(getCartCount());
+      headerCartCountEl.textContent = String(count);
+      headerCartCountEl.hidden = count === 0;
     }
+    openCartBtn?.classList.toggle('has-items', count > 0);
 
     if (!cartBody || !cartFooter) return;
 

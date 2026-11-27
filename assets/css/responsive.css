@@ -39,13 +39,6 @@
 
   .header-cart-trigger {
     right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    padding: 8px 11px 8px 13px;
-  }
-
-  .header-cart-trigger:hover {
-    transform: translateY(-50%);
   }
 
   .pillars-grid,
@@ -92,12 +85,8 @@
 
   .header-cart-trigger {
     right: 14px;
-    padding: 7px 9px;
-    gap: 5px;
-  }
-
-  .header-cart-label {
-    display: none;
+    width: 38px;
+    height: 38px;
   }
 
   .brand-lockup {

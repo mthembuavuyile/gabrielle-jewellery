@@ -74,28 +74,35 @@
 
 @media (max-width: 640px) {
   .brand-bar {
-    padding: 14px 66px;
+    padding: 14px 54px;
   }
 
   .mobile-menu-trigger {
-    left: 14px;
+    left: 10px;
     width: 38px;
     height: 38px;
   }
 
   .header-cart-trigger {
-    right: 14px;
+    right: 10px;
     width: 38px;
     height: 38px;
   }
 
   .brand-lockup {
-    gap: 8px;
+    gap: 7px;
+    max-width: 100%;
   }
 
   .brand-gem-badge {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .brand-name {
+    font-size: clamp(0.84rem, 3.6vw, 1.18rem);
+    letter-spacing: 0.11em;
+    white-space: nowrap;
   }
 
   .pillars-grid,
@@ -139,5 +146,39 @@
 
   .newsletter-submit {
     padding: 12px 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-bar {
+    padding: 13px 48px;
+  }
+
+  .mobile-menu-trigger {
+    left: 8px;
+  }
+
+  .header-cart-trigger {
+    right: 8px;
+  }
+
+  .brand-lockup {
+    gap: 6px;
+  }
+
+  .brand-gem-badge {
+    width: 18px;
+    height: 18px;
+  }
+
+  .brand-name {
+    font-size: clamp(0.74rem, 3.4vw, 0.92rem);
+    letter-spacing: 0.08em;
+  }
+
+  .brand-sub {
+    font-size: 0.48rem;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
   }
 }

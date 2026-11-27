@@ -303,7 +303,7 @@ export function getSpectrumDiamondSVG(colorKey) {
     return `<line x1="90" y1="90" x2="${(90 + Math.cos(a) * 62).toFixed(1)}" y2="${(90 + Math.sin(a) * 62).toFixed(1)}" stroke="rgba(255,255,255,0.6)" stroke-width="0.8"/>`;
   }).join('');
   return `
-    <svg viewBox="0 0 180 180" width="136" height="136">
+    <svg viewBox="0 0 180 180" width="100%" height="100%" aria-hidden="true">
       <defs>
         <radialGradient id="spec_${colorKey}" cx="42%" cy="38%" r="58%">
           <stop offset="0%" stop-color="${c0}"/>
@@ -311,10 +311,17 @@ export function getSpectrumDiamondSVG(colorKey) {
           <stop offset="78%" stop-color="${c2}"/>
           <stop offset="100%" stop-color="${c3}"/>
         </radialGradient>
+        <radialGradient id="spec_shadow_${colorKey}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(45, 34, 28, 0.2)"/>
+          <stop offset="100%" stop-color="rgba(45, 34, 28, 0)"/>
+        </radialGradient>
       </defs>
-      <circle cx="90" cy="90" r="62" fill="url(#spec_${colorKey})" stroke="${c3}" stroke-width="0.9"/>
-      ${spokes}
-      <polygon points="90,54 115,65 126,90 115,115 90,126 65,115 54,90 65,65" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
-      <circle cx="77" cy="76" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+      <ellipse cx="90" cy="150" rx="52" ry="12" fill="url(#spec_shadow_${colorKey})"/>
+      <circle cx="90" cy="88" r="64" fill="url(#spec_${colorKey})" stroke="${c3}" stroke-width="0.9"/>
+      <g transform="translate(0, -2)">
+        ${spokes}
+        <polygon points="90,54 115,65 126,90 115,115 90,126 65,115 54,90 65,65" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+        <circle cx="77" cy="76" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+      </g>
     </svg>`;
 }

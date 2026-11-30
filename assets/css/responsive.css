@@ -7,6 +7,11 @@
     display: inline-flex;
   }
 
+  .header-utility-left,
+  .header-icon-link {
+    display: none;
+  }
+
   .main-nav {
     display: none;
   }
@@ -37,7 +42,7 @@
     padding-left: 0.36em;
   }
 
-  .header-cart-trigger {
+  .header-utility-right {
     right: 20px;
   }
 
@@ -83,8 +88,11 @@
     height: 38px;
   }
 
-  .header-cart-trigger {
+  .header-utility-right {
     right: 10px;
+  }
+
+  .header-cart-trigger {
     width: 38px;
     height: 38px;
   }
@@ -180,7 +188,7 @@
     left: 8px;
   }
 
-  .header-cart-trigger {
+  .header-utility-right {
     right: 8px;
   }
 

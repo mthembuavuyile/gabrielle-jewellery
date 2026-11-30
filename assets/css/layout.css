@@ -21,6 +21,72 @@
   box-shadow: 0 6px 24px rgba(30, 28, 26, 0.06);
 }
 
+/* Concurrent Storefront Switcher Bar */
+.storefront-bar {
+  background-color: var(--bg-sand);
+  border-bottom: 1px solid var(--border-light);
+  padding: 7px 24px;
+}
+
+.storefront-bar-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.storefront-bar-label {
+  color: var(--accent-bronze);
+}
+
+.storefront-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.storefront-tab {
+  color: var(--ink-secondary);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.storefront-tab:hover {
+  color: var(--ink-primary);
+}
+
+.storefront-tab.is-active {
+  color: var(--ink-primary);
+  font-weight: 600;
+  border-bottom-color: var(--accent-bronze);
+}
+
+.storefront-tab-num {
+  color: var(--accent-bronze);
+  margin-right: 4px;
+}
+
+.storefront-divider {
+  color: var(--border-mid);
+}
+
+.storefront-open-new {
+  color: var(--ink-secondary);
+  transition: color var(--transition);
+}
+
+.storefront-open-new:hover {
+  color: var(--ink-primary);
+}
+
 .brand-bar {
   position: relative;
   text-align: center;
@@ -377,7 +443,36 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-primary);
-  margin-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+.footer-social-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.social-pill:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+  background-color: #FFFFFF;
 }
 
 .footer-links a {

@@ -12,7 +12,7 @@ import {
 /**
  * Initializes the slide-over shopping cart drawer.
  */
-export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquiry }) {
+export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquiry, onStripeCartCheckout }) {
   const cartDrawer = document.getElementById('cart-drawer');
   const drawerBackdrop = document.getElementById('drawer-backdrop');
   const openCartBtn = document.getElementById('open-cart-btn');
@@ -22,6 +22,7 @@ export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquir
   const cartSubtotalEl = document.getElementById('cart-subtotal');
   const headerCartCountEl = document.getElementById('header-cart-count');
   const checkoutEnquiryBtn = document.getElementById('checkout-enquiry-btn');
+  const checkoutStripeBtn = document.getElementById('checkout-stripe-btn');
 
   function isOpen() {
     return cartDrawer?.classList.contains('open') ?? false;
@@ -109,6 +110,14 @@ export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquir
 
   openCartBtn?.addEventListener('click', open);
   closeCartBtn?.addEventListener('click', close);
+
+  checkoutStripeBtn?.addEventListener('click', () => {
+    const items = getCart();
+    if (!items.length) return;
+    const total = getCartSubtotal();
+    close();
+    onStripeCartCheckout?.(items, total);
+  });
 
   checkoutEnquiryBtn?.addEventListener('click', () => {
     const items = getCart();

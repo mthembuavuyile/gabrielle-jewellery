@@ -1,12 +1,15 @@
 import { SITE_CONFIG } from '../config/site.js';
 import { PRODUCTS } from '../data/products.js';
+import { VAULT_PRODUCTS } from '../data/vaultProducts.js';
+
+const ALL_PRODUCTS = [...PRODUCTS, ...VAULT_PRODUCTS];
 
 /**
  * Centralized application state for selected product variants/views
- * and persistent shopping cart items.
+ * and persistent shopping cart items shared across both storefronts.
  */
 const selectedState = {};
-PRODUCTS.forEach((product) => {
+ALL_PRODUCTS.forEach((product) => {
   selectedState[product.id] = {
     variant: product.variants[0] || null,
     view: product.views[0] || product.variants[0] || 'default'
@@ -40,6 +43,14 @@ export function subscribeCart(listener) {
   return () => cartListeners.delete(listener);
 }
 
+export function getAllProducts() {
+  return ALL_PRODUCTS;
+}
+
+export function getProductById(productId) {
+  return ALL_PRODUCTS.find((p) => p.id === productId) || null;
+}
+
 export function getProductSelection(productId) {
   return selectedState[productId];
 }
@@ -70,7 +81,7 @@ export function getCartSubtotal() {
 }
 
 export function addToCart(productId) {
-  const product = PRODUCTS.find((p) => p.id === productId);
+  const product = ALL_PRODUCTS.find((p) => p.id === productId);
   if (!product) return null;
 
   const variant = selectedState[productId]?.variant ?? null;
@@ -109,5 +120,10 @@ export function removeCartItem(key) {
   const idx = cart.findIndex((item) => item.key === key);
   if (idx === -1) return;
   cart.splice(idx, 1);
+  persistCart();
+}
+
+export function clearCart() {
+  cart = [];
   persistCart();
 }

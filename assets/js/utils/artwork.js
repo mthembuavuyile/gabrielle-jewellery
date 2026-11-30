@@ -191,6 +191,108 @@ export function getProductArtwork(productId, viewKey = 'default') {
         </svg>`;
     }
 
+    case 'vault-argyle-pink': {
+      const gId = nextUid('vaultPink');
+      const isRing = viewKey === 'Bespoke Ring';
+      return `
+        <svg viewBox="0 0 300 300" width="100%" height="100%" aria-label="Fancy Intense Pink Pear Diamond">
+          <defs>
+            <radialGradient id="${gId}" cx="42%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#FFE4EE"/>
+              <stop offset="45%" stop-color="#F178A1"/>
+              <stop offset="85%" stop-color="#C2316A"/>
+              <stop offset="100%" stop-color="#7F1440"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="300" fill="#F6F1EC"/>
+          ${
+            isRing
+              ? '<ellipse cx="150" cy="186" rx="74" ry="30" fill="none" stroke="#D8A79A" stroke-width="10"/><ellipse cx="150" cy="186" rx="74" ry="30" fill="none" stroke="#F6E2DC" stroke-width="2"/>'
+              : '<circle cx="150" cy="154" r="82" fill="none" stroke="#E2D5C8" stroke-width="1" stroke-dasharray="3 5"/>'
+          }
+          <path d="M150,74 C178,120 198,148 198,176 C198,205 176,226 150,226 C124,226 102,205 102,176 C102,148 122,120 150,74 Z" fill="url(#${gId})" stroke="#8C224E" stroke-width="1.2"/>
+          <polygon points="150,92 178,162 150,208 122,162" fill="rgba(255,255,255,0.22)"/>
+          <polygon points="150,118 166,162 150,192 134,162" fill="rgba(255,255,255,0.25)"/>
+          <circle cx="139" cy="148" r="4" fill="#FFFFFF" opacity="0.85"/>
+        </svg>`;
+    }
+
+    case 'vault-kashmir-sapphire': {
+      const gId = nextUid('vaultBlue');
+      const isPendant = viewKey === 'Pendant Setting';
+      return `
+        <svg viewBox="0 0 300 300" width="100%" height="100%" aria-label="Velvet Blue Cushion Sapphire">
+          <defs>
+            <radialGradient id="${gId}" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#8AB4F8"/>
+              <stop offset="45%" stop-color="#2855A8"/>
+              <stop offset="85%" stop-color="#14326E"/>
+              <stop offset="100%" stop-color="#0B1D42"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="300" fill="#F6F1EC"/>
+          ${
+            isPendant
+              ? '<path d="M102,0 L146,96 M198,0 L154,96" stroke="#C5CCD4" stroke-width="1.4" fill="none"/><circle cx="150" cy="96" r="5" fill="#FFFFFF" stroke="#8E96A0" stroke-width="1"/>'
+              : ''
+          }
+          <rect x="96" y="102" width="108" height="108" rx="28" fill="url(#${gId})" stroke="#10295B" stroke-width="1.5"/>
+          <rect x="114" y="120" width="72" height="72" rx="16" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+          <polygon points="150,114 186,156 150,198 114,156" fill="rgba(255,255,255,0.14)"/>
+          <circle cx="132" cy="136" r="4.5" fill="#FFFFFF" opacity="0.82"/>
+        </svg>`;
+    }
+
+    case 'vault-colombian-emerald': {
+      const gId = nextUid('vaultEm');
+      const isGold = viewKey === '18k Gold';
+      const metal = isGold ? '#D4AF6A' : '#C5CCD4';
+      const metalStroke = isGold ? '#9B7532' : '#8A939E';
+      return `
+        <svg viewBox="0 0 300 300" width="100%" height="100%" aria-label="Colombian Emerald and Diamond High Ring">
+          <defs>
+            <linearGradient id="${gId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#69D99B"/>
+              <stop offset="45%" stop-color="#1E8E57"/>
+              <stop offset="100%" stop-color="#0B4F2E"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="#F6F1EC"/>
+          <ellipse cx="150" cy="176" rx="78" ry="34" fill="none" stroke="${metal}" stroke-width="11"/>
+          <polygon points="84,132 108,122 108,166 84,156" fill="#FFFFFF" stroke="${metalStroke}" stroke-width="1.2"/>
+          <polygon points="216,132 192,122 192,166 216,156" fill="#FFFFFF" stroke="${metalStroke}" stroke-width="1.2"/>
+          <polygon points="122,94 178,94 192,108 192,182 178,196 122,196 108,182 108,108" fill="url(#${gId})" stroke="${metalStroke}" stroke-width="2"/>
+          <polygon points="130,108 170,108 178,116 178,174 170,182 130,182 122,174 122,116" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+          <rect x="135" y="122" width="30" height="46" fill="rgba(255,255,255,0.16)"/>
+        </svg>`;
+    }
+
+    case 'vault-canary-radiant': {
+      const gId = nextUid('vaultYel');
+      const isRing = viewKey === 'Solitaire Ring';
+      return `
+        <svg viewBox="0 0 300 300" width="100%" height="100%" aria-label="Fancy Vivid Yellow Radiant Diamond">
+          <defs>
+            <linearGradient id="${gId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF7B2"/>
+              <stop offset="48%" stop-color="#F4C430"/>
+              <stop offset="100%" stop-color="#C68A12"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="#F6F1EC"/>
+          ${
+            isRing
+              ? '<ellipse cx="150" cy="184" rx="74" ry="30" fill="none" stroke="#D4AF6A" stroke-width="10"/>'
+              : '<circle cx="150" cy="150" r="82" fill="none" stroke="#E2D5C8" stroke-width="1" stroke-dasharray="3 5"/>'
+          }
+          <polygon points="118,92 182,92 198,108 198,192 182,208 118,208 102,192 102,108" fill="url(#${gId})" stroke="#A67410" stroke-width="1.5"/>
+          <polygon points="126,108 174,108 184,118 184,182 174,192 126,192 116,182 116,118" fill="rgba(255,255,255,0.22)"/>
+          <line x1="102" y1="108" x2="198" y2="192" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+          <line x1="198" y1="108" x2="102" y2="192" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+          <circle cx="136" cy="134" r="4" fill="#FFFFFF" opacity="0.9"/>
+        </svg>`;
+    }
+
     default:
       return '';
   }

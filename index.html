@@ -54,7 +54,7 @@
       <a href="#approach">Our approach</a>
       <a href="#shop">Shop</a>
       <a href="#inspiration">Jewellery inspiration</a>
-      <a href="#rare-gems">Rare gems</a>
+      <a href="rare-gems.html">Rare gems</a>
       <a href="#bespoke">Bespoke</a>
       <a href="#consultancy">Consultancy</a>
       <a href="#contact">Contact</a>
@@ -91,8 +91,8 @@
           </a>
         </li>
         <li>
-          <a href="#rare-gems" class="mobile-nav-link">
-            <span class="mobile-nav-link-text">Rare gems</span>
+          <a href="rare-gems.html" class="mobile-nav-link">
+            <span class="mobile-nav-link-text">Rare Gems &amp; Vault &#8599;</span>
           </a>
         </li>
         <li>
@@ -203,7 +203,7 @@
           </p>
         </div>
 
-        <div class="products-grid" id="products-grid">
+        <div class="products-grid" id="products-grid" data-catalog="boutique">
           <!-- Rendered by assets/js/components/catalogue.js -->
         </div>
 
@@ -401,6 +401,10 @@
             class="btn btn-primary">
             Email Gabrielle
           </a>
+          <a href="https://wa.me/27645280800?text=Hello%20Gabrielle%2C%20I%27d%20like%20to%20discuss%20an%20enquiry."
+            target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            WhatsApp
+          </a>
           <button type="button" class="btn btn-outline" data-enquiry="Worldwide Jewellery Brief">
             Send a brief online
           </button>
@@ -408,17 +412,22 @@
       </div>
     </section>
 
-    <!-- NEWSLETTER -->
+    <!-- MONTHLY NEWSLETTER -->
     <section id="newsletter" class="newsletter-section" aria-labelledby="newsletter-heading">
       <div class="container">
-        <h2 class="newsletter-title" id="newsletter-heading">Subscribe to our newsletter</h2>
+        <h2 class="newsletter-title" id="newsletter-heading">Monthly newsletter updates</h2>
         <form class="newsletter-form" id="newsletter-form" novalidate>
           <label for="newsletter-email" class="sr-only">Email address</label>
           <input type="email" id="newsletter-email" class="newsletter-input" name="email" placeholder="Email"
             autocomplete="email" required />
-          <button type="submit" class="newsletter-submit">Subscribe</button>
+          <button type="submit" class="newsletter-submit">Register</button>
         </form>
         <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        <div class="newsletter-links-bar">
+          <a href="#newsletter" class="newsletter-link" data-open-newsletter-issue>Read latest issue</a>
+          <span class="newsletter-link-sep" aria-hidden="true">&middot;</span>
+          <a href="rare-gems.html" class="newsletter-link">Rare gems page</a>
+        </div>
       </div>
     </section>
 
@@ -428,10 +437,21 @@
         <div class="footer-brand">MAISON GABRIELLE JEWELLERY</div>
         <div class="footer-links">
           <div><a href="mailto:gabrielleholstenson@gmail.com">gabrielleholstenson@gmail.com</a></div>
-          <div>Instagram: <a href="https://instagram.com/gabrielleholstenson" target="_blank"
+          <div>Instagram (Sales): <a href="https://instagram.com/gabrielleholstenson" target="_blank"
               rel="noopener noreferrer">@gabrielleholstenson</a></div>
           <div>WhatsApp: <a href="https://wa.me/27645280800" target="_blank" rel="noopener noreferrer">+27 64 528
               0800</a></div>
+          <div class="footer-social-links">
+            <a href="https://instagram.com/gabrielleholstenson" target="_blank" rel="noopener noreferrer">Instagram</a>
+            &middot;
+            <a href="https://facebook.com/maisongabriellejewellery" target="_blank" rel="noopener noreferrer">Facebook</a>
+            &middot;
+            <a href="https://linkedin.com/in/gabrielleholstenson" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            &middot;
+            <a href="https://pinterest.com/maisongabriellejewellery" target="_blank" rel="noopener noreferrer">Pinterest</a>
+            &middot;
+            <a href="https://tiktok.com/@gabrielleholstenson" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
           <div>Floor 52, Almas Tower, Jumeirah Lakes Towers (JLT), Dubai, UAE</div>
         </div>
         <div class="footer-cities">Dubai &middot; Doha &middot; Riyadh &middot; London &middot; Hong Kong &middot;
@@ -554,9 +574,18 @@
       <p class="cart-note">
         Orders are confirmed personally by Gabrielle, including availability, sizing and delivery.
       </p>
-      <button type="button" class="btn btn-primary btn-full" id="checkout-enquiry-btn">
-        Request Personal Order Confirmation
-      </button>
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-primary btn-full btn-stripe" id="checkout-stripe-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
+          <span>Pay via Stripe Payment Link</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-full" id="checkout-enquiry-btn">
+          Request Personal Order Confirmation
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -589,6 +618,152 @@
           <button type="button" class="btn btn-outline" id="send-whatsapp-enquiry">Send via WhatsApp</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- NON-INTRUSIVE IMMEDIATE ENQUIRY OPTIONS TRAY -->
+  <aside class="enquiry-tray" id="welcome-enquiry-popup" role="region"
+    aria-labelledby="welcome-popup-heading" aria-hidden="true">
+    <div class="enquiry-tray-header">
+      <div>
+        <p class="eyebrow">Private Enquiry Options</p>
+        <h3 class="enquiry-tray-heading" id="welcome-popup-heading">How may we assist you?</h3>
+      </div>
+      <button type="button" class="enquiry-tray-close" id="close-welcome-popup-btn"
+        aria-label="Dismiss enquiry options">&times;</button>
+    </div>
+
+    <div class="enquiry-tray-list">
+      <button type="button" class="enquiry-tray-item" data-popup-action="enquiry"
+        data-popup-subject="Private Sourcing & Rare Gemstone Enquiry">
+        <span class="enquiry-tray-item-title">Private Sourcing &amp; Rare Gems</span>
+        <span class="enquiry-tray-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <button type="button" class="enquiry-tray-item" data-popup-action="scroll" data-popup-target="#shop">
+        <span class="enquiry-tray-item-title">Shop Fine Jewellery &amp; Stripe Pay</span>
+        <span class="enquiry-tray-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <button type="button" class="enquiry-tray-item" data-popup-action="enquiry"
+        data-popup-subject="Bespoke Commission Brief">
+        <span class="enquiry-tray-item-title">Bespoke Commission</span>
+        <span class="enquiry-tray-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <a href="https://wa.me/27645280800?text=Hello%20Gabrielle%2C%20I%27d%20like%20to%20discuss%20an%20enquiry."
+        target="_blank" rel="noopener noreferrer" class="enquiry-tray-item" data-popup-action="external">
+        <span class="enquiry-tray-item-title">WhatsApp Gabrielle</span>
+        <span class="enquiry-tray-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a href="https://instagram.com/gabrielleholstenson" target="_blank" rel="noopener noreferrer"
+        class="enquiry-tray-item" data-popup-action="external">
+        <span class="enquiry-tray-item-title">Instagram Sales (@gabrielleholstenson)</span>
+        <span class="enquiry-tray-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <button type="button" class="enquiry-tray-item" data-popup-action="scroll" data-popup-target="#newsletter">
+        <span class="enquiry-tray-item-title">Monthly Newsletter Registration</span>
+        <span class="enquiry-tray-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+    <div class="enquiry-tray-footer">
+      <a href="rare-gems.html" class="welcome-switch-link">Rare Gems &amp; Vault &#8599;</a>
+      <button type="button" class="welcome-dismiss-link" id="dismiss-welcome-popup-btn">
+        Not now
+      </button>
+    </div>
+  </aside>
+
+  <!-- STRIPE PAYMENT LINK DEMO MODAL -->
+  <div class="modal-overlay" id="stripe-modal" role="dialog" aria-modal="true" aria-labelledby="stripe-modal-heading">
+    <div class="modal-card modal-card-stripe">
+      <button type="button" class="modal-close" id="close-stripe-modal-btn"
+        aria-label="Close Stripe checkout">&times;</button>
+
+      <div class="stripe-header-row">
+        <p class="eyebrow">Stripe Payment Link &middot; Secure Checkout</p>
+        <span class="stripe-badge">Powered by Stripe</span>
+      </div>
+
+      <div id="stripe-form-view">
+        <div class="stripe-summary-box">
+          <div class="stripe-summary-top">
+            <div>
+              <h3 class="stripe-item-title" id="stripe-item-title">Maison Gabrielle Piece</h3>
+              <p class="stripe-item-meta" id="stripe-item-meta">Natural diamonds</p>
+            </div>
+            <div class="stripe-amount" id="stripe-amount">AED 0.00</div>
+          </div>
+          <div class="stripe-link-preview">
+            <span class="stripe-link-url" id="stripe-link-url">https://buy.stripe.com/test_maisongabrielle</span>
+            <button type="button" class="stripe-copy-btn" id="stripe-copy-link-btn">Copy link</button>
+          </div>
+        </div>
+
+        <form id="stripe-demo-form">
+          <div class="form-field">
+            <label for="stripe-email">Client Email (for receipt &amp; confirmation)</label>
+            <input type="email" id="stripe-email" placeholder="client@example.com" required />
+          </div>
+          <div class="stripe-card-row">
+            <div class="form-field">
+              <label for="stripe-card">Card Details (Demo Preview)</label>
+              <input type="text" id="stripe-card" value="4242 •••• •••• 4242" readonly />
+            </div>
+            <div class="form-field stripe-card-exp">
+              <label for="stripe-exp">Expiry</label>
+              <input type="text" id="stripe-exp" value="12 / 29" readonly />
+            </div>
+          </div>
+          <p class="stripe-demo-note">
+            Interactive Stripe Payment Link demo. Once connected to Gabrielle&rsquo;s Stripe account, each button opens
+            her live hosted <code>buy.stripe.com</code> checkout page with Apple Pay &amp; card support.
+          </p>
+          <button type="submit" class="btn btn-primary btn-full" id="stripe-pay-btn">
+            <span id="stripe-pay-btn-label">Pay via Stripe</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="stripe-success-view" hidden>
+        <div class="stripe-success-box">
+          <div class="stripe-success-mark" aria-hidden="true">&#10003;</div>
+          <h3 class="section-title modal-heading" id="stripe-modal-heading">Payment link demo confirmed</h3>
+          <p class="stripe-success-copy" id="stripe-success-summary"></p>
+          <button type="button" class="btn btn-primary btn-full" id="stripe-done-btn">Return to Maison Gabrielle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTHLY NEWSLETTER ISSUE PREVIEW MODAL -->
+  <div class="modal-overlay" id="newsletter-issue-modal" role="dialog" aria-modal="true"
+    aria-labelledby="issue-modal-heading">
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="modal-close" id="close-issue-modal-btn"
+        aria-label="Close newsletter preview">&times;</button>
+      <p class="eyebrow">Monthly Private Dispatch &middot; Edition No. 11</p>
+      <h3 class="section-title modal-heading" id="issue-modal-heading">Notes from Almas Tower</h3>
+      <div class="issue-preview-body">
+        <p>
+          Each month, registered clients receive a curated private note from Gabrielle covering newly sourced coloured
+          diamonds, seasonal additions to the Fine Jewellery Boutique, and private viewing dates in Dubai, London &amp;
+          Riyadh.
+        </p>
+        <ul class="issue-highlights">
+          <li><strong>Vault Highlight:</strong> 1.42 ct Fancy Intense Pink Pear Diamond — available for private reservation via Stripe.</li>
+          <li><strong>Boutique Edition:</strong> Natural diamond horseshoe &amp; Arabic calligraphy pendants in 18k gold &amp; platinum.</li>
+          <li><strong>Direct Sales:</strong> Instant reservations via Stripe Payment Links, WhatsApp, and Instagram <strong>@gabrielleholstenson</strong>.</li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <a href="rare-gems.html" class="btn btn-primary">Explore Rare Gems Vault</a>
+        <a href="https://instagram.com/gabrielleholstenson" target="_blank" rel="noopener noreferrer"
+          class="btn btn-outline">Follow on Instagram</a>
+      </div>
     </div>
   </div>
 

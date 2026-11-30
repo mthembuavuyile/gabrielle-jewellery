@@ -137,6 +137,33 @@ button {
   background-color: rgba(30, 28, 26, 0.03);
 }
 
+.btn-ghost {
+  background-color: transparent;
+  color: var(--accent-bronze);
+  border: 1px solid transparent;
+  padding: 13px 16px;
+}
+
+.btn-ghost:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-light);
+}
+
+.btn-stripe {
+  gap: 8px;
+}
+
+.inline-link {
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--border-mid);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.inline-link:hover {
+  color: var(--accent-bronze);
+  border-bottom-color: var(--accent-bronze);
+}
+
 .btn-full {
   width: 100%;
 }

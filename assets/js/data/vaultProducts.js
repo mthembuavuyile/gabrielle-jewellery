@@ -1,0 +1,61 @@
+/**
+ * Rare Gems & Collectors' Vault catalogue data — Second concurrent storefront.
+ */
+export const VAULT_PRODUCTS = [
+  {
+    id: 'vault-argyle-pink',
+    storefront: 'vault',
+    badge: 'GIA Certified · Rare Pink',
+    title: 'Fancy Intense Pink Pear Diamond (1.42 ct)',
+    description:
+      'An exceptional pear-shaped natural pink diamond with vivid rose saturation, accompanied by full GIA grading dossier. Available loose or as the centrepiece of a bespoke Maison Gabrielle commission.',
+    price: 245000.0,
+    stripeDeposit: 15000.0,
+    stripeLink: 'https://buy.stripe.com/test_mg_argyle_pink_deposit',
+    variantLabel: 'Acquisition',
+    variants: ['Loose Stone', 'Bespoke Ring'],
+    views: ['Loose Stone', 'Bespoke Ring']
+  },
+  {
+    id: 'vault-kashmir-sapphire',
+    storefront: 'vault',
+    badge: 'SSEF Origin · Unheated',
+    title: 'Velvet Blue Cushion Sapphire (3.85 ct)',
+    description:
+      'A rich cornflower-to-velvet blue unheated sapphire with luminous internal silk and balanced cushion proportions. Sourced privately for collectors seeking heirloom colour.',
+    price: 168000.0,
+    stripeDeposit: 12000.0,
+    stripeLink: 'https://buy.stripe.com/test_mg_blue_sapphire_deposit',
+    variantLabel: 'Acquisition',
+    variants: ['Loose Stone', 'Pendant Setting'],
+    views: ['Loose Stone', 'Pendant Setting']
+  },
+  {
+    id: 'vault-colombian-emerald',
+    storefront: 'vault',
+    badge: 'Muzo Origin · Minor Oil',
+    title: 'Colombian Emerald & Diamond High Ring (4.10 ct)',
+    description:
+      'An octagonal step-cut Colombian emerald of saturated garden green, flanked by matched shield-cut natural white diamonds in hand-forged 18k platinum and yellow gold.',
+    price: 192000.0,
+    stripeDeposit: 15000.0,
+    stripeLink: 'https://buy.stripe.com/test_mg_colombian_emerald',
+    variantLabel: 'Metal',
+    variants: ['Platinum', '18k Gold'],
+    views: ['Platinum', '18k Gold']
+  },
+  {
+    id: 'vault-canary-radiant',
+    storefront: 'vault',
+    badge: 'GIA Certified · Vivid Yellow',
+    title: 'Fancy Vivid Yellow Radiant Diamond (2.65 ct)',
+    description:
+      'Pure sunlit canary colour in a crisp radiant cut with remarkable fire and scintillation. Ideal for a solitaire statement ring or private collection portfolio.',
+    price: 138500.0,
+    stripeDeposit: 10000.0,
+    stripeLink: 'https://buy.stripe.com/test_mg_vivid_yellow',
+    variantLabel: 'Acquisition',
+    variants: ['Loose Stone', 'Solitaire Ring'],
+    views: ['Loose Stone', 'Solitaire Ring']
+  }
+];

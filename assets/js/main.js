@@ -6,7 +6,13 @@ import { initStripeModal } from './components/stripeModal.js';
 import { initNavigation } from './components/navigation.js';
 import { initConciergeWidget } from './components/conciergeWidget.js';
 import { initNewsletter } from './components/newsletter.js';
-import { clearCart } from './state/store.js';
+import { showToast } from './components/toast.js';
+import { clearCart, getShopifyVariantId, syncShopifyProducts } from './state/store.js';
+import {
+  isShopifyConfigured,
+  fetchShopifyProducts,
+  createShopifyCheckout
+} from './services/shopify.js';
 
 /**
  * Application bootstrap — Maison Gabrielle Jewellery (shared across both storefronts).
@@ -59,11 +65,33 @@ function bootstrap() {
     hasActiveOverlay
   });
 
+  async function launchShopifyCheckout(lines, fallbackFn) {
+    if (!isShopifyConfigured() || !lines.length || lines.some((l) => !l.merchandiseId)) {
+      fallbackFn?.();
+      return;
+    }
+
+    try {
+      showToast('Connecting to secure checkout…');
+      const { checkoutUrl } = await createShopifyCheckout(lines);
+      window.location.href = checkoutUrl;
+    } catch (err) {
+      console.error('Shopify checkout error:', err);
+      showToast('Checkout unavailable right now — please try again or enquire directly.');
+    }
+  }
+
   cartDrawer = initCartDrawer({
     onBeforeOpen: () => navigation?.closeMobileNav(false),
     onOverlayChange: syncOverlays,
     onCheckoutEnquiry: (subject, notes) => enquiryModal.open(subject, notes),
-    onStripeCartCheckout: (items, subtotal) => stripeModal.openForCart(items, subtotal)
+    onStripeCartCheckout: (items, subtotal) => {
+      const lines = items.map((item) => ({
+        merchandiseId: getShopifyVariantId(item.id, item.variant),
+        quantity: item.qty
+      }));
+      launchShopifyCheckout(lines, () => stripeModal.openForCart(items, subtotal));
+    }
   });
 
   navigation = initNavigation({
@@ -98,8 +126,24 @@ function bootstrap() {
   });
 
   initCatalogue({
-    onStripeCheckout: (product, variant) => stripeModal.openForProduct(product, variant)
+    onStripeCheckout: (product, variant) => {
+      const merchandiseId = getShopifyVariantId(product.id, variant);
+      launchShopifyCheckout(
+        [{ merchandiseId, quantity: 1 }],
+        () => stripeModal.openForProduct(product, variant)
+      );
+    }
   });
+
+  if (isShopifyConfigured()) {
+    fetchShopifyProducts()
+      .then((products) => {
+        if (products.length) syncShopifyProducts(products);
+      })
+      .catch((err) => {
+        console.warn('Shopify catalog sync skipped (using local catalogue):', err.message);
+      });
+  }
 }
 
 if (document.readyState === 'loading') {

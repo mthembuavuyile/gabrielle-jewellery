@@ -11,9 +11,15 @@ export const SITE_CONFIG = Object.freeze({
   cartStorageKey: 'mg_cart',
   defaultEnquirySubject: 'Private Sourcing & Jewellery Enquiry',
   stripe: {
-    mode: 'demo', // Swap to 'live' once real buy.stripe.com payment links are connected
+    mode: 'demo', // Fallback if an item is not yet published in Shopify
     baseCheckoutUrl: 'https://buy.stripe.com/test_maisongabrielle',
     merchantLabel: 'Maison Gabrielle Jewellery LLC · Dubai'
+  },
+  shopify: {
+    enabled: true,
+    storeDomain: 'maison-gabrielle-pdsbc5dq.myshopify.com',
+    storefrontAccessToken: 'd8862b909329194c866face895ad039b',
+    apiVersion: '2025-01'
   },
   social: {
     instagramHandle: '@gabrielleholstenson',

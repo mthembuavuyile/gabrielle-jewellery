@@ -1,6 +1,4 @@
 import { SITE_CONFIG } from '../config/site.js';
-import { PRODUCTS } from '../data/products.js';
-import { VAULT_PRODUCTS } from '../data/vaultProducts.js';
 import { INSPIRATIONS } from '../data/inspirations.js';
 import { SPECTRUM } from '../data/spectrum.js';
 import { formatAED } from '../utils/format.js';
@@ -10,21 +8,36 @@ import {
   getSpectrumDiamondSVG
 } from '../utils/artwork.js';
 import {
+  getCatalogProducts,
   getProductById,
   getProductSelection,
+  getVariantPrice,
   selectProductVariant,
   toggleProductWornView,
+  subscribeCatalog,
   addToCart
 } from '../state/store.js';
 import { showToast } from './toast.js';
+
+function renderProductMedia(product, current) {
+  const isWornActive = current.view === 'Worn view';
+  const variantImg = current.variant ? product.shopifyVariantMap?.[current.variant]?.imageUrl : null;
+  const imgUrl = !isWornActive ? variantImg || product.imageUrl : null;
+
+  if (imgUrl) {
+    return `<img src="${imgUrl}" alt="${product.imageAlt || product.title}" class="product-photo" loading="lazy" />`;
+  }
+  return getProductArtwork(product.id, current.view);
+}
 
 function renderProductCards(grid, list) {
   grid.innerHTML = list
     .map((product) => {
       const current = getProductSelection(product.id);
-      const hasWornView = product.views.includes('Worn view');
+      const hasWornView = (product.views || []).includes('Worn view');
       const isWornActive = current.view === 'Worn view';
       const isVault = Boolean(product.stripeDeposit);
+      const displayPrice = getVariantPrice(product, current.variant);
 
       const wornToggleHTML = hasWornView
         ? `<button type="button"
@@ -36,7 +49,7 @@ function renderProductCards(grid, list) {
           </button>`
         : '';
 
-      const variantsHTML = product.variants.length
+      const variantsHTML = product.variants?.length
         ? `<div class="variant-group">
             <span class="variant-label">${product.variantLabel}:<strong class="variant-current">${current.variant}</strong></span>
             <div class="variant-options" role="group" aria-label="Select ${product.variantLabel}">
@@ -60,16 +73,18 @@ function renderProductCards(grid, list) {
           </div>`
         : '';
 
-      const stripeButtonLabel = isVault
-        ? `Reserve via Stripe (${formatAED(product.stripeDeposit)})`
-        : 'Pay with Stripe';
+      const instantCheckoutLabel = product.shopifyId
+        ? 'Buy now'
+        : isVault
+          ? `Reserve (${formatAED(product.stripeDeposit)})`
+          : 'Buy now';
 
       return `
         <article class="product-card" id="card-${product.id}">
           <div>
             <div class="product-media-wrap">
               <span class="product-badge">${product.badge}</span>
-              ${getProductArtwork(product.id, current.view)}
+              ${renderProductMedia(product, current)}
               ${wornToggleHTML}
             </div>
             <h3 class="product-title">${product.title}</h3>
@@ -77,7 +92,7 @@ function renderProductCards(grid, list) {
           </div>
           <div class="product-bottom">
             <div class="product-price-row">
-              <span class="product-price">${formatAED(product.price)}</span>
+              <span class="product-price">${formatAED(displayPrice)}</span>
               <span class="product-each">${isVault ? 'valuation' : 'each'}</span>
             </div>
             ${variantsHTML}
@@ -86,7 +101,7 @@ function renderProductCards(grid, list) {
                 Add to cart
               </button>
               <button type="button" class="btn btn-outline btn-full" data-action="stripe-pay" data-product="${product.id}">
-                ${stripeButtonLabel}
+                ${instantCheckoutLabel}
               </button>
             </div>
             <div class="product-direct-links">
@@ -105,7 +120,7 @@ export function renderProducts() {
   if (!grid) return;
 
   const catalogType = grid.dataset.catalog || 'boutique';
-  const list = catalogType === 'vault' ? VAULT_PRODUCTS : PRODUCTS;
+  const list = getCatalogProducts(catalogType);
   renderProductCards(grid, list);
 }
 
@@ -168,6 +183,7 @@ export function initCatalogue({ onStripeCheckout } = {}) {
     });
   }
 
+  subscribeCatalog(renderProducts);
   renderProducts();
   renderInspiration();
   renderSpectrum();

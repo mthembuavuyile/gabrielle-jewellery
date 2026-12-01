@@ -1,107 +1,42 @@
 import { SITE_CONFIG } from '../config/site.js';
 
 /**
- * Shopify Storefront API client (GraphQL, zero-dependency).
- * Fetches live products/variants and creates hosted Shopify checkouts via Cart API.
+ * Frontend Shopify service — talks to our Vercel serverless proxy (`/api/shopify`)
+ * so no Shopify store domain or API tokens are exposed in client-side code or Git.
  */
 export function isShopifyConfigured() {
-  const cfg = SITE_CONFIG.shopify;
-  return Boolean(cfg?.enabled && cfg?.storeDomain && cfg?.storefrontAccessToken);
+  return Boolean(SITE_CONFIG.shopify?.enabled && SITE_CONFIG.shopify?.apiEndpoint);
 }
 
-async function shopifyFetch(query, variables = {}) {
-  const { storeDomain, storefrontAccessToken, apiVersion } = SITE_CONFIG.shopify;
-  const endpoint = `https://${storeDomain}/api/${apiVersion || '2025-01'}/graphql.json`;
-
-  const response = await fetch(endpoint, {
+async function callShopifyProxy(payload) {
+  const response = await fetch(SITE_CONFIG.shopify.apiEndpoint, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Shopify-Storefront-Access-Token': storefrontAccessToken
-    },
-    body: JSON.stringify({ query, variables })
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
   });
 
   if (!response.ok) {
-    throw new Error(`Shopify Storefront API error (${response.status})`);
+    let message = `Shopify proxy error (${response.status})`;
+    try {
+      const errData = await response.json();
+      if (errData?.error) message = errData.error;
+    } catch {
+      // Non-JSON error (e.g. local static server without Vercel serverless runtime)
+    }
+    throw new Error(message);
   }
 
-  const json = await response.json();
-  if (json.errors?.length) {
-    throw new Error(json.errors.map((e) => e.message).join('; '));
-  }
-  return json.data;
+  return response.json();
 }
 
-const PRODUCTS_QUERY = `
-  query GetCatalogProducts($first: Int!) {
-    products(first: $first) {
-      edges {
-        node {
-          id
-          handle
-          title
-          description
-          productType
-          tags
-          featuredImage {
-            url
-            altText
-          }
-          options {
-            name
-            values
-          }
-          variants(first: 25) {
-            edges {
-              node {
-                id
-                title
-                availableForSale
-                price {
-                  amount
-                  currencyCode
-                }
-                selectedOptions {
-                  name
-                  value
-                }
-                image {
-                  url
-                  altText
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-const CART_CREATE_MUTATION = `
-  mutation CreateCheckoutCart($lines: [CartLineInput!]!) {
-    cartCreate(input: { lines: $lines }) {
-      cart {
-        id
-        checkoutUrl
-      }
-      userErrors {
-        field
-        message
-      }
-    }
-  }
-`;
-
 /**
- * Fetches published products from Shopify and normalizes them for the local store.
+ * Fetches published products from Shopify via `/api/shopify` and normalizes them.
  */
 export async function fetchShopifyProducts(limit = 50) {
   if (!isShopifyConfigured()) return [];
 
-  const data = await shopifyFetch(PRODUCTS_QUERY, { first: limit });
-  const edges = data?.products?.edges || [];
+  const data = await callShopifyProxy({ action: 'products', limit });
+  const edges = data?.edges || [];
 
   return edges.map(({ node }) => {
     const variantNodes = (node.variants?.edges || []).map((e) => e.node);
@@ -150,28 +85,16 @@ export async function fetchShopifyProducts(limit = 50) {
 }
 
 /**
- * Creates a Shopify Cart with the given line items and returns its hosted checkoutUrl.
+ * Creates a hosted Shopify Checkout URL via `/api/shopify`.
  * @param {Array<{ merchandiseId: string, quantity: number }>} lines
  */
 export async function createShopifyCheckout(lines) {
   if (!isShopifyConfigured()) {
-    throw new Error('Shopify Storefront API is not configured.');
+    throw new Error('Shopify checkout is not enabled.');
   }
   if (!Array.isArray(lines) || !lines.length) {
     throw new Error('No items to checkout.');
   }
 
-  const data = await shopifyFetch(CART_CREATE_MUTATION, { lines });
-  const payload = data?.cartCreate;
-  if (payload?.userErrors?.length) {
-    throw new Error(payload.userErrors.map((e) => e.message).join('; '));
-  }
-  if (!payload?.cart?.checkoutUrl) {
-    throw new Error('Shopify did not return a checkout URL.');
-  }
-
-  return {
-    cartId: payload.cart.id,
-    checkoutUrl: payload.cart.checkoutUrl
-  };
+  return callShopifyProxy({ action: 'checkout', lines });
 }

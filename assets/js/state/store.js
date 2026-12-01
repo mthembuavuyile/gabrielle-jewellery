@@ -53,58 +53,57 @@ export function subscribeCatalog(listener) {
 }
 
 /**
- * Merges live Shopify products into the local catalogue by matching `handle` to `id`.
- * Keeps existing local products as fallback and appends any new Shopify-only products.
+ * Replaces the active catalogue with live Shopify products so Shopify Admin is the
+ * single source of truth (adds, edits, and deletions sync 1:1). Preserves custom
+ * local artwork views (such as "Worn view") when handles match.
  */
 export function syncShopifyProducts(shopifyProducts) {
-  if (!Array.isArray(shopifyProducts) || !shopifyProducts.length) return;
+  if (!Array.isArray(shopifyProducts)) return;
 
-  shopifyProducts.forEach((sp) => {
-    const existing = ALL_PRODUCTS.find(
-      (p) => p.id === sp.handle || p.title.toLowerCase() === sp.title.toLowerCase()
-    );
+  const localById = new Map(
+    [...PRODUCTS, ...VAULT_PRODUCTS].map((p) => [p.id, p])
+  );
 
-    if (existing) {
-      existing.shopifyId = sp.shopifyId;
-      existing.shopifyHandle = sp.handle;
-      existing.shopifyVariantMap = sp.variantMap;
-      existing.defaultShopifyVariantId = sp.defaultVariantId;
-      if (sp.price > 0) existing.price = sp.price;
-      if (sp.imageUrl) {
-        existing.imageUrl = sp.imageUrl;
-        existing.imageAlt = sp.imageAlt;
-      }
-      if (sp.variants.length) {
-        existing.variantLabel = sp.variantLabel || existing.variantLabel;
-        existing.variants = sp.variants;
-        const sel = selectedState[existing.id];
-        if (sel && !sp.variants.includes(sel.variant)) {
-          sel.variant = sp.variants[0];
-          sel.view = sp.variants[0];
-        }
-      }
-    } else {
-      const newProduct = {
-        id: sp.handle,
-        storefront: sp.storefront,
-        badge: sp.badge,
-        title: sp.title,
-        description: sp.description,
-        price: sp.price,
-        imageUrl: sp.imageUrl,
-        imageAlt: sp.imageAlt,
-        variantLabel: sp.variantLabel,
-        variants: sp.variants,
-        views: sp.variants,
-        shopifyId: sp.shopifyId,
-        shopifyHandle: sp.handle,
-        shopifyVariantMap: sp.variantMap,
-        defaultShopifyVariantId: sp.defaultVariantId
-      };
-      ALL_PRODUCTS.push(newProduct);
-      ensureSelectedState(newProduct);
+  const synced = shopifyProducts.map((sp) => {
+    const localMeta = localById.get(sp.handle);
+    const hasWornView = localMeta?.views?.includes('Worn view');
+    const views = sp.variants.length
+      ? hasWornView
+        ? [...sp.variants, 'Worn view']
+        : [...sp.variants]
+      : hasWornView
+        ? ['Worn view']
+        : [];
+
+    const product = {
+      id: sp.handle,
+      storefront: sp.storefront,
+      badge: sp.badge,
+      title: sp.title,
+      description: sp.description,
+      price: sp.price,
+      imageUrl: sp.imageUrl,
+      imageAlt: sp.imageAlt,
+      variantLabel: sp.variantLabel,
+      variants: sp.variants,
+      views,
+      shopifyId: sp.shopifyId,
+      shopifyHandle: sp.handle,
+      shopifyVariantMap: sp.variantMap,
+      defaultShopifyVariantId: sp.defaultVariantId
+    };
+
+    ensureSelectedState(product);
+    const sel = selectedState[product.id];
+    if (sel && sp.variants.length && !sp.variants.includes(sel.variant)) {
+      sel.variant = sp.variants[0];
+      sel.view = sp.variants[0];
     }
+    return product;
   });
+
+  ALL_PRODUCTS.length = 0;
+  ALL_PRODUCTS.push(...synced);
 
   // Update prices in existing cart items to reflect live Shopify pricing
   let cartChanged = false;

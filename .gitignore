@@ -1,3 +1,17 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
+# Dependencies
+node_modules/
+
+# Temporary bulk-import files
+shopify-products-import.csv
+
 # OS files
 .DS_Store
 Thumbs.db

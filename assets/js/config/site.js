@@ -17,9 +17,7 @@ export const SITE_CONFIG = Object.freeze({
   },
   shopify: {
     enabled: true,
-    storeDomain: 'maison-gabrielle-pdsbc5dq.myshopify.com',
-    storefrontAccessToken: 'd8862b909329194c866face895ad039b',
-    apiVersion: '2025-01'
+    apiEndpoint: '/api/shopify'
   },
   social: {
     instagramHandle: '@gabrielleholstenson',

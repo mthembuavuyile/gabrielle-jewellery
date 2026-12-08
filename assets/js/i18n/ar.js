@@ -220,10 +220,10 @@ export const AR_DICT = {
     shopCollection: 'تصفح المجموعة',
     remove: 'إزالة',
     estimatedTotal: 'الإجمالي التقديري',
-    note: 'تُؤكد غابرييل جميع الطلبات شخصياً بما يشمل التوفر والمقاس والتوصيل.',
-    vaultNote: 'تتزامن السلة بين متجري ميزون غابرييل. يمكنك إتمام الدفع أو طلب تأكيد شخصي.',
+    note: 'تؤكده غابرييل شخصياً.',
+    vaultNote: 'تتزامن السلة بين المتجرين.',
     proceedCheckout: 'المتابعة إلى الدفع',
-    requestConfirmation: 'طلب تأكيد شخصي للطلب'
+    requestConfirmation: 'طلب تأكيد الطلب'
   },
   enquiryModal: {
     eyebrow: 'ميزون غابرييل · الكونسيرج الخاص',

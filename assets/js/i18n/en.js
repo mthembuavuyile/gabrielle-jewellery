@@ -220,10 +220,10 @@ export const EN_DICT = {
     shopCollection: 'Shop the collection',
     remove: 'Remove',
     estimatedTotal: 'Estimated Total',
-    note: 'Orders are confirmed personally by Gabrielle, including availability, sizing and delivery.',
-    vaultNote: 'Cart syncs across both Maison Gabrielle storefronts. Proceed to checkout or request personal confirmation.',
+    note: 'Confirmed personally by Gabrielle.',
+    vaultNote: 'Cart syncs across both storefronts.',
     proceedCheckout: 'Proceed to Checkout',
-    requestConfirmation: 'Request Personal Order Confirmation'
+    requestConfirmation: 'Request Confirmation'
   },
   enquiryModal: {
     eyebrow: 'Maison Gabrielle · Private Concierge',

@@ -36,7 +36,8 @@ export const AR_DICT = {
     vaultTagline: 'أحجار نادرة · شهادات معتمدة · خزنة خاصة',
     discussEnquiry: 'ناقش طلباً خاصاً',
     requestViewing: 'طلب معاينة خاصة',
-    whatsappBtn: 'تواصل عبر واتساب'
+    whatsappBtn: 'تواصل عبر واتساب',
+    languageCurrency: 'اللغة والعملة'
   },
   hero: {
     eyebrow: 'أحجار نادرة · مجوهرات فاخرة · اقتناء خاص',

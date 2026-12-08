@@ -36,7 +36,8 @@ export const EN_DICT = {
     vaultTagline: 'Rare gems · Certified stones · Private vault',
     discussEnquiry: 'Discuss a private enquiry',
     requestViewing: 'Request Private Viewing',
-    whatsappBtn: 'Message on WhatsApp'
+    whatsappBtn: 'Message on WhatsApp',
+    languageCurrency: 'Currency & Language'
   },
   hero: {
     eyebrow: 'Rare gems · Fine jewellery · Private sourcing',

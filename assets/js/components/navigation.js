@@ -62,6 +62,13 @@ export function initNavigation({
     onOpenEnquiry?.(SITE_CONFIG.defaultEnquirySubject);
   });
 
+  mobileNavDrawer?.querySelectorAll('[data-mobile-nav-enquiry]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      closeMobileNav(false);
+      onOpenEnquiry?.(SITE_CONFIG.defaultEnquirySubject);
+    });
+  });
+
   window.addEventListener('resize', () => {
     if (window.innerWidth > SITE_CONFIG.breakpoints.mobileNav && isMobileNavOpen()) {
       closeMobileNav(false);

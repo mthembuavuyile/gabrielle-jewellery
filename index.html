@@ -96,12 +96,17 @@
   <aside class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation"
     aria-hidden="true">
     <div class="mobile-nav-header">
-      <div class="mobile-nav-brand">
-        <span class="mobile-nav-monogram">GH</span>
-        <span class="mobile-nav-title" data-i18n="brand.drawerTitle">Maison Gabrielle</span>
-      </div>
       <button type="button" class="mobile-nav-close" id="close-mobile-nav-btn"
         aria-label="Close navigation menu">&times;</button>
+      <span class="mobile-nav-title" data-i18n="brand.drawerTitle">Maison Gabrielle</span>
+      <button type="button" class="mobile-nav-header-action" data-mobile-nav-enquiry
+        aria-label="Discuss a private enquiry">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+      </button>
     </div>
 
     <nav class="mobile-nav-body" aria-label="Mobile Primary Navigation">
@@ -109,43 +114,80 @@
         <li>
           <a href="#approach" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.approach">Our approach</span>
+            <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </a>
         </li>
         <li>
           <a href="#shop" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.shop">Shop</span>
+            <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </a>
         </li>
         <li>
           <a href="#inspiration" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.inspiration">Jewellery inspiration</span>
+            <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </a>
         </li>
         <li>
           <a href="/rare-gems.html" data-i18n-href="/rare-gems.html" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.rareGemsVaultLink">Rare Gems &amp; Vault &#8599;</span>
+            <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </a>
         </li>
         <li>
           <a href="#bespoke" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.bespoke">Bespoke</span>
+            <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </a>
         </li>
         <li>
           <a href="#consultancy" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.consultancy">Consultancy</span>
+            <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </a>
         </li>
         <li>
           <a href="#contact" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.contact">Contact</span>
+            <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </a>
+        </li>
+        <li class="mobile-nav-locale-item">
+          <span class="mobile-nav-locale-label" data-i18n="nav.languageCurrency">Currency &amp; Language</span>
+          <button type="button" class="mobile-nav-locale-pill" data-open-locale-modal>
+            <span data-locale-trigger-label>EN &middot; AED</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
         </li>
       </ul>
     </nav>
 
     <div class="mobile-nav-footer">
-      <p class="mobile-nav-tagline" data-i18n="nav.tagline">Rare gems &middot; Fine jewellery &middot; Private sourcing</p>
       <div class="mobile-nav-actions">
         <button type="button" class="btn btn-primary btn-full" id="mobile-nav-enquiry-btn" data-i18n="nav.discussEnquiry">
           Discuss a private enquiry
@@ -153,11 +195,6 @@
         <a href="https://wa.me/27645280800?text=Hello%20Gabrielle%2C%20I%27d%20like%20to%20discuss%20an%20enquiry." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full" data-i18n="nav.whatsappBtn">
           Message on WhatsApp
         </a>
-      </div>
-      <div class="mobile-nav-locale-row">
-        <button type="button" class="header-utility-link" data-open-locale-modal data-locale-trigger-label>
-          EN &middot; AED
-        </button>
       </div>
     </div>
   </aside>
@@ -676,11 +713,11 @@
       <div class="locale-group">
         <span class="locale-group-label" data-i18n="localeModal.currencyLabel">Market &amp; Currency</span>
         <div class="locale-options-grid">
-          <button type="button" class="locale-option-btn" data-select-currency="AED" aria-pressed="true" data-i18n="localeModal.uaeMarket">
-            United Arab Emirates (AED)
-          </button>
           <button type="button" class="locale-option-btn" data-select-currency="USD" aria-pressed="false" data-i18n="localeModal.intlMarket">
             International (USD)
+          </button>
+          <button type="button" class="locale-option-btn" data-select-currency="AED" aria-pressed="true" data-i18n="localeModal.uaeMarket">
+            United Arab Emirates (AED)
           </button>
         </div>
       </div>

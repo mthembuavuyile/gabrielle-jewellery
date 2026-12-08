@@ -627,6 +627,10 @@
   position: relative;
 }
 
+.modal-card .eyebrow {
+  padding-inline-end: 28px;
+}
+
 .modal-card-wide {
   max-width: 680px;
   padding: 34px 32px;
@@ -921,14 +925,6 @@
   line-height: 1.6;
   color: var(--ink-muted);
   margin-bottom: 18px;
-}
-
-.mobile-nav-locale-row {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-light);
-  display: flex;
-  justify-content: center;
 }
 
 /* RTL Component Overrides */

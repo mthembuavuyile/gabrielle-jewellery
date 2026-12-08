@@ -107,7 +107,7 @@
 /* Section: The Collection (Shop) */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
   max-width: 920px;
   margin: 0 auto;
@@ -120,6 +120,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
 }
 
 .product-media-wrap {
@@ -130,6 +131,22 @@
   border: 1px solid #F0ECE6;
   overflow: hidden;
   margin-bottom: 14px;
+}
+
+.product-media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-media-link .product-photo,
+.product-media-link svg {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-media-link:hover .product-photo,
+.product-media-link:hover svg {
+  transform: scale(1.03);
 }
 
 .product-photo {
@@ -188,6 +205,15 @@
   line-height: 1.25;
   color: var(--ink-primary);
   margin-bottom: 8px;
+}
+
+.product-title-link {
+  color: inherit;
+  transition: color var(--transition);
+}
+
+.product-title-link:hover {
+  color: var(--accent-bronze);
 }
 
 .product-desc {
@@ -341,6 +367,116 @@
 .product-direct-sep {
   color: var(--border-mid);
   font-size: 0.7rem;
+}
+
+/* Product Detail Page */
+.product-detail-section {
+  padding: 44px 0 88px;
+}
+
+.product-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 28px;
+}
+
+.product-breadcrumb a {
+  color: var(--ink-secondary);
+  transition: color var(--transition);
+}
+
+.product-breadcrumb a:hover {
+  color: var(--accent-bronze);
+}
+
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: start;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.product-detail-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #FAF9F7;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.product-detail-info {
+  padding-top: 6px;
+}
+
+.product-detail-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+
+.product-detail-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.product-detail-price {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.product-detail-deposit {
+  font-size: 0.74rem;
+  color: var(--accent-bronze);
+  margin-bottom: 16px;
+}
+
+.product-detail-desc {
+  font-family: var(--font-serif-body);
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  margin-bottom: 26px;
+}
+
+.product-detail-meta {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.product-detail-state {
+  text-align: center;
+  padding: 64px 16px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.product-detail-state-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 /* Section: Jewellery Inspiration */

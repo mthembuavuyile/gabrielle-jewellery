@@ -60,6 +60,11 @@
   .concept-row.reverse-mobile .concept-plaque {
     order: -1;
   }
+
+  .product-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -114,10 +119,129 @@
   }
 
   .pillars-grid,
-  .products-grid,
   .inspiration-grid,
   .spectrum-grid {
     grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-card {
+    padding: 10px 10px 14px;
+  }
+
+  .product-media-wrap {
+    margin-bottom: 10px;
+  }
+
+  .product-badge {
+    top: 6px;
+    left: 6px;
+    padding: 3px 6px;
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+    max-width: calc(100% - 12px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .media-view-toggle {
+    right: 6px;
+    bottom: 6px;
+    padding: 4px 7px;
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+  }
+
+  .product-title {
+    font-size: 0.96rem;
+    line-height: 1.24;
+    margin-bottom: 5px;
+  }
+
+  .product-desc {
+    font-size: 0.68rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-price-row {
+    gap: 4px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .product-price {
+    font-size: 0.96rem;
+  }
+
+  .product-each {
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+  }
+
+  .variant-group {
+    margin-bottom: 10px;
+  }
+
+  .variant-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+
+  .variant-options {
+    gap: 6px;
+  }
+
+  .variant-swatch-thumb {
+    width: 32px;
+    height: 32px;
+  }
+
+  .variant-swatch-name {
+    font-size: 0.46rem;
+    letter-spacing: 0.08em;
+  }
+
+  .product-cta-stack {
+    gap: 6px;
+  }
+
+  .product-cta-stack .btn {
+    padding: 10px 8px;
+    font-size: 0.55rem;
+    letter-spacing: 0.11em;
+  }
+
+  .product-direct-links {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .product-direct-link {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .product-detail-section {
+    padding: 28px 0 60px;
+  }
+
+  .product-breadcrumb {
+    margin-bottom: 18px;
   }
 
   .hero {
@@ -210,5 +334,23 @@
     font-size: 0.48rem;
     letter-spacing: 0.32em;
     padding-left: 0.32em;
+  }
+
+  .products-grid {
+    gap: 8px;
+  }
+
+  .product-card {
+    padding: 8px 8px 12px;
+  }
+
+  .product-title {
+    font-size: 0.88rem;
+  }
+
+  .product-cta-stack .btn {
+    padding: 9px 6px;
+    font-size: 0.52rem;
+    letter-spacing: 0.09em;
   }
 }

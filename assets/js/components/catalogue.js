@@ -2,6 +2,7 @@ import { SITE_CONFIG } from '../config/site.js';
 import { INSPIRATIONS } from '../data/inspirations.js';
 import { SPECTRUM } from '../data/spectrum.js';
 import { formatAED } from '../utils/format.js';
+import { getProductUrl } from '../utils/productUrl.js';
 import {
   getProductArtwork,
   getInspirationArtwork,
@@ -19,7 +20,7 @@ import {
 } from '../state/store.js';
 import { showToast } from './toast.js';
 
-function renderProductMedia(product, current) {
+export function renderProductMedia(product, current) {
   const isWornActive = current.view === 'Worn view';
   const variantImg = current.variant ? product.shopifyVariantMap?.[current.variant]?.imageUrl : null;
   const imgUrl = !isWornActive ? variantImg || product.imageUrl : null;
@@ -79,15 +80,23 @@ function renderProductCards(grid, list) {
           ? `Reserve (${formatAED(product.stripeDeposit)})`
           : 'Buy now';
 
+      const nonDefaultVariant =
+        current.variant && current.variant !== product.variants?.[0] ? current.variant : null;
+      const productUrl = getProductUrl(product, nonDefaultVariant);
+
       return `
         <article class="product-card" id="card-${product.id}">
           <div>
             <div class="product-media-wrap">
               <span class="product-badge">${product.badge}</span>
-              ${renderProductMedia(product, current)}
+              <a href="${productUrl}" class="product-media-link" aria-label="View ${product.title}">
+                ${renderProductMedia(product, current)}
+              </a>
               ${wornToggleHTML}
             </div>
-            <h3 class="product-title">${product.title}</h3>
+            <h3 class="product-title">
+              <a href="${productUrl}" class="product-title-link">${product.title}</a>
+            </h3>
             <p class="product-desc">${product.description}</p>
           </div>
           <div class="product-bottom">

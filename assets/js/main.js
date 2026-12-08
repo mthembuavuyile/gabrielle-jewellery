@@ -1,4 +1,5 @@
 import { initCatalogue } from './components/catalogue.js';
+import { initProductDetail } from './components/productDetail.js';
 import { initCartDrawer } from './components/cartDrawer.js';
 import { initEnquiryModal } from './components/enquiryModal.js';
 import { initEnquiryPopup } from './components/enquiryPopup.js';
@@ -125,14 +126,22 @@ function bootstrap() {
     if (conciergeWidget.isOpen()) conciergeWidget.close();
   });
 
+  function handleProductCheckout(product, variant) {
+    const merchandiseId = getShopifyVariantId(product.id, variant);
+    launchShopifyCheckout(
+      [{ merchandiseId, quantity: 1 }],
+      () => stripeModal.openForProduct(product, variant)
+    );
+  }
+
   initCatalogue({
-    onStripeCheckout: (product, variant) => {
-      const merchandiseId = getShopifyVariantId(product.id, variant);
-      launchShopifyCheckout(
-        [{ merchandiseId, quantity: 1 }],
-        () => stripeModal.openForProduct(product, variant)
-      );
-    }
+    onStripeCheckout: handleProductCheckout
+  });
+
+  const productDetail = initProductDetail({
+    onStripeCheckout: handleProductCheckout,
+    onOpenEnquiry: (subject) => enquiryModal.open(subject),
+    isCatalogSyncing: isShopifyConfigured()
   });
 
   if (isShopifyConfigured()) {
@@ -142,6 +151,9 @@ function bootstrap() {
       })
       .catch((err) => {
         console.warn('Shopify catalog sync skipped (using local catalogue):', err.message);
+      })
+      .finally(() => {
+        productDetail.setSyncing(false);
       });
   }
 }

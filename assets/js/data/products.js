@@ -13,7 +13,15 @@ export const PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_horseshoe_pendant',
     variantLabel: 'Metal',
     variants: ['Gold', 'Platinum'],
-    views: ['Gold', 'Platinum', 'Worn view']
+    views: ['Gold', 'Platinum', 'Worn view'],
+    ar: {
+      badge: 'ألماس طبيعي',
+      title: 'قلادة حدوة الحصان المرصعة بالألماس',
+      description:
+        'حدوة حظ رقيقة لأميراتنا الصغيرات، مرصعة بأسلوب البافيه بالألماس الطبيعي المتلألئ على سلسلة ناعمة. متوفرة بالذهب والبلاتين.',
+      variantLabel: 'المعدن',
+      variants: { Gold: 'ذهب', Platinum: 'بلاتين' }
+    }
   },
   {
     id: 'love-arabic',
@@ -26,7 +34,15 @@ export const PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_love_arabic',
     variantLabel: 'Metal',
     variants: ['Gold', 'Platinum'],
-    views: []
+    views: [],
+    ar: {
+      badge: 'ألماس طبيعي',
+      title: 'قلادة «حب» بالخط العربي',
+      description:
+        'كلمة حب بخط عربي انسيابي مرصعة بالألماس الطبيعي ومزينة بحجرتي ألماس على سلسلة ناعمة. متوفرة بالذهب والبلاتين.',
+      variantLabel: 'المعدن',
+      variants: { Gold: 'ذهب', Platinum: 'بلاتين' }
+    }
   },
   {
     id: 'turquoise-hand',
@@ -39,7 +55,13 @@ export const PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_turquoise_hand',
     variantLabel: null,
     variants: [],
-    views: []
+    views: [],
+    ar: {
+      badge: 'ألماس طبيعي',
+      title: 'قلادة كف الفيروز والياقوت',
+      description:
+        'كف منحوتة من الفيروز الزاهي تتوسطها ياقوتة بقصة الإجاصة معلقة بحلقة من الذهب عيار 14 قيراطاً مرصعة بالألماس الطبيعي.'
+    }
   },
   {
     id: 'silk-bracelet',
@@ -52,7 +74,15 @@ export const PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_silk_bracelet',
     variantLabel: 'Silk',
     variants: ['Turquoise', 'Ivory', 'Red'],
-    views: ['Turquoise', 'Ivory', 'Red']
+    views: ['Turquoise', 'Ivory', 'Red'],
+    ar: {
+      badge: 'ألماس طبيعي',
+      title: 'سوار الحرير المرصع بالألماس',
+      description:
+        'خيط حرير ملفوف يدوياً تحيط به ألواح مفرغة مرصعة بالألماس الطبيعي مع اللؤلؤ والأحجار الكريمة وقفل ماسي. متوفر بثلاثة ألوان حرير.',
+      variantLabel: 'الحرير',
+      variants: { Turquoise: 'فيروزي', Ivory: 'عاجي', Red: 'أحمر' }
+    }
   },
   {
     id: 'colour-pendant',
@@ -65,7 +95,13 @@ export const PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_colour_pendant',
     variantLabel: null,
     variants: [],
-    views: []
+    views: [],
+    ar: {
+      badge: 'توقيع هولستنسون',
+      title: 'قلادة هولستنسون الملونة – البنفسجي والوردي',
+      description:
+        'قلادتنا المميزة: حجر وسطي دائري بلون بنفسجي زاهٍ تحيط به هالة من الأحجار الوردية ولمسة من الألماس على سلسلة ناعمة من الذهب الوردي.'
+    }
   },
   {
     id: 'pink-solitaire',
@@ -78,7 +114,13 @@ export const PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_pink_solitaire',
     variantLabel: null,
     variants: [],
-    views: []
+    views: [],
+    ar: {
+      badge: 'هولستنسون بينك',
+      title: 'قلادة سوليتير هولستنسون الوردي',
+      description:
+        'مستوحاة من هولستنسون بينك، حجر وردي دائري فريد مثبت بأربعة مخالب كلاسيكية من الذهب الوردي على سلسلة رقيقة – نقاء لوني خالد.'
+    }
   },
   {
     id: 'eternity-ring',
@@ -91,6 +133,12 @@ export const PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_eternity_ring',
     variantLabel: null,
     variants: [],
-    views: []
+    views: [],
+    ar: {
+      badge: 'هولستنسون بينك',
+      title: 'خاتم الأبدية الوردي من هولستنسون',
+      description:
+        'الخاتم المتناغم: حلقة كاملة من الأحجار الوردية بقصة الزمرد في الذهب الوردي مع حواف مرصعة بالألماس المتلألئ.'
+    }
   }
 ];

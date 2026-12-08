@@ -1,0 +1,91 @@
+MAISON GABRIELLE JEWELLERY — SHOPIFY SETUP & LAUNCH CHECKLIST
+================================================================
+
+This storefront uses a single codebase on Vercel:
+- English:  /            | /rare-gems        | /products/<handle>
+- Arabic:   /ar          | /ar/rare-gems     | /ar/products/<handle>
+- Currencies: AED (United Arab Emirates) & USD (International)
+
+The serverless proxy (/api/shopify.js) passes @inContext(country, language)
+directly to the Shopify Storefront GraphQL API:
+- EN + AED -> country: AE, language: EN
+- AR + AED -> country: AE, language: AR
+- EN + USD -> country: US, language: EN
+- AR + USD -> country: US, language: AR
+
+
+1. SHOPIFY MARKETS (AED & USD PRICING)
+--------------------------------------
+In Shopify Admin -> Settings -> Markets:
+1. Ensure "United Arab Emirates" is an active market with base currency AED.
+2. Ensure an International / United States market is active with currency USD
+   (since the proxy sends country: US when USD is selected).
+3. Choose how USD prices are calculated:
+   - Automatic currency conversion (live FX rate), OR
+   - Manual fixed USD prices per product if you prefer rounded luxury pricing.
+4. Note: Shopify Checkout automatically uses the currency and language of the
+   cart created via @inContext, so customers pay in AED or USD seamlessly.
+
+
+2. ARABIC TRANSLATIONS (SHOPIFY TRANSLATE & ADAPT)
+--------------------------------------------------
+Static interface text (navigation, buttons, cart drawer, concierge) is stored
+in /assets/js/i18n/en.js and /assets/js/i18n/ar.js.
+Product content comes directly from Shopify once connected:
+1. In Shopify Admin -> Settings -> Languages, add "Arabic" (ar) and publish it.
+2. Install Shopify's free "Translate & Adapt" app.
+3. Translate for each product:
+   - Product Title
+   - Product Description
+   - Product Type (used as the card badge, e.g. "Natural diamonds")
+   - Option Names (e.g. "Metal" -> "المعدن", "Silk" -> "الحرير")
+   - Option Values (e.g. "Gold" -> "ذهب", "Platinum" -> "بلاتين")
+4. Keep the Shopify product "Handle" in English ASCII (e.g. "horseshoe",
+   "love-arabic", "vault-argyle-pink") so URLs remain clean and consistent:
+   - /products/horseshoe
+   - /ar/products/horseshoe
+
+
+3. PRODUCT TAGGING & STOREFRONT ROUTING
+---------------------------------------
+- Boutique products (index.html): tag with "boutique" (default if untagged).
+- Rare Gems Vault products (rare-gems.html): tag with "vault" or "rare-gems".
+- Variant images: attach variant-specific photos in Shopify Admin so clicking
+  a swatch on the card or product page updates the photo automatically.
+- Do not change existing handles in _other/shopify-products-import.csv if you
+  want to preserve custom local SVG "Worn view" artwork when handles match.
+
+
+4. VERCEL ENVIRONMENT VARIABLES & STOREFRONT API SCOPES
+-------------------------------------------------------
+In Vercel Project Settings -> Environment Variables, confirm:
+- SHOPIFY_STORE_DOMAIN      (e.g. maison-gabrielle.myshopify.com)
+- SHOPIFY_STOREFRONT_TOKEN  (Storefront API access token)
+- SHOPIFY_API_VERSION       (e.g. 2025-01)
+
+Required Storefront API scopes (Headless channel / Custom app):
+- unauthenticated_read_product_listings
+- unauthenticated_read_product_inventory
+- unauthenticated_write_checkouts
+- unauthenticated_read_checkouts
+
+
+5. VAULT RESERVATION DEPOSITS VS FULL PAYMENT
+---------------------------------------------
+- Currently, when Shopify is connected (product.shopifyId exists), clicking
+  "Buy now" launches live Shopify Checkout for the variant's Shopify price.
+- If you want Rare Gems Vault items to accept a smaller 72-hour deposit online
+  instead of full stone price, either:
+  a) Create a dedicated "Reservation Deposit" variant or deposit product in
+     Shopify, OR
+  b) Keep high-value Vault reservations on Stripe Payment Links / Enquiry.
+
+
+6. THINGS TO KEEP IN MIND FOR FUTURE SEO / GROWTH
+-------------------------------------------------
+- Right now, /ar rewrites to index.html via vercel.json and translates on the
+  client side. This works cleanly for visitors and social sharing.
+- If Arabic Google organic search (SEO) on individual product URLs becomes a
+  major priority later, consider pre-rendering static /ar/*.html files at build
+  time (or moving to Next.js + next-intl) so search crawlers see Arabic HTML
+  and <link rel="alternate" hreflang="..."> tags before JavaScript runs.

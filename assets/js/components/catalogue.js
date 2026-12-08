@@ -1,7 +1,8 @@
 import { SITE_CONFIG } from '../config/site.js';
+import { getLocalizedField, subscribeLocale, t } from '../config/i18n.js';
 import { INSPIRATIONS } from '../data/inspirations.js';
 import { SPECTRUM } from '../data/spectrum.js';
-import { formatAED } from '../utils/format.js';
+import { formatPrice } from '../utils/format.js';
 import { getProductUrl } from '../utils/productUrl.js';
 import {
   getProductArtwork,
@@ -11,7 +12,10 @@ import {
 import {
   getCatalogProducts,
   getProductById,
+  getProductDisplay,
   getProductSelection,
+  getPriceFormatOptions,
+  getVariantDisplayName,
   getVariantPrice,
   selectProductVariant,
   toggleProductWornView,
@@ -35,6 +39,8 @@ function renderProductCards(grid, list) {
   grid.innerHTML = list
     .map((product) => {
       const current = getProductSelection(product.id);
+      const display = getProductDisplay(product);
+      const priceFmt = getPriceFormatOptions(product);
       const hasWornView = (product.views || []).includes('Worn view');
       const isWornActive = current.view === 'Worn view';
       const isVault = Boolean(product.stripeDeposit);
@@ -46,39 +52,40 @@ function renderProductCards(grid, list) {
             data-action="toggle-worn"
             data-product="${product.id}"
             aria-pressed="${isWornActive ? 'true' : 'false'}">
-            ${isWornActive ? 'Piece view' : 'Worn view'}
+            ${isWornActive ? t('product.pieceView') : t('product.wornView')}
           </button>`
         : '';
 
       const variantsHTML = product.variants?.length
         ? `<div class="variant-group">
-            <span class="variant-label">${product.variantLabel}:<strong class="variant-current">${current.variant}</strong></span>
-            <div class="variant-options" role="group" aria-label="Select ${product.variantLabel}">
+            <span class="variant-label">${display.variantLabel}:<strong class="variant-current">${getVariantDisplayName(product, current.variant)}</strong></span>
+            <div class="variant-options" role="group" aria-label="${display.variantLabel}">
               ${product.variants
-                .map(
-                  (v) => `
+                .map((v) => {
+                  const vLabel = getVariantDisplayName(product, v);
+                  return `
                 <button type="button"
                   class="variant-swatch ${current.variant === v ? 'active' : ''}"
                   data-action="select-variant"
                   data-product="${product.id}"
                   data-variant="${v}"
-                  title="${product.variantLabel}: ${v}"
-                  aria-label="${product.variantLabel}: ${v}"
+                  title="${display.variantLabel}: ${vLabel}"
+                  aria-label="${display.variantLabel}: ${vLabel}"
                   aria-pressed="${current.variant === v ? 'true' : 'false'}">
                   <span class="variant-swatch-thumb">${getProductArtwork(product.id, v)}</span>
-                  <span class="variant-swatch-name">${v}</span>
-                </button>`
-                )
+                  <span class="variant-swatch-name">${vLabel}</span>
+                </button>`;
+                })
                 .join('')}
             </div>
           </div>`
         : '';
 
       const instantCheckoutLabel = product.shopifyId
-        ? 'Buy now'
+        ? t('product.buyNow')
         : isVault
-          ? `Reserve (${formatAED(product.stripeDeposit)})`
-          : 'Buy now';
+          ? t('product.reserve', { amount: formatPrice(product.stripeDeposit, priceFmt) })
+          : t('product.buyNow');
 
       const nonDefaultVariant =
         current.variant && current.variant !== product.variants?.[0] ? current.variant : null;
@@ -88,26 +95,26 @@ function renderProductCards(grid, list) {
         <article class="product-card" id="card-${product.id}">
           <div>
             <div class="product-media-wrap">
-              <span class="product-badge">${product.badge}</span>
-              <a href="${productUrl}" class="product-media-link" aria-label="View ${product.title}">
+              <span class="product-badge">${display.badge}</span>
+              <a href="${productUrl}" class="product-media-link" aria-label="${display.title}">
                 ${renderProductMedia(product, current)}
               </a>
               ${wornToggleHTML}
             </div>
             <h3 class="product-title">
-              <a href="${productUrl}" class="product-title-link">${product.title}</a>
+              <a href="${productUrl}" class="product-title-link">${display.title}</a>
             </h3>
-            <p class="product-desc">${product.description}</p>
+            <p class="product-desc">${display.description}</p>
           </div>
           <div class="product-bottom">
             <div class="product-price-row">
-              <span class="product-price">${formatAED(displayPrice)}</span>
-              <span class="product-each">${isVault ? 'valuation' : 'each'}</span>
+              <span class="product-price">${formatPrice(displayPrice, priceFmt)}</span>
+              <span class="product-each">${isVault ? t('product.valuation') : t('product.each')}</span>
             </div>
             ${variantsHTML}
             <div class="product-cta-stack">
               <button type="button" class="btn btn-primary btn-full" data-action="add-to-cart" data-product="${product.id}">
-                Add to cart
+                ${t('product.addToCart')}
               </button>
               <button type="button" class="btn btn-outline btn-full" data-action="stripe-pay" data-product="${product.id}">
                 ${instantCheckoutLabel}
@@ -115,7 +122,7 @@ function renderProductCards(grid, list) {
             </div>
             <div class="product-direct-links">
               <a href="${SITE_CONFIG.social.instagramUrl}" target="_blank" rel="noopener noreferrer" class="product-direct-link">
-                Order on Instagram
+                ${t('product.orderInstagram')}
               </a>
             </div>
           </div>
@@ -137,15 +144,18 @@ export function renderInspiration() {
   const grid = document.getElementById('inspiration-grid');
   if (!grid) return;
 
-  grid.innerHTML = INSPIRATIONS.map(
-    (item) => `
+  grid.innerHTML = INSPIRATIONS.map((item) => {
+    const title = getLocalizedField(item, 'title');
+    const desc = getLocalizedField(item, 'desc');
+    const priceNote = getLocalizedField(item, 'priceNote');
+    return `
     <article class="inspo-card">
       <div class="inspo-media">${getInspirationArtwork(item.art)}</div>
-      <h3 class="inspo-title">${item.title}</h3>
-      <p class="inspo-desc">${item.desc}</p>
-      ${item.priceNote ? `<div class="inspo-tag">${item.priceNote}</div>` : ''}
-    </article>`
-  ).join('');
+      <h3 class="inspo-title">${title}</h3>
+      <p class="inspo-desc">${desc}</p>
+      ${priceNote ? `<div class="inspo-tag">${priceNote}</div>` : ''}
+    </article>`;
+  }).join('');
 }
 
 export function renderSpectrum() {
@@ -156,8 +166,8 @@ export function renderSpectrum() {
     (item) => `
     <article class="spectrum-card">
       <div class="spectrum-media">${getSpectrumDiamondSVG(item.key)}</div>
-      <h3 class="spectrum-title">${item.title}</h3>
-      <p class="spectrum-desc">${item.desc}</p>
+      <h3 class="spectrum-title">${getLocalizedField(item, 'title')}</h3>
+      <p class="spectrum-desc">${getLocalizedField(item, 'desc')}</p>
     </article>`
   ).join('');
 }
@@ -179,8 +189,10 @@ export function initCatalogue({ onStripeCheckout } = {}) {
       } else if (action === 'add-to-cart') {
         const result = addToCart(product);
         if (result) {
-          const suffix = result.variant ? ` (${result.variant})` : '';
-          showToast(`Added ${result.product.title}${suffix} to your cart`);
+          const display = getProductDisplay(result.product);
+          const vLabel = result.variant ? getVariantDisplayName(result.product, result.variant) : '';
+          const suffix = vLabel ? ` (${vLabel})` : '';
+          showToast(t('product.addedToCart', { title: `${display.title}${suffix}` }));
         }
       } else if (action === 'stripe-pay') {
         const item = getProductById(product);
@@ -192,8 +204,13 @@ export function initCatalogue({ onStripeCheckout } = {}) {
     });
   }
 
+  function renderAll() {
+    renderProducts();
+    renderInspiration();
+    renderSpectrum();
+  }
+
   subscribeCatalog(renderProducts);
-  renderProducts();
-  renderInspiration();
-  renderSpectrum();
+  subscribeLocale(renderAll);
+  renderAll();
 }

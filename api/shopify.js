@@ -4,8 +4,21 @@
  * only two whitelisted operations: `products` (read catalogue) and `checkout` (create cart).
  */
 
+const ALLOWED_LANGUAGES = new Set(['EN', 'AR']);
+const ALLOWED_COUNTRIES = new Set(['AE', 'US']);
+
+function resolveContext(body = {}) {
+  const rawLang = typeof body.language === 'string' ? body.language.trim().toUpperCase() : 'EN';
+  const rawCountry = typeof body.country === 'string' ? body.country.trim().toUpperCase() : 'AE';
+  return {
+    language: ALLOWED_LANGUAGES.has(rawLang) ? rawLang : 'EN',
+    country: ALLOWED_COUNTRIES.has(rawCountry) ? rawCountry : 'AE'
+  };
+}
+
 const PRODUCTS_QUERY = `
-  query GetCatalogProducts($first: Int!) {
+  query GetCatalogProducts($first: Int!, $country: CountryCode!, $language: LanguageCode!)
+  @inContext(country: $country, language: $language) {
     products(first: $first) {
       edges {
         node {
@@ -51,7 +64,8 @@ const PRODUCTS_QUERY = `
 `;
 
 const CART_CREATE_MUTATION = `
-  mutation CreateCheckoutCart($lines: [CartLineInput!]!) {
+  mutation CreateCheckoutCart($lines: [CartLineInput!]!, $country: CountryCode!, $language: LanguageCode!)
+  @inContext(country: $country, language: $language) {
     cartCreate(input: { lines: $lines }) {
       cart {
         id
@@ -105,11 +119,13 @@ module.exports = async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
     const { action } = body;
 
+    const context = resolveContext(body);
+
     if (action === 'products') {
       const limit = Math.min(Math.max(Number(body.limit) || 50, 1), 100);
-      const data = await shopifyGraphQL(PRODUCTS_QUERY, { first: limit });
-      res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
-      return res.status(200).json({ edges: data?.products?.edges || [] });
+      const data = await shopifyGraphQL(PRODUCTS_QUERY, { first: limit, ...context });
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json({ edges: data?.products?.edges || [], context });
     }
 
     if (action === 'checkout') {
@@ -131,7 +147,7 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: 'Invalid or empty checkout line items.' });
       }
 
-      const data = await shopifyGraphQL(CART_CREATE_MUTATION, { lines });
+      const data = await shopifyGraphQL(CART_CREATE_MUTATION, { lines, ...context });
       const payload = data?.cartCreate;
       if (payload?.userErrors?.length) {
         return res.status(400).json({ error: payload.userErrors.map((e) => e.message).join('; ') });

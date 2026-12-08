@@ -7,16 +7,16 @@
   <meta name="description"
     content="Maison Gabrielle Rare Gems & Collectors' Vault — Investment-grade coloured diamonds, unheated sapphires, Colombian emeralds, and private reservations via Stripe, WhatsApp, and Instagram." />
   <title>Maison Gabrielle — Rare Gems &amp; Collectors&rsquo; Vault</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/brand-gem-badge.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/brand-gem-badge.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
 </head>
 
-<body>
+<body data-page="vault">
 
   <!-- HEADER & STICKY NAVIGATION -->
   <header class="site-header">
@@ -31,20 +31,24 @@
       </button>
 
       <div class="header-utility-left">
-        <button type="button" class="header-utility-link" data-enquiry="Rare Gems — Private Enquiry">
+        <button type="button" class="header-utility-link" data-enquiry="Rare Gems — Private Enquiry" data-i18n="nav.enquire">
           Enquire
         </button>
-        <a href="#contact" class="header-utility-link">Contact</a>
+        <a href="#contact" class="header-utility-link" data-i18n="nav.contact">Contact</a>
+        <button type="button" class="header-utility-link" data-open-locale-modal data-locale-trigger-label
+          aria-label="Language and Currency">
+          EN &middot; AED
+        </button>
       </div>
 
       <div class="brand-monogram">GH</div>
-      <a href="rare-gems.html" class="brand-lockup" aria-label="Maison Gabrielle Rare Gems Vault">
+      <a href="/rare-gems.html" data-i18n-href="/rare-gems.html" class="brand-lockup" aria-label="Maison Gabrielle Rare Gems Vault">
         <span class="brand-gem-badge" aria-hidden="true">
-          <img src="assets/images/brand-gem-badge.svg" alt="" width="48" height="48" />
+          <img src="/assets/images/brand-gem-badge.svg" alt="" width="48" height="48" />
         </span>
-        <span class="brand-name">MAISON GABRIELLE</span>
+        <span class="brand-name" data-i18n="brand.name">MAISON GABRIELLE</span>
       </a>
-      <div class="brand-sub">R A R E &nbsp; G E M S &nbsp;&middot;&nbsp; V A U L T</div>
+      <div class="brand-sub" data-i18n="brand.subVault">R A R E &nbsp; G E M S &nbsp;&middot;&nbsp; V A U L T</div>
 
       <div class="header-utility-right">
         <a href="https://instagram.com/gabrielleholstenson" target="_blank" rel="noopener noreferrer"
@@ -78,10 +82,10 @@
     </div>
 
     <nav class="main-nav" aria-label="Vault Primary Navigation">
-      <a href="index.html">Fine jewellery</a>
-      <a href="#shop">Rare gems</a>
-      <a href="#rare-gems">Diamond spectrum</a>
-      <a href="#provenance">Provenance</a>
+      <a href="/index.html" data-i18n-href="/index.html" data-i18n="nav.fineJewellery">Fine jewellery</a>
+      <a href="#shop" data-i18n="nav.rareGems">Rare gems</a>
+      <a href="#rare-gems" data-i18n="nav.diamondSpectrum">Diamond spectrum</a>
+      <a href="#provenance" data-i18n="nav.provenance">Provenance</a>
     </nav>
   </header>
 
@@ -91,7 +95,7 @@
     <div class="mobile-nav-header">
       <div class="mobile-nav-brand">
         <span class="mobile-nav-monogram">GH</span>
-        <span class="mobile-nav-title">Rare Gems Vault</span>
+        <span class="mobile-nav-title" data-i18n="brand.vaultDrawerTitle">Rare Gems Vault</span>
       </div>
       <button type="button" class="mobile-nav-close" id="close-mobile-nav-btn"
         aria-label="Close navigation menu">&times;</button>
@@ -100,48 +104,53 @@
     <nav class="mobile-nav-body" aria-label="Mobile Vault Navigation">
       <ul class="mobile-nav-list">
         <li>
-          <a href="index.html" class="mobile-nav-link">
-            <span class="mobile-nav-link-text">&#8592; Fine Jewellery Boutique</span>
+          <a href="/index.html" data-i18n-href="/index.html" class="mobile-nav-link">
+            <span class="mobile-nav-link-text" data-i18n="nav.fineJewelleryBack">&#8592; Fine Jewellery Boutique</span>
           </a>
         </li>
         <li>
           <a href="#shop" class="mobile-nav-link">
-            <span class="mobile-nav-link-text">Vault Pieces</span>
+            <span class="mobile-nav-link-text" data-i18n="nav.vaultPieces">Vault Pieces</span>
           </a>
         </li>
         <li>
           <a href="#rare-gems" class="mobile-nav-link">
-            <span class="mobile-nav-link-text">Diamond Spectrum</span>
+            <span class="mobile-nav-link-text" data-i18n="nav.diamondSpectrum">Diamond Spectrum</span>
           </a>
         </li>
         <li>
           <a href="#provenance" class="mobile-nav-link">
-            <span class="mobile-nav-link-text">Provenance &amp; Grading</span>
+            <span class="mobile-nav-link-text" data-i18n="nav.provenanceGrading">Provenance &amp; Grading</span>
           </a>
         </li>
         <li>
           <a href="#newsletter" class="mobile-nav-link">
-            <span class="mobile-nav-link-text">Monthly Newsletter</span>
+            <span class="mobile-nav-link-text" data-i18n="nav.newsletter">Monthly Newsletter</span>
           </a>
         </li>
         <li>
           <a href="#contact" class="mobile-nav-link">
-            <span class="mobile-nav-link-text">Private Desk</span>
+            <span class="mobile-nav-link-text" data-i18n="nav.privateDesk">Private Desk</span>
           </a>
         </li>
       </ul>
     </nav>
 
     <div class="mobile-nav-footer">
-      <p class="mobile-nav-tagline">Rare gems &middot; Certified stones &middot; Private vault</p>
+      <p class="mobile-nav-tagline" data-i18n="nav.vaultTagline">Rare gems &middot; Certified stones &middot; Private vault</p>
       <div class="mobile-nav-actions">
-        <button type="button" class="btn btn-primary btn-full" id="mobile-nav-enquiry-btn">
+        <button type="button" class="btn btn-primary btn-full" id="mobile-nav-enquiry-btn" data-i18n="nav.requestViewing">
           Request Private Viewing
         </button>
         <a href="https://wa.me/27645280800?text=Hello%20Gabrielle%2C%20I%27d%20like%20to%20enquire%20about%20the%20Rare%20Gems%20Vault."
-          target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+          target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full" data-i18n="nav.whatsappBtn">
           Message on WhatsApp
         </a>
+      </div>
+      <div class="mobile-nav-locale-row">
+        <button type="button" class="header-utility-link" data-open-locale-modal data-locale-trigger-label>
+          EN &middot; AED
+        </button>
       </div>
     </div>
   </aside>
@@ -151,15 +160,15 @@
     <section class="hero">
       <div class="container">
         <div class="hero-inner">
-          <p class="eyebrow">Rare gems &middot; Coloured diamonds &middot; Private sourcing</p>
-          <h1 class="hero-title">Rare stones and<br />collector pieces.</h1>
-          <p class="hero-copy">
+          <p class="eyebrow" data-i18n="vaultHero.eyebrow">Rare gems &middot; Coloured diamonds &middot; Private sourcing</p>
+          <h1 class="hero-title" data-i18n-html="vaultHero.title">Rare stones and<br />collector pieces.</h1>
+          <p class="hero-copy" data-i18n="vaultHero.copy">
             Selected coloured diamonds, unheated sapphires and fine gemstones available for private acquisition or
             bespoke commissions with Gabrielle Holstenson.
           </p>
           <div class="hero-actions">
-            <a href="#shop" class="btn btn-primary">View available stones</a>
-            <button type="button" class="btn btn-outline" data-enquiry="Rare Gems — Private Viewing">
+            <a href="#shop" class="btn btn-primary" data-i18n="vaultHero.ctaPrimary">View available stones</a>
+            <button type="button" class="btn btn-outline" data-enquiry="Rare Gems — Private Viewing" data-i18n="vaultHero.ctaSecondary">
               Request a viewing
             </button>
           </div>
@@ -171,11 +180,11 @@
     <section id="shop" class="section-ivory">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Rare gems &middot; Certified natural stones</p>
-          <h2 class="section-title">Selected for private acquisition.</h2>
-          <p class="section-subtitle">
-            Each stone is accompanied by independent laboratory certification and can be reserved directly via Stripe
-            or discussed personally with Gabrielle.
+          <p class="eyebrow" data-i18n="vaultShop.eyebrow">Rare gems &middot; Certified natural stones</p>
+          <h2 class="section-title" data-i18n="vaultShop.title">Selected for private acquisition.</h2>
+          <p class="section-subtitle" data-i18n="vaultShop.subtitle">
+            Each stone is accompanied by independent laboratory certification and can be reserved directly or discussed
+            personally with Gabrielle.
           </p>
         </div>
 
@@ -184,9 +193,10 @@
         </div>
 
         <p class="section-footnote">
-          Stripe deposit links hold a stone exclusively for 72 hours while Gabrielle shares videos, grading reports and
-          delivery arrangements. Looking for ready-to-wear pieces? Visit our
-          <a href="index.html" class="inline-link">Fine Jewellery</a> page.
+          <span data-i18n="vaultShop.footnoteStart">Deposit reservations hold a stone exclusively for 72 hours while Gabrielle shares videos, grading reports and
+          delivery arrangements. Looking for ready-to-wear pieces? Visit our</span>
+          <a href="/index.html" data-i18n-href="/index.html" class="inline-link" data-i18n="vaultShop.footnoteLink">Fine Jewellery</a>
+          <span data-i18n="vaultShop.footnoteEnd">page.</span>
         </p>
       </div>
     </section>
@@ -195,9 +205,9 @@
     <section id="provenance" class="section-sand">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Assurance &amp; Discretion</p>
-          <h2 class="section-title">Independent grading.<br />Direct trade access.</h2>
-          <p class="section-subtitle">
+          <p class="eyebrow" data-i18n="provenance.eyebrow">Assurance &amp; Discretion</p>
+          <h2 class="section-title" data-i18n-html="provenance.title">Independent grading.<br />Direct trade access.</h2>
+          <p class="section-subtitle" data-i18n="provenance.subtitle">
             Operating concurrently alongside our Fine Jewellery Boutique, the Vault serves collectors and trade partners
             seeking rarity, transparent documentation, and personal guidance.
           </p>
@@ -206,8 +216,8 @@
         <div class="pillars-grid">
           <article class="pillar-card">
             <div class="pillar-num">01</div>
-            <h3 class="pillar-title">Laboratory certification</h3>
-            <p class="pillar-text">
+            <h3 class="pillar-title" data-i18n="provenance.p1Title">Laboratory certification</h3>
+            <p class="pillar-text" data-i18n="provenance.p1Text">
               Every coloured diamond and rare gemstone is presented with GIA, SSEF, or Gübelin origin and treatment
               reports verified prior to acquisition.
             </p>
@@ -215,17 +225,17 @@
 
           <article class="pillar-card">
             <div class="pillar-num">02</div>
-            <h3 class="pillar-title">Stripe private reservations</h3>
-            <p class="pillar-text">
-              Secure a stone immediately via a dedicated Stripe Payment Link deposit while finalising setting choices,
+            <h3 class="pillar-title" data-i18n="provenance.p2Title">Private reservations</h3>
+            <p class="pillar-text" data-i18n="provenance.p2Text">
+              Secure a stone immediately via a private reservation deposit while finalising setting choices,
               viewing appointments, or wire settlement.
             </p>
           </article>
 
           <article class="pillar-card">
             <div class="pillar-num">03</div>
-            <h3 class="pillar-title">Insured global viewing</h3>
-            <p class="pillar-text">
+            <h3 class="pillar-title" data-i18n="provenance.p3Title">Insured global viewing</h3>
+            <p class="pillar-text" data-i18n="provenance.p3Text">
               Private appointments at Almas Tower in Dubai, or arranged discreetly in London, Riyadh, Doha, Hong Kong,
               and South Africa.
             </p>
@@ -238,9 +248,9 @@
     <section id="rare-gems" class="section-ivory">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">The coloured diamond spectrum</p>
-          <h2 class="section-title">Rare hues. Individual character.</h2>
-          <p class="section-subtitle">
+          <p class="eyebrow" data-i18n="spectrum.eyebrow">The coloured diamond spectrum</p>
+          <h2 class="section-title" data-i18n="spectrum.title">Rare hues. Individual character.</h2>
+          <p class="section-subtitle" data-i18n="spectrum.vaultSubtitle">
             Seeking a specific carat weight, colour intensity, or origin? Share your brief and Gabrielle will search our
             international trade networks on your behalf.
           </p>
@@ -255,21 +265,21 @@
     <!-- CONTACT -->
     <section id="contact" class="contact-section">
       <div class="container">
-        <h2 class="section-title">Private Vault Desk.<br />Direct access worldwide.</h2>
-        <p class="contact-copy">
+        <h2 class="section-title" data-i18n-html="contact.vaultTitle">Private Vault Desk.<br />Direct access worldwide.</h2>
+        <p class="contact-copy" data-i18n="contact.vaultCopy">
           Reach Gabrielle directly via WhatsApp, Instagram Sales, or email to request stone videos, dossiers, or a
           custom sourcing search.
         </p>
         <div class="contact-actions">
           <a href="mailto:gabrielleholstenson@gmail.com?subject=Maison%20Gabrielle%20%E2%80%94%20Rare%20Gems%20Enquiry"
-            class="btn btn-primary">
+            class="btn btn-primary" data-i18n="contact.emailBtn">
             Email Gabrielle
           </a>
           <a href="https://wa.me/27645280800?text=Hello%20Gabrielle%2C%20I%27d%20like%20to%20discuss%20a%20rare%20gem%20enquiry."
-            target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="contact.whatsappBtn">
             WhatsApp
           </a>
-          <button type="button" class="btn btn-outline" data-enquiry="Rare Gems — Sourcing Brief">
+          <button type="button" class="btn btn-outline" data-enquiry="Rare Gems — Sourcing Brief" data-i18n="contact.briefBtn">
             Send a brief online
           </button>
         </div>
@@ -279,18 +289,18 @@
     <!-- MONTHLY NEWSLETTER -->
     <section id="newsletter" class="newsletter-section" aria-labelledby="newsletter-heading">
       <div class="container">
-        <h2 class="newsletter-title" id="newsletter-heading">Monthly newsletter updates</h2>
+        <h2 class="newsletter-title" id="newsletter-heading" data-i18n="newsletter.title">Monthly newsletter updates</h2>
         <form class="newsletter-form" id="newsletter-form" novalidate>
           <label for="newsletter-email" class="sr-only">Email address</label>
           <input type="email" id="newsletter-email" class="newsletter-input" name="email" placeholder="Email"
-            autocomplete="email" required />
-          <button type="submit" class="newsletter-submit">Register</button>
+            data-i18n-placeholder="newsletter.emailPlaceholder" autocomplete="email" required />
+          <button type="submit" class="newsletter-submit" data-i18n="newsletter.register">Register</button>
         </form>
         <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
         <div class="newsletter-links-bar">
-          <a href="#newsletter" class="newsletter-link" data-open-newsletter-issue>Read latest issue</a>
+          <a href="#newsletter" class="newsletter-link" data-open-newsletter-issue data-i18n="newsletter.readIssue">Read latest issue</a>
           <span class="newsletter-link-sep" aria-hidden="true">&middot;</span>
-          <a href="index.html" class="newsletter-link">Fine jewellery page</a>
+          <a href="/index.html" data-i18n-href="/index.html" class="newsletter-link" data-i18n="newsletter.fineJewelleryPage">Fine jewellery page</a>
         </div>
       </div>
     </section>
@@ -298,12 +308,12 @@
     <!-- FOOTER -->
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-brand">MAISON GABRIELLE JEWELLERY</div>
+        <div class="footer-brand" data-i18n="footer.brand">MAISON GABRIELLE JEWELLERY</div>
         <div class="footer-links">
           <div><a href="mailto:gabrielleholstenson@gmail.com">gabrielleholstenson@gmail.com</a></div>
-          <div>Instagram (Sales): <a href="https://instagram.com/gabrielleholstenson" target="_blank"
+          <div><span data-i18n="footer.instagramSales">Instagram (Sales):</span> <a href="https://instagram.com/gabrielleholstenson" target="_blank"
               rel="noopener noreferrer">@gabrielleholstenson</a></div>
-          <div>WhatsApp: <a href="https://wa.me/27645280800" target="_blank" rel="noopener noreferrer">+27 64 528
+          <div><span data-i18n="footer.whatsapp">WhatsApp:</span> <a href="https://wa.me/27645280800" target="_blank" rel="noopener noreferrer">+27 64 528
               0800</a></div>
           <div class="footer-social-links">
             <a href="https://instagram.com/gabrielleholstenson" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -316,11 +326,11 @@
             &middot;
             <a href="https://tiktok.com/@gabrielleholstenson" target="_blank" rel="noopener noreferrer">TikTok</a>
           </div>
-          <div>Floor 52, Almas Tower, Jumeirah Lakes Towers (JLT), Dubai, UAE</div>
+          <div data-i18n="footer.address">Floor 52, Almas Tower, Jumeirah Lakes Towers (JLT), Dubai, UAE</div>
         </div>
-        <div class="footer-cities">Dubai &middot; Doha &middot; Riyadh &middot; London &middot; Hong Kong &middot;
+        <div class="footer-cities" data-i18n="footer.cities">Dubai &middot; Doha &middot; Riyadh &middot; London &middot; Hong Kong &middot;
           South Africa &middot; Worldwide</div>
-        <div class="footer-copy">&copy; Maison Gabrielle Jewellery &middot; Gabrielle Holstenson &middot; All
+        <div class="footer-copy" data-i18n="footer.copy">&copy; Maison Gabrielle Jewellery &middot; Gabrielle Holstenson &middot; All
           enquiries by appointment</div>
       </div>
     </footer>
@@ -335,7 +345,7 @@
           d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 9H7V9h10v2zm-4 3H7v-2h6v2z" />
       </svg>
     </span>
-    <span>Private Concierge</span>
+    <span data-i18n="concierge.launcher">Private Concierge</span>
   </button>
 
   <section class="concierge-widget" id="concierge-widget" role="dialog" aria-label="Maison Concierge"
@@ -343,12 +353,12 @@
     <header class="concierge-header">
       <div class="concierge-header-brand">
         <span class="concierge-avatar">
-          <img src="assets/images/brand-gem-badge.svg" alt="" width="38" height="38" />
+          <img src="/assets/images/brand-gem-badge.svg" alt="" width="38" height="38" />
           <span class="concierge-status-dot" aria-hidden="true"></span>
         </span>
         <div class="concierge-header-text">
-          <span class="concierge-title">Maison Concierge</span>
-          <span class="concierge-status">Available now</span>
+          <span class="concierge-title" data-i18n="concierge.title">Maison Concierge</span>
+          <span class="concierge-status" data-i18n="concierge.status">Available now</span>
         </div>
       </div>
       <button type="button" class="concierge-close" id="concierge-close-btn"
@@ -360,7 +370,7 @@
       <div class="concierge-quick-replies" id="concierge-quick-replies"></div>
       <form class="concierge-input-bar" id="concierge-form">
         <input type="text" class="concierge-input" id="concierge-input" placeholder="Write a message..."
-          autocomplete="off" aria-label="Write a message to Maison Concierge" />
+          data-i18n-placeholder="concierge.placeholder" autocomplete="off" aria-label="Write a message to Maison Concierge" />
         <button type="submit" class="concierge-send-btn" aria-label="Send message">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -381,15 +391,15 @@
               d="M21.84 18.67c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.09 1.3 3.3c.16.21 2.25 3.44 5.45 4.82.76.33 1.36.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z" />
           </svg>
         </span>
-        <p class="eyebrow">Direct Message</p>
-        <h3 class="concierge-whatsapp-title">Continue on WhatsApp</h3>
-        <p class="concierge-whatsapp-copy">
+        <p class="eyebrow" data-i18n="concierge.whatsappEyebrow">Direct Message</p>
+        <h3 class="concierge-whatsapp-title" data-i18n="concierge.whatsappTitle">Continue on WhatsApp</h3>
+        <p class="concierge-whatsapp-copy" data-i18n="concierge.whatsappCopy">
           Prefer to speak directly with Gabrielle? Start a private WhatsApp conversation for stone dossiers, viewings,
-          or Stripe reservation assistance.
+          or reservation assistance.
         </p>
         <a id="concierge-whatsapp-link"
           href="https://wa.me/27645280800?text=Hello%20Gabrielle%2C%20I%27d%20like%20to%20discuss%20a%20Rare%20Gems%20Vault%20enquiry."
-          target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+          target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" data-i18n="concierge.whatsappCta">
           Message on WhatsApp
         </a>
       </div>
@@ -421,17 +431,17 @@
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
     <div class="cart-drawer-header">
-      <h2 class="cart-drawer-title">Your cart</h2>
+      <h2 class="cart-drawer-title" data-i18n="cart.title">Your cart</h2>
       <button type="button" class="cart-close-btn" id="close-cart-btn" aria-label="Close cart">&times;</button>
     </div>
     <div class="cart-drawer-body" id="cart-body"></div>
     <div class="cart-drawer-footer" id="cart-footer" hidden>
       <div class="cart-subtotal-row">
-        <span class="eyebrow">Estimated Total</span>
+        <span class="eyebrow" data-i18n="cart.estimatedTotal">Estimated Total</span>
         <span class="product-price" id="cart-subtotal">AED 0.00</span>
       </div>
-      <p class="cart-note">
-        Cart syncs across both Maison Gabrielle storefronts. Pay directly via Stripe or request personal confirmation.
+      <p class="cart-note" data-i18n="cart.vaultNote">
+        Cart syncs across both Maison Gabrielle storefronts. Proceed to checkout or request personal confirmation.
       </p>
       <div class="cart-footer-actions">
         <button type="button" class="btn btn-primary btn-full btn-stripe" id="checkout-stripe-btn">
@@ -440,9 +450,9 @@
             <rect x="2" y="5" width="20" height="14" rx="2" />
             <line x1="2" y1="10" x2="22" y2="10" />
           </svg>
-          <span>Proceed to Checkout</span>
+          <span data-i18n="cart.proceedCheckout">Proceed to Checkout</span>
         </button>
-        <button type="button" class="btn btn-outline btn-full" id="checkout-enquiry-btn">
+        <button type="button" class="btn btn-outline btn-full" id="checkout-enquiry-btn" data-i18n="cart.requestConfirmation">
           Request Personal Order Confirmation
         </button>
       </div>
@@ -453,89 +463,71 @@
   <div class="modal-overlay" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
     <div class="modal-card">
       <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close modal">&times;</button>
-      <p class="eyebrow">Maison Gabrielle &middot; Rare Gems Vault</p>
-      <h3 class="section-title modal-heading" id="modal-heading">Discuss a private enquiry</h3>
+      <p class="eyebrow" data-i18n="enquiryModal.vaultEyebrow">Maison Gabrielle &middot; Rare Gems Vault</p>
+      <h3 class="section-title modal-heading" id="modal-heading" data-i18n="enquiryModal.heading">Discuss a private enquiry</h3>
       <form id="enquiry-form">
         <div class="form-field">
-          <label for="enq-subject">Subject / Stone of Interest</label>
+          <label for="enq-subject" data-i18n="enquiryModal.stoneSubjectLabel">Subject / Stone of Interest</label>
           <input type="text" id="enq-subject" required value="Rare Gems Vault — Private Enquiry" />
         </div>
         <div class="form-field">
-          <label for="enq-name">Your Name</label>
-          <input type="text" id="enq-name" placeholder="Full name" required />
+          <label for="enq-name" data-i18n="enquiryModal.nameLabel">Your Name</label>
+          <input type="text" id="enq-name" placeholder="Full name" data-i18n-placeholder="enquiryModal.namePlaceholder" required />
         </div>
         <div class="form-field">
-          <label for="enq-contact">Email or WhatsApp</label>
-          <input type="text" id="enq-contact" placeholder="Email address or phone number" required />
+          <label for="enq-contact" data-i18n="enquiryModal.contactLabel">Email or WhatsApp</label>
+          <input type="text" id="enq-contact" placeholder="Email address or phone number" data-i18n-placeholder="enquiryModal.contactPlaceholder" required />
         </div>
         <div class="form-field">
-          <label for="enq-notes">Your Brief</label>
+          <label for="enq-notes" data-i18n="enquiryModal.notesLabel">Your Brief</label>
           <textarea id="enq-notes" rows="4"
-            placeholder="Share details on carat weight, colour hue, certification, viewing location or timeline..."></textarea>
+            placeholder="Share details on carat weight, colour hue, certification, viewing location or timeline..."
+            data-i18n-placeholder="enquiryModal.notesPlaceholder"></textarea>
         </div>
         <div class="modal-actions">
-          <button type="submit" class="btn btn-primary">Send via Email</button>
-          <button type="button" class="btn btn-outline" id="send-whatsapp-enquiry">Send via WhatsApp</button>
+          <button type="submit" class="btn btn-primary" data-i18n="enquiryModal.sendEmail">Send via Email</button>
+          <button type="button" class="btn btn-outline" id="send-whatsapp-enquiry" data-i18n="enquiryModal.sendWhatsapp">Send via WhatsApp</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- NON-INTRUSIVE IMMEDIATE ENQUIRY OPTIONS TRAY -->
-  <aside class="enquiry-tray" id="welcome-enquiry-popup" role="region"
-    aria-labelledby="welcome-popup-heading" aria-hidden="true">
-    <div class="enquiry-tray-header">
-      <div>
-        <p class="eyebrow">Vault Enquiry Options</p>
-        <h3 class="enquiry-tray-heading" id="welcome-popup-heading">How may we assist you?</h3>
+  <!-- LANGUAGE & CURRENCY MODAL -->
+  <div class="modal-overlay" id="locale-modal" role="dialog" aria-modal="true" aria-labelledby="locale-modal-heading">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-locale-modal-btn" aria-label="Close modal">&times;</button>
+      <p class="eyebrow" data-i18n="localeModal.eyebrow">Maison Gabrielle &middot; Region &amp; Language</p>
+      <h3 class="section-title modal-heading" id="locale-modal-heading" data-i18n="localeModal.heading">Language &amp; Currency</h3>
+
+      <div class="locale-group">
+        <span class="locale-group-label" data-i18n="localeModal.languageLabel">Language</span>
+        <div class="locale-options-grid">
+          <button type="button" class="locale-option-btn" data-select-locale="en" aria-pressed="true">English</button>
+          <button type="button" class="locale-option-btn" data-select-locale="ar" aria-pressed="false">العربية</button>
+        </div>
       </div>
-      <button type="button" class="enquiry-tray-close" id="close-welcome-popup-btn"
-        aria-label="Dismiss enquiry options">&times;</button>
-    </div>
 
-    <div class="enquiry-tray-list">
-      <button type="button" class="enquiry-tray-item" data-popup-action="enquiry"
-        data-popup-subject="Rare Gems Vault — Private Sourcing Brief">
-        <span class="enquiry-tray-item-title">Private Sourcing &amp; Rare Gems</span>
-        <span class="enquiry-tray-arrow" aria-hidden="true">&rarr;</span>
-      </button>
+      <div class="locale-group">
+        <span class="locale-group-label" data-i18n="localeModal.currencyLabel">Market &amp; Currency</span>
+        <div class="locale-options-grid">
+          <button type="button" class="locale-option-btn" data-select-currency="AED" aria-pressed="true" data-i18n="localeModal.uaeMarket">
+            United Arab Emirates (AED)
+          </button>
+          <button type="button" class="locale-option-btn" data-select-currency="USD" aria-pressed="false" data-i18n="localeModal.intlMarket">
+            International (USD)
+          </button>
+        </div>
+      </div>
 
-      <button type="button" class="enquiry-tray-item" data-popup-action="scroll" data-popup-target="#shop">
-        <span class="enquiry-tray-item-title">Reserve Vault Stone via Stripe</span>
-        <span class="enquiry-tray-arrow" aria-hidden="true">&rarr;</span>
-      </button>
+      <p class="locale-modal-note" data-i18n="localeModal.note">
+        Prices and checkout adjust automatically to your selected market and language.
+      </p>
 
-      <button type="button" class="enquiry-tray-item" data-popup-action="enquiry"
-        data-popup-subject="Private Viewing Appointment — Almas Tower Dubai">
-        <span class="enquiry-tray-item-title">Book a Private Viewing</span>
-        <span class="enquiry-tray-arrow" aria-hidden="true">&rarr;</span>
-      </button>
-
-      <a href="https://wa.me/27645280800?text=Hello%20Gabrielle%2C%20I%27d%20like%20to%20enquire%20about%20the%20Rare%20Gems%20Vault."
-        target="_blank" rel="noopener noreferrer" class="enquiry-tray-item" data-popup-action="external">
-        <span class="enquiry-tray-item-title">WhatsApp Gabrielle</span>
-        <span class="enquiry-tray-arrow" aria-hidden="true">&#8599;</span>
-      </a>
-
-      <a href="https://instagram.com/gabrielleholstenson" target="_blank" rel="noopener noreferrer"
-        class="enquiry-tray-item" data-popup-action="external">
-        <span class="enquiry-tray-item-title">Instagram Sales (@gabrielleholstenson)</span>
-        <span class="enquiry-tray-arrow" aria-hidden="true">&#8599;</span>
-      </a>
-
-      <button type="button" class="enquiry-tray-item" data-popup-action="scroll" data-popup-target="#newsletter">
-        <span class="enquiry-tray-item-title">Monthly Newsletter Registration</span>
-        <span class="enquiry-tray-arrow" aria-hidden="true">&rarr;</span>
+      <button type="button" class="btn btn-primary btn-full" id="apply-locale-btn" data-i18n="localeModal.apply">
+        Continue
       </button>
     </div>
-
-    <div class="enquiry-tray-footer">
-      <a href="index.html" class="welcome-switch-link">&#8592; Fine Jewellery Boutique</a>
-      <button type="button" class="welcome-dismiss-link" id="dismiss-welcome-popup-btn">
-        Not now
-      </button>
-    </div>
-  </aside>
+  </div>
 
   <!-- STRIPE PAYMENT LINK DEMO MODAL -->
   <div class="modal-overlay" id="stripe-modal" role="dialog" aria-modal="true" aria-labelledby="stripe-modal-heading">
@@ -614,13 +606,13 @@
           Riyadh.
         </p>
         <ul class="issue-highlights">
-          <li><strong>Vault Highlight:</strong> 1.42 ct Fancy Intense Pink Pear Diamond — available for private reservation via Stripe.</li>
+          <li><strong>Vault Highlight:</strong> 1.42 ct Fancy Intense Pink Pear Diamond — available for private reservation.</li>
           <li><strong>Boutique Edition:</strong> Natural diamond horseshoe &amp; Arabic calligraphy pendants in 18k gold &amp; platinum.</li>
-          <li><strong>Direct Sales:</strong> Instant reservations via Stripe Payment Links, WhatsApp, and Instagram <strong>@gabrielleholstenson</strong>.</li>
+          <li><strong>Direct Sales:</strong> Instant reservations via online checkout, WhatsApp, and Instagram <strong>@gabrielleholstenson</strong>.</li>
         </ul>
       </div>
       <div class="modal-actions">
-        <a href="index.html" class="btn btn-primary">Visit Fine Jewellery Boutique</a>
+        <a href="/index.html" data-i18n-href="/index.html" class="btn btn-primary" data-i18n="product.fineJewellery">Visit Fine Jewellery Boutique</a>
         <a href="https://instagram.com/gabrielleholstenson" target="_blank" rel="noopener noreferrer"
           class="btn btn-outline">Follow on Instagram</a>
       </div>
@@ -630,7 +622,7 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
 </body>
 
 </html>

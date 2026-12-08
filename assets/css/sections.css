@@ -479,6 +479,26 @@
   margin-top: 24px;
 }
 
+/* RTL Section Overrides */
+[dir="rtl"] .product-badge {
+  left: auto;
+  right: 12px;
+}
+
+[dir="rtl"] .media-view-toggle {
+  right: auto;
+  left: 12px;
+}
+
+[dir="rtl"] .variant-current {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+[dir="rtl"] .newsletter-input {
+  padding: 11px 0 10px 14px;
+}
+
 /* Section: Jewellery Inspiration */
 .inspiration-grid {
   display: grid;

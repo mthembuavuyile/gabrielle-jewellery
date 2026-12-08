@@ -46,6 +46,11 @@
     right: 20px;
   }
 
+  [dir="rtl"] .header-utility-right {
+    right: auto;
+    left: 20px;
+  }
+
   .pillars-grid,
   .inspiration-grid,
   .spectrum-grid {
@@ -74,11 +79,21 @@
     font-size: 0.74rem;
   }
 
+  [dir="rtl"] .concierge-launcher {
+    right: auto;
+    left: 16px;
+  }
+
   .concierge-widget {
     right: 12px;
     bottom: 12px;
     width: calc(100vw - 24px);
     height: min(500px, calc(100dvh - 24px));
+  }
+
+  [dir="rtl"] .concierge-widget {
+    right: auto;
+    left: 12px;
   }
 }
 
@@ -93,8 +108,18 @@
     height: 38px;
   }
 
+  [dir="rtl"] .mobile-menu-trigger {
+    left: auto;
+    right: 10px;
+  }
+
   .header-utility-right {
     right: 10px;
+  }
+
+  [dir="rtl"] .header-utility-right {
+    right: auto;
+    left: 10px;
   }
 
   .header-cart-trigger {
@@ -236,6 +261,16 @@
     letter-spacing: 0.1em;
   }
 
+  [dir="rtl"] .product-badge {
+    left: auto;
+    right: 6px;
+  }
+
+  [dir="rtl"] .media-view-toggle {
+    right: auto;
+    left: 6px;
+  }
+
   .product-detail-section {
     padding: 28px 0 60px;
   }
@@ -280,17 +315,20 @@
     padding: 12px 20px;
   }
 
-  .enquiry-tray {
-    left: 12px;
-    right: 12px;
-    bottom: 62px;
-    width: auto;
-    max-width: none;
-    padding: 16px 16px 14px;
+  .modal-card {
+    padding: 26px 20px;
   }
 
   .modal-card-wide {
     padding: 26px 20px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
   }
 
   .stripe-summary-top {
@@ -312,8 +350,18 @@
     left: 8px;
   }
 
+  [dir="rtl"] .mobile-menu-trigger {
+    left: auto;
+    right: 8px;
+  }
+
   .header-utility-right {
     right: 8px;
+  }
+
+  [dir="rtl"] .header-utility-right {
+    right: auto;
+    left: 8px;
   }
 
   .brand-lockup {

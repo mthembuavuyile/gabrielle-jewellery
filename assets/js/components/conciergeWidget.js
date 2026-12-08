@@ -1,20 +1,18 @@
 import { SITE_CONFIG } from '../config/site.js';
-import { CONCIERGE_CONTENT } from '../data/concierge.js';
+import { getLocale, subscribeLocale } from '../config/i18n.js';
+import { getConciergeContent } from '../data/concierge.js';
 
-/**
- * Finds a curated sample concierge response for a user message.
- */
-function resolveConciergeReply(text) {
+function resolveConciergeReply(text, content) {
   const normalized = text.toLowerCase();
-  const match = CONCIERGE_CONTENT.responses.find((entry) =>
+  const match = content.responses.find((entry) =>
     entry.keywords.some((kw) => normalized.includes(kw))
   );
   if (match) {
     return { reply: match.reply, action: match.action };
   }
   return {
-    reply: CONCIERGE_CONTENT.fallbackReply,
-    action: CONCIERGE_CONTENT.fallbackAction
+    reply: content.fallbackReply,
+    action: content.fallbackAction
   };
 }
 
@@ -45,6 +43,10 @@ export function initConciergeWidget({ onOpenEnquiry }) {
 
   let initialized = false;
   let replyTimer = null;
+
+  function getContent() {
+    return getConciergeContent(getLocale());
+  }
 
   function isOpen() {
     return widget.classList.contains('open');
@@ -108,12 +110,22 @@ export function initConciergeWidget({ onOpenEnquiry }) {
 
   function renderQuickReplies() {
     if (!quickRepliesEl) return;
-    quickRepliesEl.innerHTML = CONCIERGE_CONTENT.quickReplies
+    const content = getContent();
+    quickRepliesEl.innerHTML = content.quickReplies
       .map(
         (prompt) =>
           `<button type="button" class="concierge-chip" data-quick-reply="${prompt}">${prompt}</button>`
       )
       .join('');
+  }
+
+  function syncWhatsAppLink() {
+    const content = getContent();
+    if (whatsappLink) {
+      whatsappLink.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+        content.whatsappPanel.defaultText
+      )}`;
+    }
   }
 
   function handleUserMessage(rawText) {
@@ -128,7 +140,7 @@ export function initConciergeWidget({ onOpenEnquiry }) {
 
     replyTimer = setTimeout(() => {
       typingNode?.remove();
-      const { reply, action } = resolveConciergeReply(text);
+      const { reply, action } = resolveConciergeReply(text, getContent());
       appendMessage('bot', reply, action);
     }, 520);
   }
@@ -151,13 +163,9 @@ export function initConciergeWidget({ onOpenEnquiry }) {
 
   function open() {
     if (!initialized) {
-      appendMessage('bot', CONCIERGE_CONTENT.welcomeMessage);
+      appendMessage('bot', getContent().welcomeMessage);
       renderQuickReplies();
-      if (whatsappLink) {
-        whatsappLink.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-          CONCIERGE_CONTENT.whatsappPanel.defaultText
-        )}`;
-      }
+      syncWhatsAppLink();
       initialized = true;
     }
 
@@ -196,6 +204,16 @@ export function initConciergeWidget({ onOpenEnquiry }) {
 
   channelTabs.forEach((tab) => {
     tab.addEventListener('click', () => switchTab(tab.dataset.conciergeTab));
+  });
+
+  subscribeLocale(() => {
+    syncWhatsAppLink();
+    if (initialized) {
+      if (messagesEl) messagesEl.innerHTML = '';
+      if (quickRepliesEl) quickRepliesEl.hidden = false;
+      appendMessage('bot', getContent().welcomeMessage);
+      renderQuickReplies();
+    }
   });
 
   return { open, close, isOpen };

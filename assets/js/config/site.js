@@ -7,8 +7,12 @@ export const SITE_CONFIG = Object.freeze({
   email: 'gabrielleholstenson@gmail.com',
   whatsappNumber: '27645280800',
   currency: 'AED',
+  defaultLocale: 'en',
+  usdPerAed: 1 / 3.6725,
   locale: 'en-US',
   cartStorageKey: 'mg_cart',
+  localeStorageKey: 'mg_locale',
+  currencyStorageKey: 'mg_currency',
   defaultEnquirySubject: 'Private Sourcing & Jewellery Enquiry',
   stripe: {
     mode: 'demo', // Fallback if an item is not yet published in Shopify

@@ -1,8 +1,9 @@
+import { applyDocumentLanguage, t } from './config/i18n.js';
 import { initCatalogue } from './components/catalogue.js';
 import { initProductDetail } from './components/productDetail.js';
 import { initCartDrawer } from './components/cartDrawer.js';
 import { initEnquiryModal } from './components/enquiryModal.js';
-import { initEnquiryPopup } from './components/enquiryPopup.js';
+import { initLocaleModal } from './components/localeModal.js';
 import { initStripeModal } from './components/stripeModal.js';
 import { initNavigation } from './components/navigation.js';
 import { initConciergeWidget } from './components/conciergeWidget.js';
@@ -16,15 +17,18 @@ import {
 } from './services/shopify.js';
 
 /**
- * Application bootstrap — Maison Gabrielle Jewellery (shared across both storefronts).
+ * Application bootstrap — Maison Gabrielle Jewellery (shared across storefronts and locales).
  */
 function bootstrap() {
+  applyDocumentLanguage();
+
   const drawerBackdrop = document.getElementById('drawer-backdrop');
+  const conciergeLauncher = document.getElementById('concierge-launcher');
 
   let cartDrawer;
   let navigation;
   let enquiryModal;
-  let enquiryPopup;
+  let localeModal;
   let stripeModal;
   let newsletter;
   let conciergeWidget;
@@ -34,6 +38,7 @@ function bootstrap() {
       (cartDrawer?.isOpen() ?? false) ||
       (navigation?.isMobileNavOpen() ?? false) ||
       (enquiryModal?.isOpen() ?? false) ||
+      (localeModal?.isOpen() ?? false) ||
       (stripeModal?.isOpen() ?? false) ||
       (newsletter?.isIssueOpen() ?? false)
     );
@@ -44,12 +49,9 @@ function bootstrap() {
     const navOpen = navigation?.isMobileNavOpen() ?? false;
     const blockingOpen = hasActiveOverlay();
 
-    if (blockingOpen && enquiryPopup?.isOpen()) {
-      enquiryPopup.close();
-    }
-
     drawerBackdrop?.classList.toggle('open', cartOpen || navOpen);
     document.body.classList.toggle('no-scroll', blockingOpen);
+    conciergeLauncher?.classList.toggle('is-suppressed', blockingOpen);
   }
 
   enquiryModal = initEnquiryModal({
@@ -61,11 +63,6 @@ function bootstrap() {
     onSuccessClearCart: clearCart
   });
 
-  enquiryPopup = initEnquiryPopup({
-    onOpenEnquiry: (subject) => enquiryModal.open(subject),
-    hasActiveOverlay
-  });
-
   async function launchShopifyCheckout(lines, fallbackFn) {
     if (!isShopifyConfigured() || !lines.length || lines.some((l) => !l.merchandiseId)) {
       fallbackFn?.();
@@ -73,12 +70,12 @@ function bootstrap() {
     }
 
     try {
-      showToast('Connecting to secure checkout…');
+      showToast(t('product.checkoutConnecting'));
       const { checkoutUrl } = await createShopifyCheckout(lines);
       window.location.href = checkoutUrl;
     } catch (err) {
       console.error('Shopify checkout error:', err);
-      showToast('Checkout unavailable right now — please try again or enquire directly.');
+      showToast(t('product.checkoutUnavailable'));
     }
   }
 
@@ -115,17 +112,6 @@ function bootstrap() {
     navigation.closeMobileNav(false);
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (navigation.isMobileNavOpen()) navigation.closeMobileNav(true);
-    if (cartDrawer.isOpen()) cartDrawer.close();
-    if (enquiryModal.isOpen()) enquiryModal.close();
-    if (enquiryPopup.isOpen()) enquiryPopup.close();
-    if (stripeModal.isOpen()) stripeModal.close();
-    if (newsletter.isIssueOpen()) newsletter.closeIssue();
-    if (conciergeWidget.isOpen()) conciergeWidget.close();
-  });
-
   function handleProductCheckout(product, variant) {
     const merchandiseId = getShopifyVariantId(product.id, variant);
     launchShopifyCheckout(
@@ -144,7 +130,9 @@ function bootstrap() {
     isCatalogSyncing: isShopifyConfigured()
   });
 
-  if (isShopifyConfigured()) {
+  function syncShopifyCatalog() {
+    if (!isShopifyConfigured()) return;
+    productDetail.setSyncing(true);
     fetchShopifyProducts()
       .then((products) => {
         if (products.length) syncShopifyProducts(products);
@@ -156,6 +144,28 @@ function bootstrap() {
         productDetail.setSyncing(false);
       });
   }
+
+  localeModal = initLocaleModal({
+    onBeforeOpen: () => {
+      navigation?.closeMobileNav(false);
+      cartDrawer?.close();
+    },
+    onOverlayChange: syncOverlays,
+    onPreferencesChanged: () => syncShopifyCatalog()
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (navigation.isMobileNavOpen()) navigation.closeMobileNav(true);
+    if (cartDrawer.isOpen()) cartDrawer.close();
+    if (enquiryModal.isOpen()) enquiryModal.close();
+    if (localeModal.isOpen()) localeModal.close();
+    if (stripeModal.isOpen()) stripeModal.close();
+    if (newsletter.isIssueOpen()) newsletter.closeIssue();
+    if (conciergeWidget.isOpen()) conciergeWidget.close();
+  });
+
+  syncShopifyCatalog();
 }
 
 if (document.readyState === 'loading') {

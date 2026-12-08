@@ -467,3 +467,46 @@
   font-size: 0.68rem;
   color: var(--ink-muted);
 }
+
+/* RTL Layout Overrides */
+[dir="rtl"] .header-utility-left {
+  left: auto;
+  right: 32px;
+}
+
+[dir="rtl"] .header-utility-right {
+  right: auto;
+  left: 28px;
+}
+
+[dir="rtl"] .mobile-menu-trigger {
+  left: auto;
+  right: 20px;
+}
+
+[dir="rtl"] .mobile-nav-drawer {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border-light);
+  transform: translateX(100%);
+  box-shadow: -12px 0 36px rgba(30, 28, 26, 0.08);
+}
+
+[dir="rtl"] .mobile-nav-drawer.open {
+  transform: translateX(0);
+}
+
+[dir="rtl"] .mobile-nav-list li {
+  transform: translateX(10px);
+}
+
+[dir="rtl"] .mobile-nav-drawer.open .mobile-nav-list li {
+  transform: translateX(0);
+}
+
+[dir="rtl"] .mobile-nav-link:hover,
+[dir="rtl"] .mobile-nav-link:focus-visible {
+  padding-left: 4px;
+  padding-right: 6px;
+}

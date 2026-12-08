@@ -1,7 +1,7 @@
 /**
  * Sample prompts and curated responses for the Maison Gabrielle Private Concierge widget.
  */
-export const CONCIERGE_CONTENT = {
+const CONCIERGE_EN = {
   launcherLabel: 'Private Concierge',
   headerTitle: 'Maison Concierge',
   headerStatus: 'Available now',
@@ -25,7 +25,7 @@ export const CONCIERGE_CONTENT = {
     {
       keywords: ['collection', 'shop', 'pendant', 'bracelet', 'ring', 'horseshoe', 'arabic', 'turquoise', 'silk'],
       reply:
-        'Every piece in our collection is set exclusively with natural diamonds — never lab-grown. Prices are listed in AED, and Gabrielle personally confirms availability, sizing, and delivery for every order.',
+        'Every piece in our collection is set exclusively with natural diamonds — never lab-grown. Prices are available in AED and USD, and Gabrielle personally confirms availability, sizing, and delivery for every order.',
       action: { label: 'View the collection', type: 'scroll', target: '#shop' }
     },
     {
@@ -47,9 +47,9 @@ export const CONCIERGE_CONTENT = {
       action: { label: 'Request an appointment', type: 'enquiry', subject: 'Private Consultation Appointment' }
     },
     {
-      keywords: ['price', 'aed', 'delivery', 'shipping', 'size', 'sizing', 'order'],
+      keywords: ['price', 'aed', 'usd', 'delivery', 'shipping', 'size', 'sizing', 'order'],
       reply:
-        'Collection prices are displayed in UAE dirhams (AED). High-jewellery and sourced stones are quoted individually with grading and origin documentation. Worldwide insured delivery is arranged personally.',
+        'Collection prices can be viewed in AED or USD. High-jewellery and sourced stones are quoted individually with grading and origin documentation. Worldwide insured delivery is arranged personally.',
       action: { label: 'Send a private brief', type: 'enquiry', subject: 'Pricing & Delivery Enquiry' }
     }
   ],
@@ -61,3 +61,64 @@ export const CONCIERGE_CONTENT = {
     subject: 'Private Concierge Enquiry'
   }
 };
+
+const CONCIERGE_AR = {
+  launcherLabel: 'الكونسيرج الخاص',
+  headerTitle: 'كونسيرج ميزون',
+  headerStatus: 'متاح الآن',
+  inputPlaceholder: 'اكتب رسالتك...',
+  welcomeMessage:
+    'مرحباً بكم في ميزون غابرييل. يسعدني مساعدتكم في مجموعة الألماس الطبيعي، أو الأحجار الملونة النادرة، أو طلبات التصميم الخاص. كيف يمكنني خدمتكم اليوم؟',
+  quickReplies: [
+    'تصفح المجموعة',
+    'الألماس الملون النادر',
+    'طلب تصميم خاص',
+    'حجز موعد في دبي'
+  ],
+  whatsappPanel: {
+    eyebrow: 'رسالة مباشرة',
+    title: 'المتابعة عبر واتساب',
+    copy: 'هل تفضل التحدث مباشرة مع غابرييل؟ ابدأ محادثة خاصة عبر واتساب لطلبات الأحجار أو المقاسات أو تأكيد الطلب.',
+    cta: 'تواصل عبر واتساب',
+    defaultText: 'مرحباً غابرييل، أود مناقشة استفسار خاص.'
+  },
+  responses: [
+    {
+      keywords: ['مجموعة', 'متجر', 'قلادة', 'سوار', 'خاتم', 'collection', 'shop'],
+      reply:
+        'جميع القطع في مجموعتنا مرصعة بالألماس الطبيعي فقط. يمكن عرض الأسعار بالدرهم الإماراتي أو الدولار الأمريكي، وتؤكد غابرييل التوفر والمقاس والتوصيل شخصياً.',
+      action: { label: 'عرض المجموعة', type: 'scroll', target: '#shop' }
+    },
+    {
+      keywords: ['وردي', 'أزرق', 'أخضر', 'أصفر', 'نادر', 'ألماس', 'أحجار', 'rare', 'diamond'],
+      reply:
+        'نؤمن أندر الأحجار الكريمة والألماس الملون — بما في ذلك الوردي والأزرق والأخضر وتورمالين بارايبا — عبر شبكاتنا الدولية الموثوقة وفقاً لطلبك.',
+      action: { label: 'مناقشة طلب حجر', type: 'enquiry', subject: 'استفسار عن حجر كريم نادر' }
+    },
+    {
+      keywords: ['تصميم', 'خاص', 'سوليتير', 'bespoke', 'commission'],
+      reply:
+        'تُصاغ تصاميمنا الخاصة مثل سوليتير غابرييل الوردي وقلادة هولستنسون الملونة حول الحجر والمعدن والنسب التي تختارها.',
+      action: { label: 'ابدأ طلباً خاصاً', type: 'enquiry', subject: 'طلب تصميم خاص' }
+    },
+    {
+      keywords: ['دبي', 'موعد', 'زيارة', 'برج الماس', 'dubai', 'appointment'],
+      reply:
+        'تُعقد الاستشارات الخاصة بموعد مسبق في الطابق 52، برج الماس، JLT دبي، وكذلك عبر الإنترنت للعملاء الدوليين في الدوحة والرياض ولندن وهونغ كونغ وجنوب أفريقيا.',
+      action: { label: 'طلب موعد', type: 'enquiry', subject: 'طلب موعد استشارة خاصة' }
+    }
+  ],
+  fallbackReply:
+    'شكراً لتواصلكم. نظراً لخصوصية كل طلب، يسعد غابرييل خدمتكم مباشرة عبر نموذج الاستفسار الخاص أو واتساب.',
+  fallbackAction: {
+    label: 'فتح نموذج الاستفسار الخاص',
+    type: 'enquiry',
+    subject: 'استفسار كونسيرج خاص'
+  }
+};
+
+export function getConciergeContent(locale = 'en') {
+  return locale === 'ar' ? CONCIERGE_AR : CONCIERGE_EN;
+}
+
+export const CONCIERGE_CONTENT = CONCIERGE_EN;

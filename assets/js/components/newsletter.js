@@ -1,4 +1,5 @@
 import { showToast } from './toast.js';
+import { t } from '../config/i18n.js';
 
 const STORAGE_KEY = 'mg_newsletter_subscribers';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -77,7 +78,7 @@ export function initNewsletter({ onOverlayChange } = {}) {
     );
 
     if (!EMAIL_PATTERN.test(email)) {
-      setFeedback('Please enter a valid email address for monthly updates.', true);
+      setFeedback(t('newsletter.invalidEmail'), true);
       input.focus();
       return;
     }
@@ -110,11 +111,8 @@ export function initNewsletter({ onOverlayChange } = {}) {
 
     input.value = '';
     if (nameInput) nameInput.value = '';
-    const greeting = name ? `Thank you, ${name}` : 'Thank you';
-    setFeedback(
-      `${greeting} — you are registered for Maison Gabrielle's monthly newsletter updates.`
-    );
-    showToast('Registered for Monthly Newsletter Updates');
+    setFeedback(t('newsletter.successMsg'));
+    showToast(t('newsletter.successToast'));
   });
 
   return { closeIssue, isIssueOpen };

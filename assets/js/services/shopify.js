@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from '../config/site.js';
+import { getShopifyContext } from '../config/i18n.js';
 
 /**
  * Frontend Shopify service — talks to our Vercel serverless proxy (`/api/shopify`)
@@ -30,12 +31,18 @@ async function callShopifyProxy(payload) {
 }
 
 /**
- * Fetches published products from Shopify via `/api/shopify` and normalizes them.
+ * Fetches published products from Shopify via `/api/shopify` using the active
+ * language (`EN`/`AR`) and market country (`AE`/`US`) context.
  */
-export async function fetchShopifyProducts(limit = 50) {
+export async function fetchShopifyProducts(limit = 50, context = getShopifyContext()) {
   if (!isShopifyConfigured()) return [];
 
-  const data = await callShopifyProxy({ action: 'products', limit });
+  const data = await callShopifyProxy({
+    action: 'products',
+    limit,
+    language: context.language,
+    country: context.country
+  });
   const edges = data?.edges || [];
 
   return edges.map(({ node }) => {
@@ -73,6 +80,8 @@ export async function fetchShopifyProducts(limit = 50) {
       badge: node.productType || (isVault ? 'Rare Gem' : 'Natural diamonds'),
       storefront: isVault ? 'vault' : 'boutique',
       price: firstVariant ? parseFloat(firstVariant.price?.amount || '0') : 0,
+      currencyCode: firstVariant?.price?.currencyCode || SITE_CONFIG.currency,
+      isLiveCurrency: true,
       imageUrl: node.featuredImage?.url || null,
       imageAlt: node.featuredImage?.altText || node.title,
       variantLabel: primaryOption ? primaryOption.name : null,
@@ -88,7 +97,7 @@ export async function fetchShopifyProducts(limit = 50) {
  * Creates a hosted Shopify Checkout URL via `/api/shopify`.
  * @param {Array<{ merchandiseId: string, quantity: number }>} lines
  */
-export async function createShopifyCheckout(lines) {
+export async function createShopifyCheckout(lines, context = getShopifyContext()) {
   if (!isShopifyConfigured()) {
     throw new Error('Shopify checkout is not enabled.');
   }
@@ -96,5 +105,10 @@ export async function createShopifyCheckout(lines) {
     throw new Error('No items to checkout.');
   }
 
-  return callShopifyProxy({ action: 'checkout', lines });
+  return callShopifyProxy({
+    action: 'checkout',
+    lines,
+    language: context.language,
+    country: context.country
+  });
 }

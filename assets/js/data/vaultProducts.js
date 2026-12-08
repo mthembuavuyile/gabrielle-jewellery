@@ -14,7 +14,15 @@ export const VAULT_PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_argyle_pink_deposit',
     variantLabel: 'Acquisition',
     variants: ['Loose Stone', 'Bespoke Ring'],
-    views: ['Loose Stone', 'Bespoke Ring']
+    views: ['Loose Stone', 'Bespoke Ring'],
+    ar: {
+      badge: 'شهادة GIA · وردي نادر',
+      title: 'ألماس وردي كثيف بقصة الإجاصة (1.42 قيراط)',
+      description:
+        'ألماس طبيعي وردي استثنائي بقصة الإجاصة وتشبع لوني زاهٍ، مرفق بملف تصنيف GIA الكامل. متاح كحجر حر أو كحجر أساسي لتصميم خاص من ميزون غابرييل.',
+      variantLabel: 'الاقتناء',
+      variants: { 'Loose Stone': 'حجر منفرد', 'Bespoke Ring': 'خاتم خاص' }
+    }
   },
   {
     id: 'vault-kashmir-sapphire',
@@ -28,7 +36,15 @@ export const VAULT_PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_blue_sapphire_deposit',
     variantLabel: 'Acquisition',
     variants: ['Loose Stone', 'Pendant Setting'],
-    views: ['Loose Stone', 'Pendant Setting']
+    views: ['Loose Stone', 'Pendant Setting'],
+    ar: {
+      badge: 'شهادة SSEF · غير معالج',
+      title: 'ياقوت أزرق مخملي بقصة الوسادة (3.85 قيراط)',
+      description:
+        'ياقوت أزرق غني غير معالج حرارياً بأبعاد متوازنة وبريق داخلي مخملي، تم تأمينه خصيصاً للمقتنين الباحثين عن لون إرثي نادر.',
+      variantLabel: 'الاقتناء',
+      variants: { 'Loose Stone': 'حجر منفرد', 'Pendant Setting': 'صياغة قلادة' }
+    }
   },
   {
     id: 'vault-colombian-emerald',
@@ -42,7 +58,15 @@ export const VAULT_PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_colombian_emerald',
     variantLabel: 'Metal',
     variants: ['Platinum', '18k Gold'],
-    views: ['Platinum', '18k Gold']
+    views: ['Platinum', '18k Gold'],
+    ar: {
+      badge: 'مصدر موزو · معالجة طفيفة',
+      title: 'خاتم زمرد كولومبي وألماس راقٍ (4.10 قيراط)',
+      description:
+        'زمرد كولومبي مثمن القطع بلون أخضر مشبع تحيط به ألماسات بيضاء طبيعية متطابقة في صياغة يدوية من البلاتين والذهب الأصفر عيار 18.',
+      variantLabel: 'المعدن',
+      variants: { Platinum: 'بلاتين', '18k Gold': 'ذهب عيار 18' }
+    }
   },
   {
     id: 'vault-canary-radiant',
@@ -56,6 +80,14 @@ export const VAULT_PRODUCTS = [
     stripeLink: 'https://buy.stripe.com/test_mg_vivid_yellow',
     variantLabel: 'Acquisition',
     variants: ['Loose Stone', 'Solitaire Ring'],
-    views: ['Loose Stone', 'Solitaire Ring']
+    views: ['Loose Stone', 'Solitaire Ring'],
+    ar: {
+      badge: 'شهادة GIA · أصفر زاهٍ',
+      title: 'ألماس أصفر زاهٍ بقصة راديانت (2.65 قيراط)',
+      description:
+        'لون كناري مشرق نقي بقصة راديانت متقنة وبريق استثنائي، مثالي لخاتم سوليتير فاخر أو لمحفظة اقتناء خاصة.',
+      variantLabel: 'الاقتناء',
+      variants: { 'Loose Stone': 'حجر منفرد', 'Solitaire Ring': 'خاتم سوليتير' }
+    }
   }
 ];

@@ -28,3 +28,42 @@
   --container: 1120px;
   --transition: 0.25s ease;
 }
+
+[dir="rtl"] {
+  --font-serif: 'Noto Naskh Arabic', 'Libre Baskerville', Georgia, serif;
+  --font-serif-body: 'Noto Naskh Arabic', 'Lora', Georgia, serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[dir="rtl"] .brand-name,
+[dir="rtl"] .brand-monogram,
+[dir="rtl"] .mobile-nav-monogram,
+[dir="rtl"] .footer-brand {
+  font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .btn,
+[dir="rtl"] .header-utility-link,
+[dir="rtl"] .main-nav a,
+[dir="rtl"] .brand-sub,
+[dir="rtl"] .product-badge,
+[dir="rtl"] .media-view-toggle,
+[dir="rtl"] .product-each,
+[dir="rtl"] .variant-label,
+[dir="rtl"] .variant-swatch-name,
+[dir="rtl"] .product-direct-link,
+[dir="rtl"] .product-breadcrumb,
+[dir="rtl"] .mobile-nav-tagline,
+[dir="rtl"] .footer-cities,
+[dir="rtl"] .newsletter-title,
+[dir="rtl"] .newsletter-submit,
+[dir="rtl"] .newsletter-link,
+[dir="rtl"] .form-field label,
+[dir="rtl"] .cart-item-meta,
+[dir="rtl"] .stripe-badge,
+[dir="rtl"] .stripe-copy-btn,
+[dir="rtl"] .toast {
+  letter-spacing: 0;
+  text-transform: none;
+}

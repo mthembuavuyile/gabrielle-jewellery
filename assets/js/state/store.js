@@ -1,8 +1,11 @@
 import { SITE_CONFIG } from '../config/site.js';
+import { getCurrency, getLocale } from '../config/i18n.js';
+import { convertDisplayAmount } from '../utils/format.js';
 import { PRODUCTS } from '../data/products.js';
 import { VAULT_PRODUCTS } from '../data/vaultProducts.js';
 
-const ALL_PRODUCTS = [...PRODUCTS, ...VAULT_PRODUCTS];
+const LOCAL_PRODUCTS = [...PRODUCTS, ...VAULT_PRODUCTS];
+const ALL_PRODUCTS = [...LOCAL_PRODUCTS];
 
 /**
  * Centralized application state for selected product variants/views
@@ -60,9 +63,7 @@ export function subscribeCatalog(listener) {
 export function syncShopifyProducts(shopifyProducts) {
   if (!Array.isArray(shopifyProducts)) return;
 
-  const localById = new Map(
-    [...PRODUCTS, ...VAULT_PRODUCTS].map((p) => [p.id, p])
-  );
+  const localById = new Map(LOCAL_PRODUCTS.map((p) => [p.id, p]));
 
   const synced = shopifyProducts.map((sp) => {
     const localMeta = localById.get(sp.handle);
@@ -82,6 +83,8 @@ export function syncShopifyProducts(shopifyProducts) {
       title: sp.title,
       description: sp.description,
       price: sp.price,
+      currencyCode: sp.currencyCode || SITE_CONFIG.currency,
+      isLiveCurrency: Boolean(sp.isLiveCurrency),
       imageUrl: sp.imageUrl,
       imageAlt: sp.imageAlt,
       variantLabel: sp.variantLabel,
@@ -105,14 +108,22 @@ export function syncShopifyProducts(shopifyProducts) {
   ALL_PRODUCTS.length = 0;
   ALL_PRODUCTS.push(...synced);
 
-  // Update prices in existing cart items to reflect live Shopify pricing
+  // Update prices and localized titles in existing cart items to reflect live Shopify context
   let cartChanged = false;
   cart.forEach((item) => {
     const product = getProductById(item.id);
     if (!product) return;
     const livePrice = getVariantPrice(product, item.variant);
-    if (livePrice !== item.price) {
+    if (
+      livePrice !== item.price ||
+      product.title !== item.title ||
+      Boolean(product.isLiveCurrency) !== Boolean(item.isLiveCurrency) ||
+      product.currencyCode !== item.currencyCode
+    ) {
       item.price = livePrice;
+      item.title = product.title;
+      item.isLiveCurrency = Boolean(product.isLiveCurrency);
+      item.currencyCode = product.currencyCode;
       cartChanged = true;
     }
   });
@@ -175,8 +186,54 @@ export function getCartCount() {
   return cart.reduce((sum, item) => sum + item.qty, 0);
 }
 
+export function getProductDisplay(product) {
+  if (!product) return null;
+  if (product.shopifyId || getLocale() !== 'ar' || !product.ar) {
+    return {
+      badge: product.badge,
+      title: product.title,
+      description: product.description,
+      variantLabel: product.variantLabel,
+      variantDisplayMap: null
+    };
+  }
+  return {
+    badge: product.ar.badge || product.badge,
+    title: product.ar.title || product.title,
+    description: product.ar.description || product.description,
+    variantLabel: product.ar.variantLabel || product.variantLabel,
+    variantDisplayMap: product.ar.variants || null
+  };
+}
+
+export function getVariantDisplayName(product, variant) {
+  if (!variant) return '';
+  if (product?.shopifyId || getLocale() !== 'ar') return variant;
+  return product?.ar?.variants?.[variant] || variant;
+}
+
+export function getPriceFormatOptions(product) {
+  const activeCurrency = getCurrency();
+  const isLiveCurrency = Boolean(
+    product?.isLiveCurrency && product?.currencyCode && product.currencyCode === activeCurrency
+  );
+  return { currency: activeCurrency, isLiveCurrency };
+}
+
 export function getCartSubtotal() {
-  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const activeCurrency = getCurrency();
+  return cart.reduce((sum, item) => {
+    const product = getProductById(item.id);
+    const liveCurrencyMatch = Boolean(
+      (product?.isLiveCurrency && product?.currencyCode === activeCurrency) ||
+        (item.isLiveCurrency && item.currencyCode === activeCurrency)
+    );
+    const unit = convertDisplayAmount(item.price, {
+      currency: activeCurrency,
+      isLiveCurrency: liveCurrencyMatch
+    });
+    return sum + unit * item.qty;
+  }, 0);
 }
 
 export function addToCart(productId) {
@@ -191,6 +248,9 @@ export function addToCart(productId) {
   if (existing) {
     existing.qty += 1;
     existing.price = price;
+    existing.title = product.title;
+    existing.isLiveCurrency = Boolean(product.isLiveCurrency);
+    existing.currencyCode = product.currencyCode || SITE_CONFIG.currency;
   } else {
     cart.push({
       key,
@@ -199,6 +259,8 @@ export function addToCart(productId) {
       variant,
       variantLabel: product.variantLabel,
       price,
+      isLiveCurrency: Boolean(product.isLiveCurrency),
+      currencyCode: product.currencyCode || SITE_CONFIG.currency,
       qty: 1
     });
   }

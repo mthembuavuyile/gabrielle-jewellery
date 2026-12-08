@@ -1,5 +1,6 @@
 import { SITE_CONFIG } from '../config/site.js';
-import { formatAED } from '../utils/format.js';
+import { getPriceFormatOptions } from '../state/store.js';
+import { formatPrice } from '../utils/format.js';
 import { showToast } from './toast.js';
 
 /**
@@ -49,14 +50,15 @@ export function initStripeModal({ onOverlayChange, onSuccessClearCart }) {
     currentContext = context;
     resetViews();
 
+    const priceOpts = { isLiveCurrency: Boolean(context.isLiveCurrency) };
     if (itemTitleEl) itemTitleEl.textContent = context.title;
     if (itemMetaEl) itemMetaEl.textContent = context.meta;
-    if (amountEl) amountEl.textContent = formatAED(context.amount);
+    if (amountEl) amountEl.textContent = formatPrice(context.amount, priceOpts);
     if (urlDisplayEl) urlDisplayEl.textContent = context.stripeLink;
     if (payBtnLabel) {
       payBtnLabel.textContent = context.isDeposit
-        ? `Pay Reservation Deposit · ${formatAED(context.amount)}`
-        : `Pay ${formatAED(context.amount)} via Stripe`;
+        ? `Pay Reservation Deposit · ${formatPrice(context.amount, priceOpts)}`
+        : `Pay ${formatPrice(context.amount, priceOpts)} via Stripe`;
     }
 
     modal.classList.add('open');
@@ -67,9 +69,12 @@ export function initStripeModal({ onOverlayChange, onSuccessClearCart }) {
   function openForProduct(product, variant = null) {
     const isDeposit = Boolean(product.stripeDeposit);
     const amount = isDeposit ? product.stripeDeposit : product.price;
+    const priceOpts = getPriceFormatOptions(product);
     const metaParts = [
       variant ? `${product.variantLabel}: ${variant}` : product.badge,
-      isDeposit ? `Private reservation deposit (Full price ${formatAED(product.price)})` : 'Full piece payment · Natural diamonds'
+      isDeposit
+        ? `Private reservation deposit (Full price ${formatPrice(product.price, priceOpts)})`
+        : 'Full piece payment · Natural diamonds'
     ];
 
     openModal({
@@ -78,6 +83,7 @@ export function initStripeModal({ onOverlayChange, onSuccessClearCart }) {
       meta: metaParts.filter(Boolean).join(' · '),
       amount,
       isDeposit,
+      isLiveCurrency: priceOpts.isLiveCurrency,
       stripeLink: product.stripeLink || SITE_CONFIG.stripe.baseCheckoutUrl
     });
   }
@@ -94,6 +100,7 @@ export function initStripeModal({ onOverlayChange, onSuccessClearCart }) {
       meta: summaryTitles,
       amount: subtotal,
       isDeposit: false,
+      isLiveCurrency: true,
       stripeLink: `${SITE_CONFIG.stripe.baseCheckoutUrl}_cart`
     });
   }
@@ -131,8 +138,9 @@ export function initStripeModal({ onOverlayChange, onSuccessClearCart }) {
       if (formView) formView.hidden = true;
       if (successView) successView.hidden = false;
       if (successSummary) {
-        successSummary.textContent = `Demo Stripe receipt for ${currentContext.title} (${formatAED(
-          currentContext.amount
+        successSummary.textContent = `Demo Stripe receipt for ${currentContext.title} (${formatPrice(
+          currentContext.amount,
+          { isLiveCurrency: Boolean(currentContext.isLiveCurrency) }
         )}) prepared for ${clientEmail}. Gabrielle will personally confirm sizing and insured delivery.`;
       }
       if (currentContext.type === 'cart') {

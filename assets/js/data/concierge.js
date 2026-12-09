@@ -1,5 +1,5 @@
 /**
- * Sample prompts and curated responses for the Maison Gabrielle Private Concierge widget.
+ * Sample prompts and curated responses for the Maison Gabriella Private Concierge widget.
  */
 const CONCIERGE_EN = {
   launcherLabel: 'Private Concierge',
@@ -7,7 +7,7 @@ const CONCIERGE_EN = {
   headerStatus: 'Available now',
   inputPlaceholder: 'Write a message...',
   welcomeMessage:
-    'Welcome to Maison Gabrielle. I can assist with our natural-diamond collection, rare coloured stones, or private bespoke commissions. How may I help you today?',
+    'Welcome to Maison Gabriella. I can assist with our natural-diamond collection, rare coloured stones, or private bespoke commissions. How may I help you today?',
   quickReplies: [
     'Explore the collection',
     'Rare coloured diamonds',
@@ -17,15 +17,15 @@ const CONCIERGE_EN = {
   whatsappPanel: {
     eyebrow: 'Direct Message',
     title: 'Continue on WhatsApp',
-    copy: 'Prefer to speak directly with Gabrielle? Start a private WhatsApp conversation for stone sourcing, sizing, or order confirmation.',
+    copy: 'Prefer to speak directly with Gabriella? Start a private WhatsApp conversation for stone sourcing, sizing, or order confirmation.',
     cta: 'Message on WhatsApp',
-    defaultText: "Hello Gabrielle, I'd like to discuss an enquiry."
+    defaultText: "Hello Gabriella, I'd like to discuss an enquiry."
   },
   responses: [
     {
       keywords: ['collection', 'shop', 'pendant', 'bracelet', 'ring', 'horseshoe', 'arabic', 'turquoise', 'silk'],
       reply:
-        'Every piece in our collection is set exclusively with natural diamonds — never lab-grown. Prices are available in AED and USD, and Gabrielle personally confirms availability, sizing, and delivery for every order.',
+        'Every piece in our collection is set exclusively with natural diamonds — never lab-grown. Prices are available in AED and USD, and Gabriella personally confirms availability, sizing, and delivery for every order.',
       action: { label: 'View the collection', type: 'scroll', target: '#shop' }
     },
     {
@@ -37,7 +37,7 @@ const CONCIERGE_EN = {
     {
       keywords: ['bespoke', 'commission', 'custom', 'design', 'solitaire', 'story'],
       reply:
-        'Our signature bespoke concepts — such as The Gabrielle Pink Solitaire and The Holstenson Colour Pendant — are crafted around your chosen stone, metal, and proportions.',
+        'Our signature bespoke concepts — such as The Gabriella Pink Solitaire and The Holstenson Colour Pendant — are crafted around your chosen stone, metal, and proportions.',
       action: { label: 'Start a bespoke enquiry', type: 'enquiry', subject: 'Bespoke Commission Enquiry' }
     },
     {
@@ -54,7 +54,7 @@ const CONCIERGE_EN = {
     }
   ],
   fallbackReply:
-    'Thank you for reaching out. Because each brief is handled with personal discretion, Gabrielle would be delighted to assist you directly via a private brief or WhatsApp.',
+    'Thank you for reaching out. Because each brief is handled with personal discretion, Gabriella would be delighted to assist you directly via a private brief or WhatsApp.',
   fallbackAction: {
     label: 'Open Private Enquiry Form',
     type: 'enquiry',
@@ -68,7 +68,7 @@ const CONCIERGE_AR = {
   headerStatus: 'متاح الآن',
   inputPlaceholder: 'اكتب رسالتك...',
   welcomeMessage:
-    'مرحباً بكم في ميزون غابرييل. يسعدني مساعدتكم في مجموعة الألماس الطبيعي، أو الأحجار الملونة النادرة، أو طلبات التصميم الخاص. كيف يمكنني خدمتكم اليوم؟',
+    'مرحباً بكم في ميزون غابرييلا. يسعدني مساعدتكم في مجموعة الألماس الطبيعي، أو الأحجار الملونة النادرة، أو طلبات التصميم الخاص. كيف يمكنني خدمتكم اليوم؟',
   quickReplies: [
     'تصفح المجموعة',
     'الألماس الملون النادر',
@@ -78,15 +78,15 @@ const CONCIERGE_AR = {
   whatsappPanel: {
     eyebrow: 'رسالة مباشرة',
     title: 'المتابعة عبر واتساب',
-    copy: 'هل تفضل التحدث مباشرة مع غابرييل؟ ابدأ محادثة خاصة عبر واتساب لطلبات الأحجار أو المقاسات أو تأكيد الطلب.',
+    copy: 'هل تفضل التحدث مباشرة مع غابرييلا؟ ابدأ محادثة خاصة عبر واتساب لطلبات الأحجار أو المقاسات أو تأكيد الطلب.',
     cta: 'تواصل عبر واتساب',
-    defaultText: 'مرحباً غابرييل، أود مناقشة استفسار خاص.'
+    defaultText: 'مرحباً غابرييلا، أود مناقشة استفسار خاص.'
   },
   responses: [
     {
       keywords: ['مجموعة', 'متجر', 'قلادة', 'سوار', 'خاتم', 'collection', 'shop'],
       reply:
-        'جميع القطع في مجموعتنا مرصعة بالألماس الطبيعي فقط. يمكن عرض الأسعار بالدرهم الإماراتي أو الدولار الأمريكي، وتؤكد غابرييل التوفر والمقاس والتوصيل شخصياً.',
+        'جميع القطع في مجموعتنا مرصعة بالألماس الطبيعي فقط. يمكن عرض الأسعار بالدرهم الإماراتي أو الدولار الأمريكي، وتؤكد غابرييلا التوفر والمقاس والتوصيل شخصياً.',
       action: { label: 'عرض المجموعة', type: 'scroll', target: '#shop' }
     },
     {
@@ -98,7 +98,7 @@ const CONCIERGE_AR = {
     {
       keywords: ['تصميم', 'خاص', 'سوليتير', 'bespoke', 'commission'],
       reply:
-        'تُصاغ تصاميمنا الخاصة مثل سوليتير غابرييل الوردي وقلادة هولستنسون الملونة حول الحجر والمعدن والنسب التي تختارها.',
+        'تُصاغ تصاميمنا الخاصة مثل سوليتير غابرييلا الوردي وقلادة هولستنسون الملونة حول الحجر والمعدن والنسب التي تختارها.',
       action: { label: 'ابدأ طلباً خاصاً', type: 'enquiry', subject: 'طلب تصميم خاص' }
     },
     {
@@ -109,7 +109,7 @@ const CONCIERGE_AR = {
     }
   ],
   fallbackReply:
-    'شكراً لتواصلكم. نظراً لخصوصية كل طلب، يسعد غابرييل خدمتكم مباشرة عبر نموذج الاستفسار الخاص أو واتساب.',
+    'شكراً لتواصلكم. نظراً لخصوصية كل طلب، يسعد غابرييلا خدمتكم مباشرة عبر نموذج الاستفسار الخاص أو واتساب.',
   fallbackAction: {
     label: 'فتح نموذج الاستفسار الخاص',
     type: 'enquiry',

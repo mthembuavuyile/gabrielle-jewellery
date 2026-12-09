@@ -8,7 +8,7 @@ export const VAULT_PRODUCTS = [
     badge: 'GIA Certified · Rare Pink',
     title: 'Fancy Intense Pink Pear Diamond (1.42 ct)',
     description:
-      'An exceptional pear-shaped natural pink diamond with vivid rose saturation, accompanied by full GIA grading dossier. Available loose or as the centrepiece of a bespoke Maison Gabrielle commission.',
+      'An exceptional pear-shaped natural pink diamond with vivid rose saturation, accompanied by full GIA grading dossier. Available loose or as the centrepiece of a bespoke Maison Gabriella commission.',
     price: 245000.0,
     stripeDeposit: 15000.0,
     stripeLink: 'https://buy.stripe.com/test_mg_argyle_pink_deposit',
@@ -19,7 +19,7 @@ export const VAULT_PRODUCTS = [
       badge: 'شهادة GIA · وردي نادر',
       title: 'ألماس وردي كثيف بقصة الإجاصة (1.42 قيراط)',
       description:
-        'ألماس طبيعي وردي استثنائي بقصة الإجاصة وتشبع لوني زاهٍ، مرفق بملف تصنيف GIA الكامل. متاح كحجر حر أو كحجر أساسي لتصميم خاص من ميزون غابرييل.',
+        'ألماس طبيعي وردي استثنائي بقصة الإجاصة وتشبع لوني زاهٍ، مرفق بملف تصنيف GIA الكامل. متاح كحجر حر أو كحجر أساسي لتصميم خاص من ميزون غابرييلا.',
       variantLabel: 'الاقتناء',
       variants: { 'Loose Stone': 'حجر منفرد', 'Bespoke Ring': 'خاتم خاص' }
     }

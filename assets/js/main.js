@@ -17,7 +17,7 @@ import {
 } from './services/shopify.js';
 
 /**
- * Application bootstrap — Maison Gabrielle Jewellery (shared across storefronts and locales).
+ * Application bootstrap — Maison Gabriella Jewellery (shared across storefronts and locales).
  */
 function bootstrap() {
   applyDocumentLanguage();

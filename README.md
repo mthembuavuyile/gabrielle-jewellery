@@ -1,11 +1,11 @@
-# Maison Gabrielle Jewellery
+# Maison Gabriella Jewellery
 
-Static editorial storefront and private concierge website for **Maison Gabrielle Jewellery** — rare gems, natural-diamond fine jewellery, bespoke commissions, and international jewellery consultancy.
+Static editorial storefront and private concierge website for **Maison Gabriella Jewellery** — rare gems, natural-diamond fine jewellery, bespoke commissions, and international jewellery consultancy.
 
 ## Project Structure
 
 ```text
-maison-gabrielle-jewellery/
+maison-gabriella-jewellery/
 ├── index.html                        # Semantic HTML markup only
 ├── README.md                         # Project documentation
 ├── .gitignore                        # Ignored OS / editor artifacts

@@ -1,10 +1,10 @@
 /**
  * Brand, contact, currency, social, Stripe, and storage configuration
- * for Maison Gabrielle Jewellery.
+ * for Maison Gabriella Jewellery.
  */
 export const SITE_CONFIG = Object.freeze({
-  brandName: 'Maison Gabrielle',
-  email: 'gabrielleholstenson@gmail.com',
+  brandName: 'Maison Gabriella',
+  email: 'gabriellaholstenson@gmail.com',
   whatsappNumber: '27645280800',
   currency: 'AED',
   defaultLocale: 'en',
@@ -16,22 +16,22 @@ export const SITE_CONFIG = Object.freeze({
   defaultEnquirySubject: 'Private Sourcing & Jewellery Enquiry',
   stripe: {
     mode: 'demo', // Fallback if an item is not yet published in Shopify
-    baseCheckoutUrl: 'https://buy.stripe.com/test_maisongabrielle',
-    merchantLabel: 'Maison Gabrielle Jewellery LLC · Dubai'
+    baseCheckoutUrl: 'https://buy.stripe.com/test_maisongabriella',
+    merchantLabel: 'Maison Gabriella Jewellery LLC · Dubai'
   },
   shopify: {
     enabled: true,
     apiEndpoint: '/api/shopify'
   },
   social: {
-    instagramHandle: '@gabrielleholstenson',
-    instagramUrl: 'https://instagram.com/gabrielleholstenson',
-    instagramSalesUrl: 'https://ig.me/m/gabrielleholstenson',
+    instagramHandle: '@gabriellaholstenson',
+    instagramUrl: 'https://instagram.com/gabriellaholstenson',
+    instagramSalesUrl: 'https://ig.me/m/gabriellaholstenson',
     whatsappUrl: 'https://wa.me/27645280800',
-    facebookUrl: 'https://facebook.com/maisongabriellejewellery',
-    linkedinUrl: 'https://linkedin.com/in/gabrielleholstenson',
-    pinterestUrl: 'https://pinterest.com/maisongabriellejewellery',
-    tiktokUrl: 'https://tiktok.com/@gabrielleholstenson'
+    facebookUrl: 'https://facebook.com/maisongabriellajewellery',
+    linkedinUrl: 'https://linkedin.com/in/gabriellaholstenson',
+    pinterestUrl: 'https://pinterest.com/maisongabriellajewellery',
+    tiktokUrl: 'https://tiktok.com/@gabriellaholstenson'
   },
   breakpoints: {
     mobileNav: 860,

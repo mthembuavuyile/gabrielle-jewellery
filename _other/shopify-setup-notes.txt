@@ -1,4 +1,4 @@
-MAISON GABRIELLE JEWELLERY — SHOPIFY SETUP & LAUNCH CHECKLIST
+MAISON GABRIELLA JEWELLERY — SHOPIFY SETUP & LAUNCH CHECKLIST
 ================================================================
 
 This storefront uses a single codebase on Vercel:
@@ -59,7 +59,7 @@ Product content comes directly from Shopify once connected:
 4. VERCEL ENVIRONMENT VARIABLES & STOREFRONT API SCOPES
 -------------------------------------------------------
 In Vercel Project Settings -> Environment Variables, confirm:
-- SHOPIFY_STORE_DOMAIN      (e.g. maison-gabrielle.myshopify.com)
+- SHOPIFY_STORE_DOMAIN      (e.g. maison-gabriella.myshopify.com)
 - SHOPIFY_STOREFRONT_TOKEN  (Storefront API access token)
 - SHOPIFY_API_VERSION       (e.g. 2025-01)
 

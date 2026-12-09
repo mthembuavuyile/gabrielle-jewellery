@@ -96,7 +96,7 @@ export function initStripeModal({ onOverlayChange, onSuccessClearCart }) {
 
     openModal({
       type: 'cart',
-      title: `Maison Gabrielle Order (${count} ${count === 1 ? 'piece' : 'pieces'})`,
+      title: `Maison Gabriella Order (${count} ${count === 1 ? 'piece' : 'pieces'})`,
       meta: summaryTitles,
       amount: subtotal,
       isDeposit: false,
@@ -141,7 +141,7 @@ export function initStripeModal({ onOverlayChange, onSuccessClearCart }) {
         successSummary.textContent = `Demo Stripe receipt for ${currentContext.title} (${formatPrice(
           currentContext.amount,
           { isLiveCurrency: Boolean(currentContext.isLiveCurrency) }
-        )}) prepared for ${clientEmail}. Gabrielle will personally confirm sizing and insured delivery.`;
+        )}) prepared for ${clientEmail}. Gabriella will personally confirm sizing and insured delivery.`;
       }
       if (currentContext.type === 'cart') {
         onSuccessClearCart?.();

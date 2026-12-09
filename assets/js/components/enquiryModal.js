@@ -60,7 +60,7 @@ export function initEnquiryModal({ onOverlayChange }) {
     const subject = subjectInput?.value || SITE_CONFIG.defaultEnquirySubject;
     const name = nameInput?.value || '';
     const notes = notesInput?.value || '';
-    const text = `Hello Gabrielle, I am reaching out regarding: ${subject}.\n${
+    const text = `Hello Gabriella, I am reaching out regarding: ${subject}.\n${
       name ? `Name: ${name}\n` : ''
     }${notes}`;
 

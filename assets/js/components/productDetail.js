@@ -52,7 +52,7 @@ export function initProductDetail({
         return;
       }
 
-      document.title = `${t('product.notFoundTitle')} — Maison Gabrielle Jewellery`;
+      document.title = `${t('product.notFoundTitle')} — Maison Gabriella Jewellery`;
       root.innerHTML = `
         <div class="product-detail-state">
           <p class="eyebrow">${SITE_CONFIG.brandName}</p>
@@ -85,7 +85,7 @@ export function initProductDetail({
     const catalogHref = buildLocalizedUrl(isVault ? '/rare-gems.html#shop' : '/index.html#shop');
     const catalogLabel = isVault ? t('product.rareGemsVault') : t('product.fineJewellery');
 
-    document.title = `${display.title} — Maison Gabrielle Jewellery`;
+    document.title = `${display.title} — Maison Gabriella Jewellery`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && display.description) {
       metaDesc.setAttribute('content', display.description);

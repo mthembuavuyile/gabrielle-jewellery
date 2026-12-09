@@ -187,6 +187,7 @@ export const EN_DICT = {
     whatsapp: 'WhatsApp:',
     address: 'Floor 52, Almas Tower, Jumeirah Lakes Towers (JLT), Dubai, UAE',
     cities: 'Dubai · Doha · Riyadh · London · Hong Kong · South Africa · Worldwide',
+    paymentsAria: 'Accepted payment methods',
     copy: '© Maison Gabriella Jewellery · Gabriella Holstenson · All enquiries by appointment'
   },
   product: {

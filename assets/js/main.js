@@ -1,5 +1,6 @@
 import { applyDocumentLanguage, t } from './config/i18n.js';
 import { initCatalogue } from './components/catalogue.js';
+import { renderFooterPayments } from './components/footerPayments.js';
 import { initProductDetail } from './components/productDetail.js';
 import { initCartDrawer } from './components/cartDrawer.js';
 import { initEnquiryModal } from './components/enquiryModal.js';
@@ -21,6 +22,7 @@ import {
  */
 function bootstrap() {
   applyDocumentLanguage();
+  renderFooterPayments();
 
   const drawerBackdrop = document.getElementById('drawer-backdrop');
   const conciergeLauncher = document.getElementById('concierge-launcher');

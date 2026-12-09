@@ -506,8 +506,34 @@
   color: var(--accent-bronze);
 }
 
+.footer-payments {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 28px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+}
+
+.payment-badge svg {
+  width: 34px;
+  height: 20px;
+  display: block;
+}
+
 .footer-copy {
-  margin-top: 10px;
+  margin-top: 14px;
   font-size: 0.68rem;
   color: var(--ink-muted);
 }

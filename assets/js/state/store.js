@@ -94,6 +94,11 @@ export function syncShopifyProducts(shopifyProducts) {
       isLiveCurrency: Boolean(sp.isLiveCurrency),
       imageUrl: sp.imageUrl,
       imageAlt: sp.imageAlt,
+      images: Array.isArray(sp.images) && sp.images.length
+        ? sp.images
+        : sp.imageUrl
+          ? [{ url: sp.imageUrl, altText: sp.imageAlt || sp.title }]
+          : [],
       variantLabel: sp.variantLabel,
       variants,
       views: [...variants],

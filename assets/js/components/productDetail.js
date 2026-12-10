@@ -11,6 +11,7 @@ import {
   getPriceFormatOptions,
   getProductById,
   getProductDisplay,
+  getProductImageUrl,
   getProductSelection,
   getVariantDisplayName,
   getVariantPrice,
@@ -27,7 +28,6 @@ import { showToast } from './toast.js';
  * Renders and manages the dedicated Product Detail Page (`/products/<handle>`).
  */
 export function initProductDetail({
-  onStripeCheckout,
   onOpenEnquiry,
   onRetryCatalog
 } = {}) {
@@ -37,6 +37,7 @@ export function initProductDetail({
   }
 
   let appliedRouteVariant = false;
+  let selectedGalleryImageIndex = -1;
 
   function render() {
     const { handle, variantParam } = parseProductRoute();
@@ -100,6 +101,17 @@ export function initProductDetail({
     const homeHref = buildLocalizedUrl('/index.html');
     const catalogHref = buildLocalizedUrl(isVault ? '/rare-gems.html#shop' : '/index.html#shop');
     const catalogLabel = isVault ? t('product.rareGemsVault') : t('product.fineJewellery');
+    const variantImageUrls = new Set(
+      Object.values(product.shopifyVariantMap || {})
+        .map((variant) => variant.imageUrl)
+        .filter(Boolean)
+    );
+    const galleryImages = (product.images || []).filter((image) => !variantImageUrls.has(image.url));
+    const selectedVariantImage = getProductImageUrl(product, current.variant);
+    if (selectedGalleryImageIndex >= galleryImages.length) {
+      selectedGalleryImageIndex = -1;
+    }
+    const activeGalleryImage = galleryImages[selectedGalleryImageIndex] || null;
 
     document.title = `${display.title} — Maison Gabriella Jewellery`;
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -137,23 +149,39 @@ export function initProductDetail({
         </div>`
       : '';
 
+    const galleryThumbnailsHTML = galleryImages.length > 1
+      ? `<div class="product-gallery-thumbnails" role="group" aria-label="${display.title}">
+          ${galleryImages
+            .map(
+              (image, index) => `
+            <button type="button"
+              class="product-gallery-thumbnail ${index === selectedGalleryImageIndex ? 'is-active' : ''}"
+              data-action="select-product-image"
+              data-product="${product.id}"
+              data-image-index="${index}"
+              aria-label="${display.title}, image ${index + 1}"
+              aria-pressed="${index === selectedGalleryImageIndex ? 'true' : 'false'}">
+              <img src="${image.url}" alt="" loading="lazy" />
+            </button>`
+            )
+            .join('')}
+        </div>`
+      : '';
+
     const ctaStackHTML = variantAvailable
-      ? `<div class="product-cta-stack">
+      ? `<div class="product-detail-actions">
           <button type="button" class="btn btn-primary btn-full" data-action="add-to-cart" data-product="${product.id}">
             ${t('product.addToCart')}
           </button>
-          <button type="button" class="btn btn-outline btn-full" data-action="stripe-pay" data-product="${product.id}">
-            ${t('product.buyNow')}
-          </button>
-          <button type="button" class="btn btn-outline btn-full" data-action="enquire-piece" data-product="${product.id}">
+          <button type="button" class="product-detail-enquiry" data-action="enquire-piece" data-product="${product.id}">
             ${t('product.enquirePiece')}
           </button>
         </div>`
-      : `<div class="product-cta-stack">
+      : `<div class="product-detail-actions">
           <button type="button" class="btn btn-outline btn-full" disabled>
             ${t('product.soldOut')}
           </button>
-          <button type="button" class="btn btn-primary btn-full" data-action="enquire-piece" data-product="${product.id}">
+          <button type="button" class="product-detail-enquiry" data-action="enquire-piece" data-product="${product.id}">
             ${t('product.enquireSimilar')}
           </button>
         </div>`;
@@ -168,9 +196,17 @@ export function initProductDetail({
       </nav>
 
       <div class="product-detail-grid">
-        <div class="product-detail-media">
-          <span class="product-badge">${!anyAvailable ? t('product.soldOut') : display.badge}</span>
-          ${renderProductMedia(product, current)}
+        <div class="product-detail-gallery">
+          <div class="product-detail-media">
+            ${!anyAvailable ? `<span class="product-media-stock-tag">${t('product.soldOut')}</span>` : ''}
+            ${renderProductMedia(
+              product,
+              current,
+              activeGalleryImage?.url,
+              activeGalleryImage?.altText || display.title
+            )}
+          </div>
+          ${galleryThumbnailsHTML}
         </div>
 
         <div class="product-detail-info">
@@ -178,17 +214,13 @@ export function initProductDetail({
           <h1 class="product-detail-title">${display.title}</h1>
           <div class="product-detail-price-row">
             <span class="product-detail-price">${formatPrice(displayPrice, priceFmt)}</span>
-            <span class="product-each">${isVault ? t('product.valuation') : t('product.each')}</span>
+            ${isVault ? `<span class="product-each">${t('product.valuation')}</span>` : ''}
             ${!variantAvailable ? `<span class="product-stock-tag">${t('product.soldOut')}</span>` : ''}
           </div>
           <p class="product-detail-desc">${display.description}</p>
           ${variantsHTML}
           ${ctaStackHTML}
           <div class="product-direct-links">
-            <a href="${SITE_CONFIG.social.instagramUrl}" target="_blank" rel="noopener noreferrer" class="product-direct-link">
-              ${t('product.orderInstagram')}
-            </a>
-            <span class="product-direct-sep" aria-hidden="true">&middot;</span>
             <button type="button" class="product-direct-link" data-action="copy-product-link" data-product="${product.id}">
               ${t('product.copyLink')}
             </button>
@@ -215,9 +247,16 @@ export function initProductDetail({
 
     if (action === 'select-variant') {
       selectProductVariant(product.id, variant);
+      selectedGalleryImageIndex = -1;
       const nextUrl = getProductUrl(product, variant);
       window.history.replaceState({}, '', nextUrl);
       render();
+    } else if (action === 'select-product-image') {
+      const imageIndex = Number(btn.dataset.imageIndex);
+      if (Number.isInteger(imageIndex) && imageIndex >= 0 && imageIndex < (product.images || []).length) {
+        selectedGalleryImageIndex = imageIndex;
+        render();
+      }
     } else if (action === 'add-to-cart') {
       const result = addToCart(product.id);
       if (result) {
@@ -227,11 +266,6 @@ export function initProductDetail({
         showToast(t('product.addedToCart', { title: `${display.title}${suffix}` }));
       } else {
         showToast(t('product.soldOut'));
-      }
-    } else if (action === 'stripe-pay') {
-      const sel = getProductSelection(product.id);
-      if (isVariantAvailable(product, sel?.variant || null)) {
-        onStripeCheckout?.(product, sel?.variant || null);
       }
     } else if (action === 'enquire-piece') {
       const sel = getProductSelection(product.id);

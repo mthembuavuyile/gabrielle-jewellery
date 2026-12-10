@@ -111,11 +111,6 @@ function bootstrap() {
     navigation.closeMobileNav(false);
   });
 
-  function handleProductCheckout(product, variant) {
-    const merchandiseId = getShopifyVariantId(product.id, variant);
-    launchShopifyCheckout([{ merchandiseId, quantity: 1 }]);
-  }
-
   function syncShopifyCatalog() {
     if (!isShopifyConfigured()) {
       setCatalogStatus('error', 'Shopify storefront API is not configured.');
@@ -139,13 +134,11 @@ function bootstrap() {
   }
 
   initCatalogue({
-    onStripeCheckout: handleProductCheckout,
     onOpenEnquiry: (subject) => enquiryModal.open(subject),
     onRetryCatalog: syncShopifyCatalog
   });
 
   initProductDetail({
-    onStripeCheckout: handleProductCheckout,
     onOpenEnquiry: (subject) => enquiryModal.open(subject),
     onRetryCatalog: syncShopifyCatalog
   });

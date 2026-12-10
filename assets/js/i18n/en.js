@@ -193,14 +193,11 @@ export const EN_DICT = {
     copy: '© Maison Gabriella Jewellery · Gabriella Holstenson · All enquiries by appointment'
   },
   product: {
-    addToCart: 'Add to cart',
-    buyNow: 'Buy now',
+    addToCart: 'Add to bag',
     reserve: 'Reserve ({amount})',
-    each: 'each',
     valuation: 'valuation',
     wornView: 'Worn view',
     pieceView: 'Piece view',
-    orderInstagram: 'Order on Instagram',
     copyLink: 'Copy link',
     linkCopied: 'Product link copied',
     enquirePiece: 'Enquire about this piece',

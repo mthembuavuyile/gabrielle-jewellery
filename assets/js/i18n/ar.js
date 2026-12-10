@@ -193,14 +193,11 @@ export const AR_DICT = {
     copy: '© ميزون غابرييلا للمجوهرات · غابرييلا هولستنسون · جميع المواعيد بالحجز المسبق'
   },
   product: {
-    addToCart: 'أضف إلى السلة',
-    buyNow: 'اشترِ الآن',
+    addToCart: 'أضف إلى الحقيبة',
     reserve: 'احجز ({amount})',
-    each: 'للقطعة',
     valuation: 'التقييم',
     wornView: 'عرض الارتداء',
     pieceView: 'عرض القطعة',
-    orderInstagram: 'اطلب عبر إنستغرام',
     copyLink: 'نسخ الرابط',
     linkCopied: 'تم نسخ رابط القطعة',
     enquirePiece: 'استفسر عن هذه القطعة',

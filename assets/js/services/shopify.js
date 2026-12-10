@@ -71,6 +71,12 @@ export async function fetchShopifyProducts(limit = 50, context = getShopifyConte
     const tags = Array.isArray(node.tags) ? node.tags : [];
     const lowerTags = tags.map((t) => t.toLowerCase());
     const isVault = lowerTags.includes('vault') || lowerTags.includes('rare-gems');
+    const images = (node.images?.edges || [])
+      .map(({ node: image }) => ({
+        url: image.url,
+        altText: image.altText || node.title
+      }))
+      .filter((image) => image.url);
 
     return {
       shopifyId: node.id,
@@ -85,6 +91,7 @@ export async function fetchShopifyProducts(limit = 50, context = getShopifyConte
       isLiveCurrency: true,
       imageUrl: node.featuredImage?.url || null,
       imageAlt: node.featuredImage?.altText || node.title,
+      images,
       variantLabel: primaryOption ? primaryOption.name : null,
       variants,
       variantMap,

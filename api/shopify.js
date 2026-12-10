@@ -33,6 +33,14 @@ const PRODUCTS_QUERY = `
             url
             altText
           }
+          images(first: 8) {
+            edges {
+              node {
+                url
+                altText
+              }
+            }
+          }
           options {
             name
             values

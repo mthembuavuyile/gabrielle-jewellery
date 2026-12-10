@@ -44,11 +44,6 @@ function isLocalStaticHost() {
 function detectInitialLocale() {
   if (typeof window === 'undefined') return 'en';
 
-  const pathname = window.location.pathname || '';
-  if (pathname === '/ar' || pathname.startsWith('/ar/')) {
-    return 'ar';
-  }
-
   const params = new URLSearchParams(window.location.search || '');
   const queryLang = (params.get('lang') || '').toLowerCase();
   if (queryLang === 'ar' || queryLang === 'en') {
@@ -137,33 +132,26 @@ export function buildLocalizedUrl(rawHref, locale = currentLocale) {
 
   const [pathAndQuery, hash] = rawHref.split('#');
   const [rawPath, rawSearch] = pathAndQuery.split('?');
-  const normalizedPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
-  const cleanPath = normalizedPath.replace(/^\/ar(?=\/|$)/, '') || '/';
+  const cleanPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
 
-  if (isLocalStaticHost()) {
-    const params = new URLSearchParams(rawSearch || '');
-    if (locale === 'ar') {
-      params.set('lang', 'ar');
-    } else {
-      params.delete('lang');
-    }
-    const localFile = cleanPath === '/' ? '/index.html' : cleanPath;
-    const q = params.toString();
-    return `${localFile}${q ? `?${q}` : ''}${hash ? `#${hash}` : ''}`;
+  const params = new URLSearchParams(rawSearch || '');
+  if (locale === 'ar') {
+    params.set('lang', 'ar');
+  } else {
+    params.delete('lang');
   }
 
-  let prettyPath = cleanPath;
-  if (prettyPath === '/index.html') prettyPath = '/';
-  else if (prettyPath === '/rare-gems.html') prettyPath = '/rare-gems';
+  let targetPath = cleanPath;
+  if (isLocalStaticHost()) {
+    targetPath = cleanPath === '/' ? '/index.html' : cleanPath;
+  } else if (cleanPath === '/index.html') {
+    targetPath = '/';
+  } else if (cleanPath === '/rare-gems.html') {
+    targetPath = '/rare-gems';
+  }
 
-  const prefixed =
-    locale === 'ar'
-      ? prettyPath === '/'
-        ? '/ar'
-        : `/ar${prettyPath}`
-      : prettyPath;
-
-  return `${prefixed}${rawSearch ? `?${rawSearch}` : ''}${hash ? `#${hash}` : ''}`;
+  const q = params.toString();
+  return `${targetPath}${q ? `?${q}` : ''}${hash ? `#${hash}` : ''}`;
 }
 
 function syncBrowserUrlForLocale(locale) {
@@ -174,21 +162,14 @@ function syncBrowserUrlForLocale(locale) {
   const { pathname, search, hash } = window.location;
   const params = new URLSearchParams(search || '');
 
-  if (isLocalStaticHost()) {
-    if (locale === 'ar') {
-      params.set('lang', 'ar');
-    } else {
-      params.delete('lang');
-    }
-    const q = params.toString();
-    const nextUrl = `${pathname}${q ? `?${q}` : ''}${hash || ''}`;
-    window.history.replaceState({}, '', nextUrl);
-    return;
+  if (locale === 'ar') {
+    params.set('lang', 'ar');
+  } else {
+    params.delete('lang');
   }
 
-  const stripped = pathname.replace(/^\/ar(?=\/|$)/, '') || '/';
-  const nextPath = locale === 'ar' ? (stripped === '/' ? '/ar' : `/ar${stripped}`) : stripped;
-  const nextUrl = `${nextPath}${search || ''}${hash || ''}`;
+  const q = params.toString();
+  const nextUrl = `${pathname}${q ? `?${q}` : ''}${hash || ''}`;
   window.history.replaceState({}, '', nextUrl);
 }
 
@@ -211,6 +192,9 @@ export function applyDocumentLanguage() {
   } else if (pageKey === 'vault') {
     document.title = t('meta.vaultTitle');
     document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.vaultDesc'));
+  } else if (pageKey === 'not-found') {
+    document.title = t('meta.notFoundTitle');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.notFoundDesc'));
   }
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {

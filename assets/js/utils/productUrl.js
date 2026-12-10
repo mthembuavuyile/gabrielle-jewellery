@@ -1,10 +1,10 @@
-import { getLocale } from '../config/i18n.js';
+import { buildLocalizedUrl, getLocale } from '../config/i18n.js';
 
 /**
  * Shopify-compatible product URL generation and route parsing helpers.
- * Uses canonical `/products/<handle>` (EN) and `/ar/products/<handle>` (AR)
- * paths in production (via Vercel rewrites) and `product.html?handle=<handle>`
- * on local static servers that do not apply rewrite rules.
+ * Uses canonical `/products/<handle>` paths in production (via Vercel rewrites)
+ * and `product.html?handle=<handle>` on local static servers, with `?lang=ar`
+ * when Arabic is active.
  */
 
 export function slugifyHandle(value = '') {
@@ -49,7 +49,7 @@ export function getProductUrl(
   { absolute = false, forcePretty = false, locale = getLocale() } = {}
 ) {
   const handle = getProductHandle(product);
-  if (!handle) return locale === 'ar' ? '/ar#shop' : '/index.html#shop';
+  if (!handle) return buildLocalizedUrl('/index.html#shop', locale);
 
   const encodedHandle = encodeURIComponent(handle);
   const useStaticQuery = !forcePretty && isLocalStaticHost();
@@ -57,9 +57,10 @@ export function getProductUrl(
 
   if (useStaticQuery) {
     params.set('handle', handle);
-    if (locale === 'ar') {
-      params.set('lang', 'ar');
-    }
+  }
+
+  if (locale === 'ar') {
+    params.set('lang', 'ar');
   }
 
   if (variant) {
@@ -67,12 +68,11 @@ export function getProductUrl(
     if (variantParam) params.set('variant', variantParam);
   }
 
-  const localePrefix = locale === 'ar' ? '/ar' : '';
   const basePath = useStaticQuery
     ? window.location.protocol === 'file:'
       ? 'product.html'
       : '/product.html'
-    : `${localePrefix}/products/${encodedHandle}`;
+    : `/products/${encodedHandle}`;
 
   const query = params.toString();
   const relativeUrl = query ? `${basePath}?${query}` : basePath;

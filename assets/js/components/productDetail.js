@@ -23,7 +23,7 @@ import { renderProductMedia } from './catalogue.js';
 import { showToast } from './toast.js';
 
 /**
- * Renders and manages the dedicated Product Detail Page (`/products/<handle>` and `/ar/products/<handle>`).
+ * Renders and manages the dedicated Product Detail Page (`/products/<handle>`).
  */
 export function initProductDetail({
   onStripeCheckout,

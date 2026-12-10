@@ -3,7 +3,7 @@ MAISON GABRIELLA JEWELLERY — SHOPIFY SETUP & LAUNCH CHECKLIST
 
 This storefront uses a single codebase on Vercel:
 - English:  /            | /rare-gems        | /products/<handle>
-- Arabic:   /ar          | /ar/rare-gems     | /ar/products/<handle>
+- Arabic:   /?lang=ar    | /rare-gems?lang=ar | /products/<handle>?lang=ar
 - Currencies: AED (United Arab Emirates) & USD (International)
 
 The serverless proxy (/api/shopify.js) passes @inContext(country, language)
@@ -43,7 +43,7 @@ Product content comes directly from Shopify once connected:
 4. Keep the Shopify product "Handle" in English ASCII (e.g. "horseshoe",
    "love-arabic", "vault-argyle-pink") so URLs remain clean and consistent:
    - /products/horseshoe
-   - /ar/products/horseshoe
+   - /products/horseshoe?lang=ar
 
 
 3. PRODUCT TAGGING & STOREFRONT ROUTING
@@ -83,9 +83,9 @@ Required Storefront API scopes (Headless channel / Custom app):
 
 6. THINGS TO KEEP IN MIND FOR FUTURE SEO / GROWTH
 -------------------------------------------------
-- Right now, /ar rewrites to index.html via vercel.json and translates on the
-  client side. This works cleanly for visitors and social sharing.
-- If Arabic Google organic search (SEO) on individual product URLs becomes a
+- Right now, Arabic uses `?lang=ar` query parameters and translates on the
+  client side, while unknown paths (including `/ar`) serve the custom `/404.html`.
+  If Arabic Google organic search (SEO) on individual product URLs becomes a
   major priority later, consider pre-rendering static /ar/*.html files at build
   time (or moving to Next.js + next-intl) so search crawlers see Arabic HTML
   and <link rel="alternate" hreflang="..."> tags before JavaScript runs.

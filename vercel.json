@@ -3,18 +3,6 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/ar",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/ar/rare-gems",
-      "destination": "/rare-gems.html"
-    },
-    {
-      "source": "/ar/products/:handle",
-      "destination": "/product.html"
-    },
-    {
       "source": "/products/:handle",
       "destination": "/product.html"
     }

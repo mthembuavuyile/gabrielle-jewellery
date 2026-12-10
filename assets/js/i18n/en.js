@@ -5,7 +5,9 @@ export const EN_DICT = {
       'Independent jewellery consultancy and private sourcing by Gabriella Holstenson. Rare coloured gemstones, natural diamond fine jewellery, and bespoke commissions.',
     vaultTitle: "Maison Gabriella — Rare Gems & Collectors' Vault",
     vaultDesc:
-      "Maison Gabriella Rare Gems & Collectors' Vault — Investment-grade coloured diamonds, unheated sapphires, Colombian emeralds, and private reservations."
+      "Maison Gabriella Rare Gems & Collectors' Vault — Investment-grade coloured diamonds, unheated sapphires, Colombian emeralds, and private reservations.",
+    notFoundTitle: 'Page Not Found — Maison Gabriella Jewellery',
+    notFoundDesc: 'The requested page could not be found at Maison Gabriella Jewellery.'
   },
   brand: {
     name: 'MAISON GABRIELLA',
@@ -261,5 +263,13 @@ export const EN_DICT = {
     whatsappCopy:
       'Prefer to speak directly with Gabriella? Start a private WhatsApp conversation for stone sourcing, sizing, or order confirmation.',
     whatsappCta: 'Message on WhatsApp'
+  },
+  notFound: {
+    eyebrow: '404 · Page Not Found',
+    title: 'This page does not exist.',
+    description:
+      'The address you entered could not be found or is no longer available. Explore our current collections below.',
+    homeCta: 'Fine Jewellery',
+    vaultCta: 'Rare Gems Vault'
   }
 };

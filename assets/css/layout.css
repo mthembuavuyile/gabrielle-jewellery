@@ -526,10 +526,15 @@
   border-radius: 3px;
 }
 
-.payment-badge svg {
+.payment-badge svg,
+.payment-badge-image {
   width: 34px;
   height: 20px;
   display: block;
+}
+
+.payment-badge-image {
+  object-fit: contain;
 }
 
 .footer-copy {

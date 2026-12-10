@@ -20,7 +20,9 @@ maison-gabriella-jewellery/
     │   └── responsive.css            # Media queries & mobile breakpoints
     ├── images/
     │   ├── brand-gem-badge.svg       # Header brand pink diamond emblem (also favicon)
-    │   └── holstenson-pink.svg       # Bespoke "The Holstenson Pink" artwork
+    │   ├── holstenson-pink.svg       # Bespoke "The Holstenson Pink" artwork
+    │   └── payments/
+    │       └── google-pay.svg        # Google Pay acceptance mark used in the footer
     └── js/
         ├── main.js                   # Application bootstrap & overlay coordination
         ├── config/

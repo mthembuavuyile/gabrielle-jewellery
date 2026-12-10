@@ -31,10 +31,7 @@ const PAYMENT_ICONS = [
   },
   {
     name: 'Google Pay',
-    svg: `<svg viewBox="0 0 38 24" aria-hidden="true">
-      <text x="11" y="15.3" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="9" fill="#4285F4">G</text>
-      <text x="24" y="15.2" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="8.2" fill="#5F6368">Pay</text>
-    </svg>`
+    svg: '<img src="/assets/images/payments/google-pay.svg" alt="" class="payment-badge-image" />'
   }
 ];
 

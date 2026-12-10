@@ -137,6 +137,13 @@ button {
   background-color: rgba(30, 28, 26, 0.03);
 }
 
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .btn-ghost {
   background-color: transparent;
   color: var(--accent-bronze);

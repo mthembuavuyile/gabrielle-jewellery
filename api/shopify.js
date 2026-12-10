@@ -28,6 +28,7 @@ const PRODUCTS_QUERY = `
           description
           productType
           tags
+          availableForSale
           featuredImage {
             url
             altText

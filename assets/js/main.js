@@ -5,12 +5,16 @@ import { initProductDetail } from './components/productDetail.js';
 import { initCartDrawer } from './components/cartDrawer.js';
 import { initEnquiryModal } from './components/enquiryModal.js';
 import { initLocaleModal } from './components/localeModal.js';
-import { initStripeModal } from './components/stripeModal.js';
 import { initNavigation } from './components/navigation.js';
 import { initConciergeWidget } from './components/conciergeWidget.js';
 import { initNewsletter } from './components/newsletter.js';
 import { showToast } from './components/toast.js';
-import { clearCart, getShopifyVariantId, syncShopifyProducts } from './state/store.js';
+import {
+  getAllProducts,
+  getShopifyVariantId,
+  setCatalogStatus,
+  syncShopifyProducts
+} from './state/store.js';
 import {
   isShopifyConfigured,
   fetchShopifyProducts,
@@ -18,7 +22,7 @@ import {
 } from './services/shopify.js';
 
 /**
- * Application bootstrap — Maison Gabriella Jewellery (shared across storefronts and locales).
+ * Application bootstrap — Maison Gabriella Jewellery (live Shopify storefront).
  */
 function bootstrap() {
   applyDocumentLanguage();
@@ -31,7 +35,6 @@ function bootstrap() {
   let navigation;
   let enquiryModal;
   let localeModal;
-  let stripeModal;
   let newsletter;
   let conciergeWidget;
 
@@ -41,7 +44,6 @@ function bootstrap() {
       (navigation?.isMobileNavOpen() ?? false) ||
       (enquiryModal?.isOpen() ?? false) ||
       (localeModal?.isOpen() ?? false) ||
-      (stripeModal?.isOpen() ?? false) ||
       (newsletter?.isIssueOpen() ?? false)
     );
   }
@@ -60,14 +62,9 @@ function bootstrap() {
     onOverlayChange: syncOverlays
   });
 
-  stripeModal = initStripeModal({
-    onOverlayChange: syncOverlays,
-    onSuccessClearCart: clearCart
-  });
-
-  async function launchShopifyCheckout(lines, fallbackFn) {
+  async function launchShopifyCheckout(lines) {
     if (!isShopifyConfigured() || !lines.length || lines.some((l) => !l.merchandiseId)) {
-      fallbackFn?.();
+      showToast(t('product.checkoutUnavailable'));
       return;
     }
 
@@ -85,12 +82,12 @@ function bootstrap() {
     onBeforeOpen: () => navigation?.closeMobileNav(false),
     onOverlayChange: syncOverlays,
     onCheckoutEnquiry: (subject, notes) => enquiryModal.open(subject, notes),
-    onStripeCartCheckout: (items, subtotal) => {
+    onStripeCartCheckout: (items) => {
       const lines = items.map((item) => ({
         merchandiseId: getShopifyVariantId(item.id, item.variant),
         quantity: item.qty
       }));
-      launchShopifyCheckout(lines, () => stripeModal.openForCart(items, subtotal));
+      launchShopifyCheckout(lines);
     }
   });
 
@@ -116,36 +113,42 @@ function bootstrap() {
 
   function handleProductCheckout(product, variant) {
     const merchandiseId = getShopifyVariantId(product.id, variant);
-    launchShopifyCheckout(
-      [{ merchandiseId, quantity: 1 }],
-      () => stripeModal.openForProduct(product, variant)
-    );
+    launchShopifyCheckout([{ merchandiseId, quantity: 1 }]);
+  }
+
+  function syncShopifyCatalog() {
+    if (!isShopifyConfigured()) {
+      setCatalogStatus('error', 'Shopify storefront API is not configured.');
+      return;
+    }
+
+    if (!getAllProducts().length) {
+      setCatalogStatus('loading');
+    }
+
+    fetchShopifyProducts()
+      .then((products) => {
+        syncShopifyProducts(products);
+      })
+      .catch((err) => {
+        console.warn('Shopify catalog sync failed:', err.message);
+        if (!getAllProducts().length) {
+          setCatalogStatus('error', err.message);
+        }
+      });
   }
 
   initCatalogue({
-    onStripeCheckout: handleProductCheckout
-  });
-
-  const productDetail = initProductDetail({
     onStripeCheckout: handleProductCheckout,
     onOpenEnquiry: (subject) => enquiryModal.open(subject),
-    isCatalogSyncing: isShopifyConfigured()
+    onRetryCatalog: syncShopifyCatalog
   });
 
-  function syncShopifyCatalog() {
-    if (!isShopifyConfigured()) return;
-    productDetail.setSyncing(true);
-    fetchShopifyProducts()
-      .then((products) => {
-        if (products.length) syncShopifyProducts(products);
-      })
-      .catch((err) => {
-        console.warn('Shopify catalog sync skipped (using local catalogue):', err.message);
-      })
-      .finally(() => {
-        productDetail.setSyncing(false);
-      });
-  }
+  initProductDetail({
+    onStripeCheckout: handleProductCheckout,
+    onOpenEnquiry: (subject) => enquiryModal.open(subject),
+    onRetryCatalog: syncShopifyCatalog
+  });
 
   localeModal = initLocaleModal({
     onBeforeOpen: () => {
@@ -162,7 +165,6 @@ function bootstrap() {
     if (cartDrawer.isOpen()) cartDrawer.close();
     if (enquiryModal.isOpen()) enquiryModal.close();
     if (localeModal.isOpen()) localeModal.close();
-    if (stripeModal.isOpen()) stripeModal.close();
     if (newsletter.isIssueOpen()) newsletter.closeIssue();
     if (conciergeWidget.isOpen()) conciergeWidget.close();
   });

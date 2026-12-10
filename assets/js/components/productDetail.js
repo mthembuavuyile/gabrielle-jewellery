@@ -1,21 +1,22 @@
 import { SITE_CONFIG } from '../config/site.js';
 import { buildLocalizedUrl, subscribeLocale, t } from '../config/i18n.js';
 import { formatPrice } from '../utils/format.js';
-import { getProductArtwork } from '../utils/artwork.js';
 import {
   getProductUrl,
   parseProductRoute,
   resolveVariantFromParam
 } from '../utils/productUrl.js';
 import {
+  getCatalogStatus,
   getPriceFormatOptions,
   getProductById,
   getProductDisplay,
   getProductSelection,
   getVariantDisplayName,
   getVariantPrice,
+  isProductAvailable,
+  isVariantAvailable,
   selectProductVariant,
-  toggleProductWornView,
   subscribeCatalog,
   addToCart
 } from '../state/store.js';
@@ -28,26 +29,41 @@ import { showToast } from './toast.js';
 export function initProductDetail({
   onStripeCheckout,
   onOpenEnquiry,
-  isCatalogSyncing = false
+  onRetryCatalog
 } = {}) {
   const root = document.getElementById('product-detail-root');
   if (!root) {
-    return { setSyncing: () => {} };
+    return;
   }
 
-  let syncing = Boolean(isCatalogSyncing);
   let appliedRouteVariant = false;
 
   function render() {
     const { handle, variantParam } = parseProductRoute();
     const product = handle ? getProductById(handle) : null;
+    const { status } = getCatalogStatus();
 
     if (!product) {
-      if (syncing && handle) {
+      if (status === 'loading' && handle) {
         root.innerHTML = `
           <div class="product-detail-state">
             <p class="eyebrow">${SITE_CONFIG.brandName}</p>
             <h1 class="section-title">${t('product.loading')}</h1>
+          </div>`;
+        return;
+      }
+
+      if (status === 'error' && handle) {
+        document.title = `${t('catalog.errorTitle')} — Maison Gabriella Jewellery`;
+        root.innerHTML = `
+          <div class="product-detail-state">
+            <p class="eyebrow">${t('catalog.errorEyebrow')}</p>
+            <h1 class="section-title">${t('catalog.errorTitle')}</h1>
+            <p class="section-subtitle">${t('catalog.errorDesc')}</p>
+            <div class="product-detail-state-actions">
+              <button type="button" class="btn btn-primary" data-action="retry-catalog">${t('catalog.retry')}</button>
+              <a href="${buildLocalizedUrl('/index.html#shop')}" class="btn btn-outline">${t('product.fineJewellery')}</a>
+            </div>
           </div>`;
         return;
       }
@@ -77,10 +93,10 @@ export function initProductDetail({
     const current = getProductSelection(product.id);
     const display = getProductDisplay(product);
     const priceFmt = getPriceFormatOptions(product);
-    const hasWornView = (product.views || []).includes('Worn view');
-    const isWornActive = current.view === 'Worn view';
-    const isVault = Boolean(product.stripeDeposit) || product.storefront === 'vault';
+    const isVault = product.storefront === 'vault';
     const displayPrice = getVariantPrice(product, current.variant);
+    const variantAvailable = isVariantAvailable(product, current.variant);
+    const anyAvailable = isProductAvailable(product);
     const homeHref = buildLocalizedUrl('/index.html');
     const catalogHref = buildLocalizedUrl(isVault ? '/rare-gems.html#shop' : '/index.html#shop');
     const catalogLabel = isVault ? t('product.rareGemsVault') : t('product.fineJewellery');
@@ -91,16 +107,6 @@ export function initProductDetail({
       metaDesc.setAttribute('content', display.description);
     }
 
-    const wornToggleHTML = hasWornView
-      ? `<button type="button"
-          class="media-view-toggle ${isWornActive ? 'active' : ''}"
-          data-action="toggle-worn"
-          data-product="${product.id}"
-          aria-pressed="${isWornActive ? 'true' : 'false'}">
-          ${isWornActive ? t('product.pieceView') : t('product.wornView')}
-        </button>`
-      : '';
-
     const variantsHTML = product.variants?.length
       ? `<div class="variant-group">
           <span class="variant-label">${display.variantLabel}:<strong class="variant-current">${getVariantDisplayName(product, current.variant)}</strong></span>
@@ -108,16 +114,21 @@ export function initProductDetail({
             ${product.variants
               .map((v) => {
                 const vLabel = getVariantDisplayName(product, v);
+                const vAvailable = isVariantAvailable(product, v);
+                const vImg = product.shopifyVariantMap?.[v]?.imageUrl || product.imageUrl || null;
+                const thumbHTML = vImg
+                  ? `<span class="variant-swatch-thumb"><img src="${vImg}" alt="" class="variant-swatch-img" loading="lazy" /></span>`
+                  : '';
                 return `
               <button type="button"
-                class="variant-swatch ${current.variant === v ? 'active' : ''}"
+                class="variant-swatch ${current.variant === v ? 'active' : ''} ${!vImg ? 'variant-swatch-text' : ''} ${!vAvailable ? 'is-sold-out' : ''}"
                 data-action="select-variant"
                 data-product="${product.id}"
                 data-variant="${v}"
-                title="${display.variantLabel}: ${vLabel}"
-                aria-label="${display.variantLabel}: ${vLabel}"
+                title="${display.variantLabel}: ${vLabel}${!vAvailable ? ` (${t('product.soldOut')})` : ''}"
+                aria-label="${display.variantLabel}: ${vLabel}${!vAvailable ? ` (${t('product.soldOut')})` : ''}"
                 aria-pressed="${current.variant === v ? 'true' : 'false'}">
-                <span class="variant-swatch-thumb">${getProductArtwork(product.id, v)}</span>
+                ${thumbHTML}
                 <span class="variant-swatch-name">${vLabel}</span>
               </button>`;
               })
@@ -126,15 +137,26 @@ export function initProductDetail({
         </div>`
       : '';
 
-    const instantCheckoutLabel = product.shopifyId
-      ? t('product.buyNow')
-      : product.stripeDeposit
-        ? t('product.reserve', { amount: formatPrice(product.stripeDeposit, priceFmt) })
-        : t('product.buyNow');
-
-    const depositNoteHTML = product.stripeDeposit
-      ? `<p class="product-detail-deposit">${t('product.depositNote', { amount: formatPrice(product.stripeDeposit, priceFmt) })}</p>`
-      : '';
+    const ctaStackHTML = variantAvailable
+      ? `<div class="product-cta-stack">
+          <button type="button" class="btn btn-primary btn-full" data-action="add-to-cart" data-product="${product.id}">
+            ${t('product.addToCart')}
+          </button>
+          <button type="button" class="btn btn-outline btn-full" data-action="stripe-pay" data-product="${product.id}">
+            ${t('product.buyNow')}
+          </button>
+          <button type="button" class="btn btn-outline btn-full" data-action="enquire-piece" data-product="${product.id}">
+            ${t('product.enquirePiece')}
+          </button>
+        </div>`
+      : `<div class="product-cta-stack">
+          <button type="button" class="btn btn-outline btn-full" disabled>
+            ${t('product.soldOut')}
+          </button>
+          <button type="button" class="btn btn-primary btn-full" data-action="enquire-piece" data-product="${product.id}">
+            ${t('product.enquireSimilar')}
+          </button>
+        </div>`;
 
     root.innerHTML = `
       <nav class="product-breadcrumb" aria-label="Breadcrumb">
@@ -147,9 +169,8 @@ export function initProductDetail({
 
       <div class="product-detail-grid">
         <div class="product-detail-media">
-          <span class="product-badge">${display.badge}</span>
+          <span class="product-badge">${!anyAvailable ? t('product.soldOut') : display.badge}</span>
           ${renderProductMedia(product, current)}
-          ${wornToggleHTML}
         </div>
 
         <div class="product-detail-info">
@@ -158,21 +179,11 @@ export function initProductDetail({
           <div class="product-detail-price-row">
             <span class="product-detail-price">${formatPrice(displayPrice, priceFmt)}</span>
             <span class="product-each">${isVault ? t('product.valuation') : t('product.each')}</span>
+            ${!variantAvailable ? `<span class="product-stock-tag">${t('product.soldOut')}</span>` : ''}
           </div>
-          ${depositNoteHTML}
           <p class="product-detail-desc">${display.description}</p>
           ${variantsHTML}
-          <div class="product-cta-stack">
-            <button type="button" class="btn btn-primary btn-full" data-action="add-to-cart" data-product="${product.id}">
-              ${t('product.addToCart')}
-            </button>
-            <button type="button" class="btn btn-outline btn-full" data-action="stripe-pay" data-product="${product.id}">
-              ${instantCheckoutLabel}
-            </button>
-            <button type="button" class="btn btn-outline btn-full" data-action="enquire-piece" data-product="${product.id}">
-              ${t('product.enquirePiece')}
-            </button>
-          </div>
+          ${ctaStackHTML}
           <div class="product-direct-links">
             <a href="${SITE_CONFIG.social.instagramUrl}" target="_blank" rel="noopener noreferrer" class="product-direct-link">
               ${t('product.orderInstagram')}
@@ -194,6 +205,11 @@ export function initProductDetail({
     if (!btn) return;
 
     const { action, product: productId, variant } = btn.dataset;
+    if (action === 'retry-catalog') {
+      onRetryCatalog?.();
+      return;
+    }
+
     const product = getProductById(productId);
     if (!product) return;
 
@@ -202,9 +218,6 @@ export function initProductDetail({
       const nextUrl = getProductUrl(product, variant);
       window.history.replaceState({}, '', nextUrl);
       render();
-    } else if (action === 'toggle-worn') {
-      toggleProductWornView(product.id);
-      render();
     } else if (action === 'add-to-cart') {
       const result = addToCart(product.id);
       if (result) {
@@ -212,10 +225,14 @@ export function initProductDetail({
         const vLabel = result.variant ? getVariantDisplayName(result.product, result.variant) : '';
         const suffix = vLabel ? ` (${vLabel})` : '';
         showToast(t('product.addedToCart', { title: `${display.title}${suffix}` }));
+      } else {
+        showToast(t('product.soldOut'));
       }
     } else if (action === 'stripe-pay') {
       const sel = getProductSelection(product.id);
-      onStripeCheckout?.(product, sel?.variant || null);
+      if (isVariantAvailable(product, sel?.variant || null)) {
+        onStripeCheckout?.(product, sel?.variant || null);
+      }
     } else if (action === 'enquire-piece') {
       const sel = getProductSelection(product.id);
       const display = getProductDisplay(product);
@@ -237,11 +254,4 @@ export function initProductDetail({
   subscribeCatalog(render);
   subscribeLocale(render);
   render();
-
-  return {
-    setSyncing(next) {
-      syncing = Boolean(next);
-      render();
-    }
-  };
 }

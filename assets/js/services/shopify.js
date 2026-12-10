@@ -79,6 +79,7 @@ export async function fetchShopifyProducts(limit = 50, context = getShopifyConte
       description: node.description || '',
       badge: node.productType || (isVault ? 'Rare Gem' : 'Natural diamonds'),
       storefront: isVault ? 'vault' : 'boutique',
+      availableForSale: Boolean(node.availableForSale),
       price: firstVariant ? parseFloat(firstVariant.price?.amount || '0') : 0,
       currencyCode: firstVariant?.price?.currencyCode || SITE_CONFIG.currency,
       isLiveCurrency: true,

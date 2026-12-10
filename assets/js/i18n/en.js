@@ -214,8 +214,28 @@ export const EN_DICT = {
     pdpMeta:
       'All pieces are set with natural diamonds only. Orders are confirmed personally by Gabriella, including availability, sizing, certification, and insured delivery.',
     addedToCart: 'Added {title} to your cart',
+    soldOut: 'Sold out',
+    enquireSimilar: 'Enquire about similar piece',
     checkoutConnecting: 'Connecting to secure checkout…',
     checkoutUnavailable: 'Checkout unavailable right now — please try again or enquire directly.'
+  },
+  catalog: {
+    errorEyebrow: 'Collection · Temporarily Unavailable',
+    errorTitle: 'Live collection unavailable right now.',
+    errorDesc:
+      'We could not connect to our live inventory. Please try again shortly or reach out to Gabriella directly.',
+    retry: 'Retry',
+    enquireCta: 'Request private sourcing',
+    emptyBoutiqueEyebrow: 'The Collection · Curated Releases',
+    emptyBoutiqueTitle: 'No pieces are currently available online.',
+    emptyBoutiqueDesc:
+      'Our fine jewellery is released in limited private batches. Request bespoke sourcing or explore the Rare Gems Vault.',
+    exploreVault: 'Explore Rare Gems Vault',
+    emptyVaultEyebrow: 'Rare Gems Vault · Private Acquisition',
+    emptyVaultTitle: 'No vault stones are currently available online.',
+    emptyVaultDesc:
+      "Collectors' stones are sourced individually by brief. Contact Gabriella for off-market availability or browse Fine Jewellery.",
+    exploreBoutique: 'Explore Fine Jewellery'
   },
   cart: {
     title: 'Your cart',

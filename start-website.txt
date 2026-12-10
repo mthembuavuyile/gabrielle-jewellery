@@ -1,0 +1,13 @@
+open with live server is static not everything might work
+
+try 
+
+python -m http.server 8000
+
+python start.py
+
+npm run dev
+
+python start.py --open
+
+python start.py --port 3000

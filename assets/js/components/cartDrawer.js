@@ -1,6 +1,5 @@
-import { subscribeLocale, t } from '../config/i18n.js';
+import { buildLocalizedUrl, subscribeLocale, t } from '../config/i18n.js';
 import { formatPrice } from '../utils/format.js';
-import { getProductArtwork } from '../utils/artwork.js';
 import {
   getCart,
   getCartCount,
@@ -8,6 +7,7 @@ import {
   getPriceFormatOptions,
   getProductById,
   getProductDisplay,
+  getProductImageUrl,
   getVariantDisplayName,
   updateCartItemQty,
   removeCartItem,
@@ -67,7 +67,12 @@ export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquir
       const emptyShopBtn = document.getElementById('empty-shop-btn');
       emptyShopBtn?.addEventListener('click', () => {
         close();
-        document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+        const shopEl = document.getElementById('shop');
+        if (shopEl) {
+          shopEl.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.location.href = buildLocalizedUrl('/index.html#shop');
+        }
       });
       return;
     }
@@ -86,10 +91,14 @@ export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquir
         const priceFmt = product
           ? getPriceFormatOptions(product)
           : { isLiveCurrency: Boolean(item.isLiveCurrency && item.currencyCode) };
+        const thumbUrl = (product ? getProductImageUrl(product, item.variant) : null) || item.imageUrl;
+        const thumbHTML = thumbUrl
+          ? `<img src="${thumbUrl}" alt="${display?.title || item.title}" class="cart-item-photo" loading="lazy" />`
+          : `<img src="/assets/images/brand-gem-badge.svg" alt="" width="28" height="28" class="cart-item-placeholder" />`;
 
         return `
       <div class="cart-item">
-        <div class="cart-item-thumb">${getProductArtwork(item.id, item.variant || 'default')}</div>
+        <div class="cart-item-thumb">${thumbHTML}</div>
         <div>
           <div class="cart-item-title">${display?.title || item.title}</div>
           <div class="cart-item-meta">

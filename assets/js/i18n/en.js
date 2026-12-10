@@ -194,6 +194,11 @@ export const EN_DICT = {
   },
   product: {
     addToCart: 'Add to bag',
+    quickAddLabel: 'Add {title} to bag',
+    quickAdded: 'Added to bag',
+    quickAddedVariant: 'Added · {variant}',
+    options: 'Options',
+    close: 'Close',
     reserve: 'Reserve ({amount})',
     valuation: 'valuation',
     wornView: 'Worn view',

@@ -194,6 +194,11 @@ export const AR_DICT = {
   },
   product: {
     addToCart: 'أضف إلى الحقيبة',
+    quickAddLabel: 'أضف {title} إلى الحقيبة',
+    quickAdded: 'أُضيفت القطعة إلى الحقيبة',
+    quickAddedVariant: 'أُضيفت · {variant}',
+    options: 'الخيارات',
+    close: 'إغلاق',
     reserve: 'احجز ({amount})',
     valuation: 'التقييم',
     wornView: 'عرض الارتداء',

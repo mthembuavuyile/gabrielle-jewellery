@@ -7,13 +7,38 @@ import { getInspirationArtwork, getSpectrumDiamondSVG } from '../utils/artwork.j
 import {
   getCatalogProducts,
   getCatalogStatus,
+  getProductById,
   getProductDisplay,
   getProductImageUrl,
+  getProductSelection,
   getPriceFormatOptions,
+  getVariantDisplayName,
   getVariantPrice,
+  isVariantAvailable,
   isProductAvailable,
+  selectProductVariant,
+  addToCart,
   subscribeCatalog,
 } from '../state/store.js';
+import { showToast } from './toast.js';
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function getSwatchColor(variant) {
+  const name = variant.toLowerCase();
+  if (name.includes('platinum') || name.includes('silver')) return '#D8D8D4';
+  if (name.includes('rose')) return '#B97875';
+  if (name.includes('gold')) return '#C7A66A';
+  return '#B9A58E';
+}
 
 export function renderProductMedia(
   product,
@@ -24,7 +49,7 @@ export function renderProductMedia(
   const imgUrl = imageUrl;
 
   if (imgUrl) {
-    return `<img src="${imgUrl}" alt="${imageAlt}" class="product-photo" loading="lazy" />`;
+    return `<img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(imageAlt)}" class="product-photo" loading="lazy" />`;
   }
 
   return `
@@ -79,30 +104,70 @@ function renderCatalogState(catalogType, status) {
 function renderProductCards(grid, list) {
   grid.innerHTML = list
     .map((product) => {
+      const current = getProductSelection(product.id);
       const display = getProductDisplay(product);
       const priceFmt = getPriceFormatOptions(product);
       const isVault = product.storefront === 'vault';
-      const displayPrice = getVariantPrice(product);
+      const selectedVariant = current.variant || product.variants?.[0] || null;
+      const displayPrice = getVariantPrice(product, selectedVariant);
       const anyAvailable = isProductAvailable(product);
-
-      const productUrl = getProductUrl(product);
+      const nonDefaultVariant =
+        selectedVariant && selectedVariant !== product.variants?.[0] ? selectedVariant : null;
+      const productUrl = getProductUrl(product, nonDefaultVariant);
+      const variants = product.variants || [];
+      const hasVariantChoices = variants.length > 1;
+      const showSwatches = variants.length === 2;
+      const variantOptionsHTML = showSwatches
+        ? `<div class="product-card-variants" role="group" aria-label="${escapeHTML(display.variantLabel || t('product.options'))}">
+            ${variants.map((variant) => {
+              const label = getVariantDisplayName(product, variant);
+              const available = isVariantAvailable(product, variant);
+              const active = selectedVariant === variant;
+              return `
+                <button type="button"
+                  class="product-card-variant ${active ? 'is-selected' : ''}"
+                  data-action="select-card-variant"
+                  data-product="${escapeHTML(product.id)}"
+                  data-variant="${escapeHTML(variant)}"
+                  aria-label="${escapeHTML(`${label}${!available ? `, ${t('product.soldOut')}` : ''}`)}"
+                  aria-pressed="${active}"
+                  ${!available ? 'disabled' : ''}>
+                  <span class="product-card-swatch" style="--swatch-color: ${getSwatchColor(variant)}" aria-hidden="true"></span>
+                  <span>${escapeHTML(label)}</span>
+                </button>`;
+            }).join('')}
+          </div>`
+        : '';
 
       return `
-        <article class="product-card ${!anyAvailable ? 'is-sold-out' : ''}" id="card-${product.id}">
-          <a href="${productUrl}" class="product-media-link" aria-label="${display.title}">
-            <div class="product-media-wrap">
-              ${renderProductMedia(product, null)}
+        <article class="product-card ${!anyAvailable ? 'is-sold-out' : ''}" id="card-${escapeHTML(product.id)}">
+          <div class="product-media-wrap">
+            <a href="${escapeHTML(productUrl)}" class="product-media-link" aria-label="${escapeHTML(display.title)}">
+              ${renderProductMedia(product, current)}
               ${!anyAvailable ? `<span class="product-media-stock-tag">${t('product.soldOut')}</span>` : ''}
-            </div>
-          </a>
+            </a>
+            <button type="button" class="product-quick-add"
+              data-action="${hasVariantChoices && !showSwatches ? 'open-quick-add' : 'quick-add'}"
+              data-product="${escapeHTML(product.id)}"
+              aria-label="${escapeHTML(t('product.quickAddLabel', { title: display.title }))}"
+              ${!anyAvailable ? 'disabled' : ''}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </button>
+          </div>
           <div class="product-card-info">
             <h3 class="product-title">
-              <a href="${productUrl}" class="product-title-link">${display.title}</a>
+              <a href="${escapeHTML(productUrl)}" class="product-title-link">${escapeHTML(display.title)}</a>
             </h3>
             <div class="product-price-row">
               <span class="product-price">${formatPrice(displayPrice, priceFmt)}</span>
               ${isVault ? `<span class="product-each">${t('product.valuation')}</span>` : ''}
             </div>
+            ${variantOptionsHTML}
           </div>
         </article>`;
     })
@@ -165,15 +230,152 @@ export function renderSpectrum() {
 export function initCatalogue({ onOpenEnquiry, onRetryCatalog } = {}) {
   const grid = document.getElementById('products-grid');
   if (grid) {
+    let quickAddProductId = null;
+    let quickAddVariant = null;
+    let cartBounceTimer;
+    let returnFocusTarget = null;
+    const sheet = document.createElement('div');
+    sheet.className = 'quick-add-overlay';
+    sheet.hidden = true;
+    sheet.innerHTML = `
+      <button type="button" class="quick-add-backdrop" data-action="close-quick-add" aria-label="${t('product.close')}"></button>
+      <section class="quick-add-sheet" role="dialog" aria-modal="true" aria-labelledby="quick-add-title">
+        <div class="quick-add-sheet-handle" aria-hidden="true"></div>
+        <header class="quick-add-sheet-header">
+          <h2 class="quick-add-sheet-title" id="quick-add-title"></h2>
+          <button type="button" class="quick-add-sheet-close" data-action="close-quick-add" aria-label="${t('product.close')}">&times;</button>
+        </header>
+        <div class="quick-add-sheet-options" role="group"></div>
+        <button type="button" class="btn btn-primary btn-full quick-add-sheet-confirm" data-action="confirm-quick-add"></button>
+      </section>`;
+    document.body.append(sheet);
+
+    const sheetTitle = sheet.querySelector('.quick-add-sheet-title');
+    const sheetOptions = sheet.querySelector('.quick-add-sheet-options');
+    const sheetConfirm = sheet.querySelector('.quick-add-sheet-confirm');
+
+    function closeQuickAdd(restoreFocus = true) {
+      if (sheet.hidden) return;
+      sheet.hidden = true;
+      document.body.classList.remove('no-scroll');
+      const productId = quickAddProductId;
+      quickAddProductId = null;
+      quickAddVariant = null;
+      if (restoreFocus) {
+        const focusTarget = returnFocusTarget?.isConnected
+          ? returnFocusTarget
+          : Array.from(grid.querySelectorAll('.product-quick-add')).find(
+              (button) => button.dataset.product === productId
+            );
+        focusTarget?.focus();
+      }
+    }
+
+    function addSelectedProduct(product) {
+      const result = addToCart(product.id);
+      if (!result) {
+        showToast(t('product.soldOut'));
+        return;
+      }
+
+      const variantLabel = result.variant ? getVariantDisplayName(result.product, result.variant) : '';
+      showToast(variantLabel
+        ? t('product.quickAddedVariant', { variant: variantLabel })
+        : t('product.quickAdded'));
+
+      const cartButton = document.getElementById('open-cart-btn');
+      if (cartButton) {
+        cartButton.classList.remove('is-bouncing');
+        requestAnimationFrame(() => cartButton.classList.add('is-bouncing'));
+        window.clearTimeout(cartBounceTimer);
+        cartBounceTimer = window.setTimeout(() => cartButton.classList.remove('is-bouncing'), 520);
+      }
+    }
+
+    function openQuickAdd(product, trigger) {
+      quickAddProductId = product.id;
+      quickAddVariant = getProductSelection(product.id).variant || product.variants?.[0] || null;
+      returnFocusTarget = trigger;
+      sheetTitle.textContent = getProductDisplay(product).title;
+      sheetOptions.setAttribute('aria-label', getProductDisplay(product).variantLabel || t('product.options'));
+      sheetOptions.innerHTML = product.variants.map((variant) => {
+        const label = getVariantDisplayName(product, variant);
+        const selected = variant === quickAddVariant;
+        const available = isVariantAvailable(product, variant);
+        return `<button type="button" class="quick-add-option ${selected ? 'is-selected' : ''}"
+            data-action="select-quick-add-variant" data-variant="${escapeHTML(variant)}"
+            aria-pressed="${selected}" ${!available ? 'disabled' : ''}>
+            <span>${escapeHTML(label)}</span>
+            <span>${formatPrice(getVariantPrice(product, variant), getPriceFormatOptions(product))}</span>
+          </button>`;
+      }).join('');
+      sheetConfirm.textContent = t('product.addToCart');
+      sheet.hidden = false;
+      document.body.classList.add('no-scroll');
+      sheet.querySelector('.quick-add-option:not(:disabled)')?.focus();
+    }
+
     grid.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
-      const { action } = btn.dataset;
+      const { action, product: productId, variant } = btn.dataset;
 
       if (action === 'open-enquiry') {
         onOpenEnquiry?.();
       } else if (action === 'retry-catalog') {
         onRetryCatalog?.();
+      } else if (action === 'select-card-variant') {
+        selectProductVariant(productId, variant);
+        renderProducts();
+      } else if (action === 'quick-add' || action === 'open-quick-add') {
+        const product = getProductById(productId);
+        if (!product) return;
+        if (action === 'open-quick-add') {
+          openQuickAdd(product, btn);
+          return;
+        }
+        selectProductVariant(product.id, getProductSelection(product.id).variant || product.variants?.[0] || null);
+        addSelectedProduct(product);
+        renderProducts();
+      }
+    });
+
+    sheet.addEventListener('click', (e) => {
+      if (e.target.closest('[data-action="close-quick-add"]')) {
+        closeQuickAdd();
+        return;
+      }
+
+      const option = e.target.closest('[data-action="select-quick-add-variant"]');
+      if (option) {
+        const product = getProductById(quickAddProductId);
+        if (!product || !isVariantAvailable(product, option.dataset.variant)) return;
+        quickAddVariant = option.dataset.variant;
+        sheetOptions.querySelectorAll('.quick-add-option').forEach((item) => {
+          const selected = item.dataset.variant === quickAddVariant;
+          item.classList.toggle('is-selected', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        });
+        return;
+      }
+
+      if (e.target.closest('[data-action="confirm-quick-add"]')) {
+        const product = getProductById(quickAddProductId);
+        if (!product || !quickAddVariant) return;
+        selectProductVariant(product.id, quickAddVariant);
+        const productId = product.id;
+        closeQuickAdd(false);
+        addSelectedProduct(product);
+        renderProducts();
+        Array.from(grid.querySelectorAll('.product-quick-add'))
+          .find((button) => button.dataset.product === productId)
+          ?.focus();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !sheet.hidden) {
+        closeQuickAdd();
       }
     });
   }

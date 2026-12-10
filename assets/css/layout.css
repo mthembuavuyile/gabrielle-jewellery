@@ -146,6 +146,22 @@
   color: var(--accent-bronze);
 }
 
+.header-cart-trigger.is-bouncing {
+  animation: cartBagBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cartBagBounce {
+  0%, 100% { transform: scale(1); }
+  38% { transform: scale(1.16); }
+  68% { transform: scale(0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-cart-trigger.is-bouncing {
+    animation: none;
+  }
+}
+
 .cart-count-pill {
   position: absolute;
   right: 2px;

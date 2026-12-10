@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/products/:handle",
-      "destination": "/product.html"
+      "destination": "/product"
     }
   ]
 }

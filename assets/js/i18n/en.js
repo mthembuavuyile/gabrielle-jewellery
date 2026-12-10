@@ -194,7 +194,7 @@ export const EN_DICT = {
   },
   product: {
     addToCart: 'Add to bag',
-    quickAddLabel: 'Add {title} to bag',
+    quickAddLabel: 'Add to cart',
     quickAdded: 'Added to bag',
     quickAddedVariant: 'Added · {variant}',
     options: 'Options',

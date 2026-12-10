@@ -194,7 +194,7 @@ export const AR_DICT = {
   },
   product: {
     addToCart: 'أضف إلى الحقيبة',
-    quickAddLabel: 'أضف {title} إلى الحقيبة',
+    quickAddLabel: 'أضف إلى السلة',
     quickAdded: 'أُضيفت القطعة إلى الحقيبة',
     quickAddedVariant: 'أُضيفت · {variant}',
     options: 'الخيارات',

@@ -81,15 +81,25 @@
 @media (max-width: 768px) {
   .concierge-launcher {
     right: 16px;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    width: 46px;
-    height: 46px;
-    padding: 0;
-    border-radius: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    min-height: 48px;
+    padding: 0 17px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    gap: 9px;
+    font-size: 0.68rem;
+    letter-spacing: 0.045em;
+    box-shadow: 0 8px 24px rgba(30, 28, 26, 0.2);
   }
 
   .concierge-launcher > span:not(.concierge-launcher-icon) {
-    display: none;
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .concierge-launcher-icon svg {
+    width: 18px;
+    height: 18px;
   }
 
   [dir="rtl"] .concierge-launcher {

@@ -3,7 +3,6 @@ import { INSPIRATIONS } from '../data/inspirations.js';
 import { SPECTRUM } from '../data/spectrum.js';
 import { formatPrice } from '../utils/format.js';
 import { getProductUrl } from '../utils/productUrl.js';
-import { getInspirationArtwork, getSpectrumDiamondSVG } from '../utils/artwork.js';
 import {
   getCatalogProducts,
   getCatalogStatus,
@@ -277,7 +276,9 @@ export function renderInspiration() {
     const priceNote = getLocalizedField(item, 'priceNote');
     return `
     <article class="inspo-card">
-      <div class="inspo-media">${getInspirationArtwork(item.art)}</div>
+      <div class="inspo-media">
+        <img src="${item.image}" alt="${escapeHTML(title)}" loading="lazy" decoding="async" />
+      </div>
       <h3 class="inspo-title">${title}</h3>
       <p class="inspo-desc">${desc}</p>
       ${priceNote ? `<div class="inspo-tag">${priceNote}</div>` : ''}
@@ -292,7 +293,9 @@ export function renderSpectrum() {
   grid.innerHTML = SPECTRUM.map(
     (item) => `
     <article class="spectrum-card">
-      <div class="spectrum-media">${getSpectrumDiamondSVG(item.key)}</div>
+      <div class="spectrum-media">
+        <img src="${item.image}" alt="${escapeHTML(getLocalizedField(item, 'title'))}" loading="lazy" decoding="async" />
+      </div>
       <h3 class="spectrum-title">${getLocalizedField(item, 'title')}</h3>
       <p class="spectrum-desc">${getLocalizedField(item, 'desc')}</p>
     </article>`

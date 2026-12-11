@@ -3,7 +3,7 @@
  */
 export const INSPIRATIONS = [
   {
-    art: 'toi-et-moi',
+    image: '/assets/images/inspiration/toi-et-moi-diamond-ring.jpg',
     title: 'Toi et Moi diamond ring',
     desc: 'A 1.01-carat emerald-cut and a 1.50-carat oval diamond, wrapped in a winding pavé band with green rough diamonds and cabochons.',
     priceNote: 'Price upon request',
@@ -14,7 +14,7 @@ export const INSPIRATIONS = [
     }
   },
   {
-    art: 'chandelier',
+    image: '/assets/images/inspiration/transformable-chandelier-earrings.jpg',
     title: 'Transformable chandelier earrings',
     desc: 'Two emerald-cut diamonds of over one carat each anchor white, green rough and cabochon-cut diamonds, finished with an oval diamond drop.',
     priceNote: 'Price upon request',
@@ -25,7 +25,7 @@ export const INSPIRATIONS = [
     }
   },
   {
-    art: 'chalcedony',
+    image: '/assets/images/inspiration/blue-chalcedony-diamond-sautoir.jpg',
     title: 'Blue chalcedony sautoir',
     desc: 'Double-strand beads gathered by a pavé diamond knot and pear-shaped diamond.',
     priceNote: '',
@@ -36,7 +36,7 @@ export const INSPIRATIONS = [
     }
   },
   {
-    art: 'wing-collar',
+    image: '/assets/images/inspiration/blue-wing-diamond-collar.jpg',
     title: 'Sculptural wing collar',
     desc: 'Fanned blue plumes paved with diamonds around a pear-shaped centre stone.',
     priceNote: '',
@@ -47,7 +47,7 @@ export const INSPIRATIONS = [
     }
   },
   {
-    art: 'blue-diamond',
+    image: '/assets/images/inspiration/blue-diamond-emerald-cut.jpg',
     title: 'Emerald-cut blue diamond',
     desc: 'The deep, steely blue that defines the rarest coloured diamonds.',
     priceNote: '',
@@ -58,7 +58,7 @@ export const INSPIRATIONS = [
     }
   },
   {
-    art: 'paraiba',
+    image: '/assets/images/inspiration/paraiba-pear.jpg',
     title: 'Pear-shaped Paraíba tourmaline',
     desc: 'An electric, neon blue-green glow that makes Paraíba one of the most coveted coloured gemstones.',
     priceNote: 'Price upon request',

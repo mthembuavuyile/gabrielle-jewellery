@@ -105,7 +105,8 @@ export function syncShopifyProducts(shopifyProducts) {
       shopifyId: sp.shopifyId,
       shopifyHandle: sp.handle,
       shopifyVariantMap: sp.variantMap,
-      defaultShopifyVariantId: sp.defaultVariantId
+      defaultShopifyVariantId: sp.defaultVariantId,
+      tags: Array.isArray(sp.tags) ? sp.tags : []
     };
 
     ensureSelectedState(product);

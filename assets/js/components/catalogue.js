@@ -181,8 +181,45 @@ export function renderProducts() {
   if (!grid) return;
 
   const catalogType = grid.dataset.catalog || 'boutique';
-  const list = getCatalogProducts(catalogType);
+  let list = getCatalogProducts(catalogType);
   const { status } = getCatalogStatus();
+
+  if (grid.dataset.filterable === 'true') {
+    const search = (document.getElementById('shop-search')?.value || '').trim().toLocaleLowerCase();
+    const category = document.getElementById('shop-category')?.value || 'all';
+    const availableOnly = document.getElementById('shop-available')?.checked || false;
+    const sort = document.getElementById('shop-sort')?.value || 'featured';
+
+    syncShopCategories(list, category);
+    list = list.filter((product) => {
+      const searchableText = [
+        product.title,
+        product.description,
+        product.badge,
+        ...(product.tags || [])
+      ].join(' ').toLocaleLowerCase();
+      return (!search || searchableText.includes(search)) &&
+        (category === 'all' || product.badge === category) &&
+        (!availableOnly || isProductAvailable(product));
+    });
+
+    if (sort === 'price-asc' || sort === 'price-desc') {
+      const direction = sort === 'price-asc' ? 1 : -1;
+      list.sort((a, b) => direction * (getVariantPrice(a, getProductSelection(a.id).variant) -
+        getVariantPrice(b, getProductSelection(b.id).variant)));
+    } else if (sort === 'title-asc') {
+      list.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
+    }
+
+    const count = document.getElementById('shop-result-count');
+    if (count) {
+      count.textContent = status === 'loading'
+        ? 'Loading collection…'
+        : status === 'error'
+          ? 'Collection unavailable'
+          : `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
+    }
+  }
 
   if (list.length > 0) {
     renderProductCards(grid, list);
@@ -194,7 +231,40 @@ export function renderProducts() {
     return;
   }
 
+  if (grid.dataset.filterable === 'true' && status === 'ready') {
+    grid.innerHTML = `
+      <div class="catalog-state shop-empty-state" role="status">
+        <h2 class="section-title catalog-state-title">No pieces found</h2>
+        <p class="section-subtitle catalog-state-desc">Try another search or adjust your filters to explore the collection.</p>
+        <div class="catalog-state-actions">
+          <button type="button" class="btn btn-outline" data-action="reset-shop-filters">Clear filters</button>
+        </div>
+      </div>`;
+    return;
+  }
+
   grid.innerHTML = renderCatalogState(catalogType, status);
+}
+
+function syncShopCategories(products, selectedCategory) {
+  const select = document.getElementById('shop-category');
+  if (!select) return;
+
+  const categories = [...new Set(products.map((product) => product.badge).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+  const currentCategories = Array.from(select.options)
+    .slice(1)
+    .map((option) => option.value);
+  const hasSameCategories = currentCategories.length === categories.length &&
+    currentCategories.every((category, index) => category === categories[index]);
+
+  if (!hasSameCategories) {
+    const options = ['<option value="all">All product types</option>', ...categories.map((category) =>
+      `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+    )];
+    select.innerHTML = options.join('');
+  }
+  select.value = categories.includes(selectedCategory) ? selectedCategory : 'all';
 }
 
 export function renderInspiration() {
@@ -232,6 +302,35 @@ export function renderSpectrum() {
 export function initCatalogue({ onOpenEnquiry, onRetryCatalog } = {}) {
   const grid = document.getElementById('products-grid');
   if (grid) {
+    const searchInput = document.getElementById('shop-search');
+    const categorySelect = document.getElementById('shop-category');
+    const availabilityFilter = document.getElementById('shop-available');
+    const sortSelect = document.getElementById('shop-sort');
+    const filterToggle = document.getElementById('shop-filter-toggle');
+    const filterPanel = document.getElementById('shop-filters');
+    const clearFiltersButton = document.getElementById('shop-clear-filters');
+
+    [searchInput, categorySelect, availabilityFilter, sortSelect].forEach((control) => {
+      control?.addEventListener('input', renderProducts);
+      control?.addEventListener('change', renderProducts);
+    });
+
+    filterToggle?.addEventListener('click', () => {
+      const isExpanded = filterToggle.getAttribute('aria-expanded') === 'true';
+      filterToggle.setAttribute('aria-expanded', String(!isExpanded));
+      if (filterPanel) filterPanel.hidden = isExpanded;
+    });
+
+    function clearShopFilters() {
+      if (searchInput) searchInput.value = '';
+      if (categorySelect) categorySelect.value = 'all';
+      if (availabilityFilter) availabilityFilter.checked = false;
+      if (sortSelect) sortSelect.value = 'featured';
+      renderProducts();
+    }
+
+    clearFiltersButton?.addEventListener('click', clearShopFilters);
+
     let quickAddProductId = null;
     let quickAddVariant = null;
     let cartBounceTimer;
@@ -326,6 +425,8 @@ export function initCatalogue({ onOpenEnquiry, onRetryCatalog } = {}) {
         onOpenEnquiry?.();
       } else if (action === 'retry-catalog') {
         onRetryCatalog?.();
+      } else if (action === 'reset-shop-filters') {
+        clearShopFilters();
       } else if (action === 'select-card-variant') {
         selectProductVariant(productId, variant);
         renderProducts();

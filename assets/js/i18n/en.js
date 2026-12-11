@@ -187,6 +187,7 @@ export const EN_DICT = {
     brand: 'MAISON GABRIELLA JEWELLERY',
     instagramSales: 'Instagram (Sales):',
     whatsapp: 'WhatsApp:',
+    telephone: 'Telephone:',
     address: 'Floor 52, Almas Tower, Jumeirah Lakes Towers (JLT), Dubai, UAE',
     cities: 'Dubai · Doha · Riyadh · London · Hong Kong · South Africa · Worldwide',
     paymentsAria: 'Accepted payment methods',

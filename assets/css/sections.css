@@ -1004,6 +1004,7 @@
 }
 
 .inspo-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1062,6 +1063,7 @@
 }
 
 .spectrum-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;

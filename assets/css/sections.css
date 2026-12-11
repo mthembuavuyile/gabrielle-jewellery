@@ -211,6 +211,12 @@
   background: linear-gradient(118deg, #FAF2EF 0%, #FCF8F6 44%, #FFFFFF 100%);
 }
 
+body[data-page="home"] .hero {
+  background-image: url("/assets/images/hero/maison-gabriella-hero-desktop.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
 .hero-vault {
   background: linear-gradient(118deg, #F3ECE5 0%, #F9F5F0 48%, #FFFFFF 100%);
 }

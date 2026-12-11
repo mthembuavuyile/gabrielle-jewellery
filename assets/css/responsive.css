@@ -300,6 +300,13 @@
     padding: 52px 0 64px;
   }
 
+  body[data-page="home"] .hero {
+    background-image:
+      linear-gradient(180deg, rgba(250, 246, 242, 0.96) 0%, rgba(250, 246, 242, 0.88) 45%, rgba(250, 246, 242, 0.28) 100%),
+      url("/assets/images/hero/maison-gabriella-hero-mobile.jpg");
+    background-position: center;
+  }
+
   .hero-actions,
   .contact-actions {
     display: flex;

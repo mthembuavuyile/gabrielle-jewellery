@@ -36,6 +36,13 @@ function getSwatchColor(variant) {
   if (name.includes('platinum') || name.includes('silver')) return '#D8D8D4';
   if (name.includes('rose')) return '#B97875';
   if (name.includes('gold')) return '#C7A66A';
+  if (name.includes('turquoise')) return '#35AEB3';
+  if (name.includes('ivory')) return '#F1EBDD';
+  if (name.includes('red')) return '#B94747';
+  if (name.includes('blue')) return '#527A9B';
+  if (name.includes('green')) return '#66846A';
+  if (name.includes('black')) return '#292725';
+  if (name.includes('white')) return '#FFFFFF';
   return '#B9A58E';
 }
 
@@ -115,7 +122,7 @@ function renderProductCards(grid, list) {
       const productUrl = getProductUrl(product, nonDefaultVariant);
       const variants = product.variants || [];
       const hasVariantChoices = variants.length > 1;
-      const showSwatches = variants.length === 2;
+      const showSwatches = variants.length > 1 && variants.length <= 4;
       const variantOptionsHTML = showSwatches
         ? `<div class="product-card-variants" role="group" aria-label="${escapeHTML(display.variantLabel || t('product.options'))}">
             ${variants.map((variant) => {

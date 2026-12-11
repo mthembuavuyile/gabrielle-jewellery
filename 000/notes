@@ -1,0 +1,36 @@
+Yes, all your products, collections, pages, themes, and store settings stay intact when you transfer a store, because you aren't copying data to a new store—you're simply handing over ownership of that exact store. (Note: Make sure you built it as a Client transfer store rather than a standard Dev store, as standard dev stores are for app/theme testing and can't be transferred.)
+
+How to Transfer the Store to Your Client
+
+1. Clean up test data & payment settings. Delete any fake test orders or test customer accounts. If you activated Shopify Payments or other Shopify financial products, deactivate them first so the transfer doesn't fail.
+2. Add your client as a staff member. In the store's Shopify admin, go to Settings > Users and permissions and add your client using the email address they want as the store owner.
+3. Start the ownership transfer. Open your Shopify Partner Dashboard (or Dev Dashboard), go to Stores, click Actions next to the store, and select Transfer ownership.
+4. Have your client accept and pick a plan. Select your client's email from the list and confirm. Shopify emails them an invite (valid for 7 days) to accept the store, enter their business details, and pick a paid Shopify plan. Once they accept, you automatically keep collaborator access so you can keep helping them.
+
+What Transfers vs. What Doesn't
+
+• Transfers automatically. Products, variants, collections, metafields, pages, navigation menus, themes, and free/partner-friendly apps all stay right where they are.
+• Needs client action after transfer. Paid apps cannot be billed while the store is in your Partner account. Your client will have to approve billing for any paid apps once they take ownership.
+• Doesn't transfer. Your own business/tax entity details and payout settings stay private to your Partner organization—the client will enter their own business and banking info when accepting.
+• Headless front-end & custom apps. If you built a custom app in your Partner account, you can transfer that app's ownership to the client's organization separately via the Dev Dashboard. If you built a custom headless front-end (e.g., Hydrogen on Oxygen or an external host like Vercel), its Storefront API tokens stay active on the store, though you'll need to separately hand over the Git repository or external hosting account if the client is taking over code ownership.
+If you let me know whether you used a Client transfer store or a Dev store (or if you have custom apps/headless code to hand over), I can walk you through any extra steps for your specific setup.
+
+She should receive the existing store, not create a new one—provided it’s a Client transfer store in your Shopify Partner/Dev Dashboard.
+
+Store handoff
+In the Dev Dashboard, choose Transfer store and enter her email.
+She gets an email to accept the transfer. She can sign in to her Shopify account, or create one if she doesn’t have one.
+She accepts the transfer and chooses a paid Shopify plan. That’s when the store subscription begins; client-transfer stores don’t get a free trial after transfer.
+That transfers the store you built; it isn’t an invitation to start a blank store. The invitation expires after seven days if she doesn’t accept. See Shopify’s client transfer instructions.
+
+Check the store type before sending anything: if it’s labelled a Dev store rather than a Client transfer store, Shopify says Dev stores can’t be transferred. You’d need to create a client-transfer store and move the setup over. Also, real transactions aren’t available while a client-transfer store is still in your Partner organization.
+
+Payments: does she need Stripe?
+Usually, no separate Stripe account is needed if she uses Shopify Payments. After she owns the store, she sets up payments in Shopify Admin using her own business details and payout bank account. Shopify Payments availability and verification requirements depend on the business’s actual country and eligibility. For example, Shopify lists UAE support, with specific business-registration and bank-account requirements (UAE requirements).
+
+If she chooses a third-party gateway instead, it must be available for her store’s country. The store owner activates it under Settings → Payments and enters or authorizes that provider’s account (Shopify’s setup steps). Don’t assume Stripe will be available as a direct gateway in every country.
+
+Where does checkout happen?
+I checked the current site flow: it creates a cart through Shopify and sends the customer to the hosted Shopify checkout. A successful order goes to Shopify’s Thank you/order-status page; a declined or failed payment stays in checkout so the customer can retry. It is not currently a live Stripe checkout integration—there’s Stripe demo/test content in the site that should not be treated as working payments. Shopify checkout customization is subject to plan and feature limits (checkout customization details).
+
+One more thing: because this is a custom-built storefront, the Shopify transfer does not automatically transfer or host the website itself. The site’s hosting, domain, and deployment need to be handed over or managed separately.

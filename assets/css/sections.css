@@ -259,6 +259,10 @@ body[data-page="home"] .hero {
   gap: 14px;
 }
 
+body[data-page="home"] .hero-actions .btn-outline {
+  border-color: var(--ink-primary);
+}
+
 /* Section: Pillars (Our Approach & Consultancy) */
 .pillars-grid {
   display: grid;

@@ -302,9 +302,13 @@
 
   body[data-page="home"] .hero {
     background-image:
-      linear-gradient(180deg, rgba(250, 246, 242, 0.96) 0%, rgba(250, 246, 242, 0.88) 45%, rgba(250, 246, 242, 0.28) 100%),
+      linear-gradient(180deg, rgba(250, 246, 242, 0.86) 0%, rgba(250, 246, 242, 0.68) 45%, rgba(250, 246, 242, 0.12) 100%),
       url("/assets/images/hero/maison-gabriella-hero-mobile.jpg");
     background-position: center;
+  }
+
+  body[data-page="home"] .hero-actions .btn-outline {
+    background-color: rgba(250, 246, 242, 0.9);
   }
 
   .hero-actions,

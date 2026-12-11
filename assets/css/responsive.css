@@ -20,11 +20,6 @@
     padding: 16px 76px;
   }
 
-  .brand-monogram {
-    font-size: 1.1rem;
-    margin-bottom: 5px;
-  }
-
   .brand-gem-badge {
     width: 24px;
     height: 24px;
@@ -129,11 +124,6 @@
 @media (max-width: 640px) {
   .brand-bar {
     padding: 12px 54px 10px;
-  }
-
-  .brand-monogram {
-    font-size: 1rem;
-    margin-bottom: 4px;
   }
 
   .mobile-menu-trigger {

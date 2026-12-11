@@ -10,6 +10,8 @@ maison-gabriella-jewellery/
 ├── README.md                         # Project documentation
 ├── .gitignore                        # Ignored OS / editor artifacts
 └── assets/
+    ├── partials/
+    │   └── site-footer.html         # Shared footer markup injected on every page
     ├── css/
     │   ├── main.css                  # Stylesheet entrypoint (imports layers in order)
     │   ├── tokens.css                # Design tokens (colors, typography, spacing)
@@ -39,6 +41,7 @@ maison-gabriella-jewellery/
         │   └── artwork.js            # SVG vector artwork generators
         └── components/
             ├── catalogue.js          # Collection, Inspiration & Spectrum renderers + interactions
+            ├── siteFooter.js         # Loads and localizes the shared footer
             ├── cartDrawer.js         # Slide-over shopping cart drawer
             ├── enquiryModal.js       # Private concierge modal (Email & WhatsApp)
             ├── navigation.js         # Mobile nav drawer & scroll-aware sticky header
@@ -59,3 +62,5 @@ npx serve .
 ```
 
 Then visit `http://localhost:8000`.
+
+The shared footer lives in `assets/partials/site-footer.html`. Storefront pages load it through `assets/js/main.js`; standalone pages include `assets/js/components/siteFooter.js` directly.

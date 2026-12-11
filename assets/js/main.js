@@ -1,6 +1,6 @@
-import { applyDocumentLanguage, t } from './config/i18n.js';
+import { t } from './config/i18n.js';
 import { initCatalogue } from './components/catalogue.js';
-import { renderFooterPayments } from './components/footerPayments.js';
+import { siteFooterReady } from './components/siteFooter.js';
 import { initProductDetail } from './components/productDetail.js';
 import { initCartDrawer } from './components/cartDrawer.js';
 import { initEnquiryModal } from './components/enquiryModal.js';
@@ -24,9 +24,8 @@ import {
 /**
  * Application bootstrap — Maison Gabriella Jewellery (live Shopify storefront).
  */
-function bootstrap() {
-  applyDocumentLanguage();
-  renderFooterPayments();
+async function bootstrap() {
+  await siteFooterReady;
 
   const drawerBackdrop = document.getElementById('drawer-backdrop');
   const conciergeLauncher = document.getElementById('concierge-launcher');

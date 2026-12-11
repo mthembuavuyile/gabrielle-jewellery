@@ -93,6 +93,27 @@
   color: var(--accent-bronze);
 }
 
+.header-utility-link[data-open-locale-modal] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.header-utility-link[data-open-locale-modal]::after {
+  content: "\2304";
+  margin-top: -2px;
+  font-size: 0.82rem;
+  line-height: 1;
+  color: #8A837C;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.header-utility-link[data-open-locale-modal]:hover::after {
+  transform: translateY(1px);
+  color: var(--accent-bronze);
+}
+
 .header-utility-right {
   position: absolute;
   right: 28px;
@@ -260,6 +281,63 @@
 
 .main-nav a:hover {
   color: var(--accent-bronze);
+}
+
+@media (min-width: 861px) {
+  .brand-bar {
+    min-height: 92px;
+    padding: 14px 48px 12px;
+  }
+
+  .brand-lockup {
+    gap: 13px;
+  }
+
+  .brand-gem-badge {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-name {
+    font-size: 1.82rem;
+    letter-spacing: 0.17em;
+  }
+
+  .brand-sub {
+    margin-top: 4px;
+    font-size: 0.58rem;
+    letter-spacing: 0.44em;
+  }
+
+  .header-utility-left {
+    left: 48px;
+    gap: 20px;
+  }
+
+  .header-utility-right {
+    right: 44px;
+    gap: 2px;
+  }
+
+  .header-utility-link {
+    font-size: 0.62rem;
+  }
+
+  .header-icon-link,
+  .header-cart-trigger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .main-nav {
+    min-height: 48px;
+    padding: 10px 48px;
+    gap: 10px 36px;
+  }
+
+  .main-nav a {
+    font-size: 0.65rem;
+  }
 }
 
 /* Mobile Navigation Drawer */

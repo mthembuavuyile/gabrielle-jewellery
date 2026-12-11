@@ -514,6 +514,15 @@
   text-decoration: underline;
 }
 
+.footer-policy-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 14px;
+  font-size: 0.7rem;
+}
+
 .footer-cities {
   margin-top: 10px;
   font-size: 0.65rem;

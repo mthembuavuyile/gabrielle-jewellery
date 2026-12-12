@@ -635,6 +635,17 @@
   color: var(--ink-muted);
 }
 
+.footer-credit {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.footer-credit a:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
+}
+
 /* RTL Layout Overrides */
 [dir="rtl"] .header-utility-left {
   left: auto;

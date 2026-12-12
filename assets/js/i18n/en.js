@@ -201,7 +201,8 @@ export const EN_DICT = {
     address: 'Floor 52, Almas Tower, Jumeirah Lakes Towers (JLT), Dubai, UAE',
     cities: 'Dubai · Doha · Riyadh · London · Hong Kong · South Africa · Worldwide',
     paymentsAria: 'Accepted payment methods',
-    copy: '© Maison Gabriella Jewellery · Gabriella Holstenson · All enquiries by appointment'
+    copy: '© Maison Gabriella Jewellery · Gabriella Holstenson · All enquiries by appointment',
+    credit: 'Website by'
   },
   product: {
     addToCart: 'Add to bag',

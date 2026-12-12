@@ -6,19 +6,22 @@
 .concierge-launcher {
   position: fixed;
   right: 24px;
-  bottom: 0;
+  bottom: 24px;
   z-index: 95;
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
   align-items: center;
   gap: 11px;
   background-color: var(--ink-primary);
   color: #FFFFFF;
   padding: 14px 22px;
-  border-radius: 14px 14px 0 0;
+  border-radius: 14px;
   font-size: 0.78rem;
   font-weight: 400;
   letter-spacing: 0.06em;
-  box-shadow: 0 -4px 22px rgba(30, 28, 26, 0.18);
+  box-shadow: 0 8px 24px rgba(30, 28, 26, 0.18);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.22s ease,
@@ -29,7 +32,7 @@
 .concierge-launcher:hover {
   background-color: #2E2B28;
   transform: translateY(-2px);
-  box-shadow: 0 -6px 26px rgba(30, 28, 26, 0.24);
+  box-shadow: 0 10px 28px rgba(30, 28, 26, 0.24);
 }
 
 .concierge-launcher.is-hidden,

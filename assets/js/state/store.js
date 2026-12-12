@@ -74,10 +74,10 @@ export function setCatalogStatus(status, error = null) {
 }
 
 /**
- * Replaces the active catalogue 1:1 with live Shopify products (including `[]`
- * when a store has 0 published items). No hardcoded product fallbacks are used.
+ * Replaces or appends a Shopify product page and reconciles cart items when the
+ * complete catalogue has been loaded. No hardcoded product fallbacks are used.
  */
-export function syncShopifyProducts(shopifyProducts) {
+export function syncShopifyProducts(shopifyProducts, { append = false, complete = true } = {}) {
   if (!Array.isArray(shopifyProducts)) return;
 
   const synced = shopifyProducts.map((sp) => {
@@ -120,17 +120,24 @@ export function syncShopifyProducts(shopifyProducts) {
     return product;
   });
 
+  const productsById = new Map(append ? ALL_PRODUCTS.map((product) => [product.id, product]) : []);
+  synced.forEach((product) => productsById.set(product.id, product));
   ALL_PRODUCTS.length = 0;
-  ALL_PRODUCTS.push(...synced);
+  ALL_PRODUCTS.push(...productsById.values());
 
   // Sync cart items with live Shopify inventory: prune deleted/sold-out items and refresh prices/titles
   const prevLen = cart.length;
   let cartChanged = false;
   cart = cart.filter((item) => {
     const product = getProductById(item.id);
-    if (!product || !isVariantAvailable(product, item.variant)) {
+    if (!product) {
+      return !complete;
+    }
+    if (!isVariantAvailable(product, item.variant)) {
       return false;
     }
+    const shopifyVariantId =
+      product.shopifyVariantMap?.[item.variant]?.id || product.defaultShopifyVariantId;
     const livePrice = getVariantPrice(product, item.variant);
     const liveImg = getProductImageUrl(product, item.variant);
     if (
@@ -145,6 +152,10 @@ export function syncShopifyProducts(shopifyProducts) {
       item.isLiveCurrency = Boolean(product.isLiveCurrency);
       item.currencyCode = product.currencyCode;
       item.imageUrl = liveImg;
+      cartChanged = true;
+    }
+    if (shopifyVariantId && item.shopifyVariantId !== shopifyVariantId) {
+      item.shopifyVariantId = shopifyVariantId;
       cartChanged = true;
     }
     return true;
@@ -164,6 +175,7 @@ export function getAllProducts() {
 }
 
 export function getCatalogProducts(catalogType = 'boutique') {
+  if (catalogType === 'all') return ALL_PRODUCTS;
   return ALL_PRODUCTS.filter((p) => (p.storefront || 'boutique') === catalogType);
 }
 
@@ -290,6 +302,8 @@ export function addToCart(productId) {
 
   const price = getVariantPrice(product, variant);
   const imageUrl = getProductImageUrl(product, variant);
+  const shopifyVariantId =
+    product.shopifyVariantMap?.[variant]?.id || product.defaultShopifyVariantId || null;
   const key = `${productId}__${variant || 'default'}`;
   const existing = cart.find((item) => item.key === key);
 
@@ -300,6 +314,7 @@ export function addToCart(productId) {
     existing.imageUrl = imageUrl;
     existing.isLiveCurrency = Boolean(product.isLiveCurrency);
     existing.currencyCode = product.currencyCode || SITE_CONFIG.currency;
+    existing.shopifyVariantId = shopifyVariantId;
   } else {
     cart.push({
       key,
@@ -309,6 +324,7 @@ export function addToCart(productId) {
       variantLabel: product.variantLabel,
       price,
       imageUrl,
+      shopifyVariantId,
       isLiveCurrency: Boolean(product.isLiveCurrency),
       currencyCode: product.currencyCode || SITE_CONFIG.currency,
       qty: 1

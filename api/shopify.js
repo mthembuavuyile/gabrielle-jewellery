@@ -17,10 +17,11 @@ function resolveContext(body = {}) {
 }
 
 const PRODUCTS_QUERY = `
-  query GetCatalogProducts($first: Int!, $country: CountryCode!, $language: LanguageCode!)
+  query GetCatalogProducts($first: Int!, $after: String, $country: CountryCode!, $language: LanguageCode!)
   @inContext(country: $country, language: $language) {
-    products(first: $first) {
+    products(first: $first, after: $after) {
       edges {
+        cursor
         node {
           id
           handle
@@ -67,6 +68,10 @@ const PRODUCTS_QUERY = `
             }
           }
         }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
       }
     }
   }
@@ -131,10 +136,25 @@ module.exports = async function handler(req, res) {
     const context = resolveContext(body);
 
     if (action === 'products') {
-      const limit = Math.min(Math.max(Number(body.limit) || 50, 1), 100);
-      const data = await shopifyGraphQL(PRODUCTS_QUERY, { first: limit, ...context });
+      const limit = Math.min(Math.max(Number(body.limit) || 24, 1), 100);
+      if (
+        body.after !== undefined &&
+        body.after !== null &&
+        (typeof body.after !== 'string' || !body.after || body.after.length > 2048)
+      ) {
+        return res.status(400).json({ error: 'Invalid product page cursor.' });
+      }
+      const data = await shopifyGraphQL(PRODUCTS_QUERY, {
+        first: limit,
+        after: body.after ?? null,
+        ...context
+      });
       res.setHeader('Cache-Control', 'no-store');
-      return res.status(200).json({ edges: data?.products?.edges || [], context });
+      return res.status(200).json({
+        edges: data?.products?.edges || [],
+        pageInfo: data?.products?.pageInfo || { hasNextPage: false, endCursor: null },
+        context
+      });
     }
 
     if (action === 'checkout') {

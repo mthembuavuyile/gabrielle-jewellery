@@ -1,5 +1,5 @@
 import { t } from './config/i18n.js';
-import { initCatalogue } from './components/catalogue.js';
+import { initCatalogue, setCatalogPaginationState } from './components/catalogue.js';
 import { siteFooterReady } from './components/siteFooter.js';
 import { initProductDetail } from './components/productDetail.js';
 import { initCartDrawer } from './components/cartDrawer.js';
@@ -11,6 +11,8 @@ import { initNewsletter } from './components/newsletter.js';
 import { showToast } from './components/toast.js';
 import {
   getAllProducts,
+  getCatalogProducts,
+  getProductById,
   getShopifyVariantId,
   setCatalogStatus,
   syncShopifyProducts
@@ -20,6 +22,9 @@ import {
   fetchShopifyProducts,
   createShopifyCheckout
 } from './services/shopify.js';
+import { parseProductRoute } from './utils/productUrl.js';
+
+const SHOPIFY_PRODUCT_PAGE_SIZE = 24;
 
 /**
  * Application bootstrap — Maison Gabriella Jewellery (live Shopify storefront).
@@ -83,7 +88,7 @@ async function bootstrap() {
     onCheckoutEnquiry: (subject, notes) => enquiryModal.open(subject, notes),
     onStripeCartCheckout: (items) => {
       const lines = items.map((item) => ({
-        merchandiseId: getShopifyVariantId(item.id, item.variant),
+        merchandiseId: getShopifyVariantId(item.id, item.variant) || item.shopifyVariantId,
         quantity: item.qty
       }));
       launchShopifyCheckout(lines);
@@ -110,31 +115,104 @@ async function bootstrap() {
     navigation.closeMobileNav(false);
   });
 
-  function syncShopifyCatalog() {
+  let nextProductCursor = null;
+  let catalogSyncInProgress = false;
+
+  async function syncShopifyCatalog({ append = false } = {}) {
+    if (catalogSyncInProgress) return;
     if (!isShopifyConfigured()) {
       setCatalogStatus('error', 'Shopify storefront API is not configured.');
       return;
+    }
+
+    catalogSyncInProgress = true;
+    if (!append) {
+      nextProductCursor = null;
+      setCatalogPaginationState({ hasNextPage: false, loading: true, error: false });
+    } else {
+      setCatalogPaginationState({ loading: true, error: false });
     }
 
     if (!getAllProducts().length) {
       setCatalogStatus('loading');
     }
 
-    fetchShopifyProducts()
-      .then((products) => {
-        syncShopifyProducts(products);
-      })
-      .catch((err) => {
-        console.warn('Shopify catalog sync failed:', err.message);
-        if (!getAllProducts().length) {
-          setCatalogStatus('error', err.message);
+    try {
+      const targetHandle = !append && document.getElementById('product-detail-root')
+        ? parseProductRoute().handle
+        : '';
+      const selectedCollection = document.querySelector(
+        '[data-collection-filter][aria-pressed="true"]'
+      )?.dataset.collectionFilter;
+      const targetCollection = document.getElementById('products-grid')?.dataset.catalog === 'vault'
+        ? 'vault'
+        : append && selectedCollection && selectedCollection !== 'all'
+          ? selectedCollection
+          : '';
+      const targetCollectionCount = targetCollection
+        ? getCatalogProducts(targetCollection).length
+        : 0;
+      const needsMorePages = () =>
+        (targetHandle && !getProductById(targetHandle)) ||
+        (targetCollection && getCatalogProducts(targetCollection).length <= targetCollectionCount);
+      let page;
+      do {
+        const requestCursor = nextProductCursor;
+        page = await fetchShopifyProducts(
+          SHOPIFY_PRODUCT_PAGE_SIZE,
+          undefined,
+          requestCursor
+        );
+
+        if (
+          page.pageInfo.hasNextPage &&
+          (!page.pageInfo.endCursor || page.pageInfo.endCursor === requestCursor)
+        ) {
+          throw new Error('Shopify returned a product cursor that did not advance.');
         }
+
+        syncShopifyProducts(page.products, {
+          append: append || Boolean((targetHandle || targetCollection) && getAllProducts().length),
+          complete: !page.pageInfo.hasNextPage
+        });
+        nextProductCursor = page.pageInfo.endCursor;
+        const shouldContinue = page.pageInfo.hasNextPage && needsMorePages();
+        setCatalogPaginationState({
+          hasNextPage: page.pageInfo.hasNextPage,
+          loading: Boolean(shouldContinue),
+          error: false
+        });
+
+        if (shouldContinue) {
+          setCatalogStatus('loading');
+        }
+      } while (page.pageInfo.hasNextPage && needsMorePages());
+    } catch (err) {
+      console.warn('Shopify catalog sync failed:', err.message);
+      const canRetryFromCurrentState = append || getAllProducts().length > 0;
+      setCatalogPaginationState({
+        loading: false,
+        hasNextPage: canRetryFromCurrentState,
+        error: canRetryFromCurrentState,
+        retryAppend: append
       });
+      const productDetailUnavailable =
+        document.getElementById('product-detail-root') &&
+        !getProductById(parseProductRoute().handle);
+      if (!getAllProducts().length || productDetailUnavailable) {
+        setCatalogStatus('error', err.message);
+      } else {
+        setCatalogStatus('ready', err.message);
+      }
+    } finally {
+      catalogSyncInProgress = false;
+    }
   }
 
   initCatalogue({
     onOpenEnquiry: (subject) => enquiryModal.open(subject),
-    onRetryCatalog: syncShopifyCatalog
+    onRetryCatalog: () => syncShopifyCatalog(),
+    onLoadMoreCatalog: ({ append } = {}) => syncShopifyCatalog({ append })
   });
 
   initProductDetail({

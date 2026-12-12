@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Explore the Maison Gabriella fine jewellery collection. Search and filter natural diamond pieces, then enquire or shop securely." />
+    content="Explore fine jewellery and rare-gem acquisitions from Maison Gabriella. Search, filter and shop the complete collection." />
   <title>Shop the Collection — Maison Gabriella Jewellery</title>
   <link rel="icon" type="image/svg+xml" href="/assets/images/brand-gem-badge.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -91,9 +91,9 @@
     <section class="shop-page section-ivory" aria-labelledby="shop-heading">
       <div class="container">
         <header class="shop-intro">
-          <p class="eyebrow">The Maison Gabriella collection</p>
+          <p class="eyebrow">Fine jewellery &amp; rare-gem acquisitions</p>
           <h1 class="shop-title" id="shop-heading">Shop all</h1>
-          <p class="shop-description">Discover considered fine jewellery, set with natural diamonds and selected to be treasured.</p>
+          <p class="shop-description">Discover the complete Maison Gabriella collection, from fine jewellery to rare gemstones selected for private acquisition.</p>
         </header>
 
         <section class="shop-catalogue" aria-label="Shop products">
@@ -147,15 +147,26 @@
             <button type="button" class="shop-clear-filters" id="shop-clear-filters">Clear filters</button>
           </div>
 
+          <div class="shop-collection-filters" role="group" data-i18n-aria="shop.collectionLabel" aria-label="Filter by collection">
+            <button type="button" data-collection-filter="all" aria-pressed="true" data-i18n="shop.allProducts">All products</button>
+            <button type="button" data-collection-filter="boutique" aria-pressed="false" data-i18n="shop.fineJewelleryFilter">Fine jewellery</button>
+            <button type="button" data-collection-filter="vault" aria-pressed="false" data-i18n="shop.rareGemsFilter">Rare Gems Vault</button>
+          </div>
+
           <div class="shop-results-row">
             <p class="shop-result-count" id="shop-result-count" role="status" aria-live="polite">Loading collection…</p>
           </div>
-          <div class="products-grid" id="products-grid" data-catalog="boutique" data-filterable="true">
+          <div class="products-grid" id="products-grid" data-catalog="all" data-filterable="true">
             <!-- Rendered by the shared assets/js/components/catalogue.js -->
+          </div>
+          <div class="catalog-pagination">
+            <button type="button" class="btn btn-outline catalog-load-more" id="catalog-load-more" data-i18n="shop.loadMore" hidden>
+              Load more products
+            </button>
           </div>
         </section>
 
-        <p class="shop-vault-note">Looking for exceptional coloured stones? Explore the <a class="inline-link" href="/rare-gems.html">Rare Gems &amp; Collectors’ Vault</a>.</p>
+        <p class="shop-vault-note">For provenance details, private viewing and the Vault’s editorial collection, visit the <a class="inline-link" href="/rare-gems.html">Rare Gems &amp; Collectors’ Vault</a>.</p>
       </div>
     </section>
     <div data-site-footer></div>

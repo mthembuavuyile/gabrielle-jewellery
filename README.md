@@ -64,3 +64,5 @@ npx serve .
 Then visit `http://localhost:8000`.
 
 The shared footer lives in `assets/partials/site-footer.html`. Storefront pages load it through `assets/js/main.js`; standalone pages include `assets/js/components/siteFooter.js` directly.
+
+Shopify products are assigned to the `boutique` or `vault` storefront using product tags (`vault` or `rare-gems` identify Vault pieces; other products appear in Fine Jewellery). Shop All combines both collections and loads additional Shopify cursor pages as needed; the homepage stays curated to six Fine Jewellery pieces.

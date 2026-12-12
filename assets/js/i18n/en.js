@@ -75,6 +75,16 @@ export const EN_DICT = {
     title: 'Little treasures for princesses.',
     subtitle:
       'Delicate pendants, necklaces and bracelets, set exclusively with natural diamonds, never lab-grown. Each piece is made to be worn, gifted and treasured.',
+    collectionLabel: 'Filter by collection',
+    allProducts: 'All products',
+    fineJewelleryFilter: 'Fine jewellery',
+    rareGemsFilter: 'Rare Gems Vault',
+    viewAllPieces: 'Shop all pieces',
+    exploreRareGems: 'Explore Rare Gems Vault',
+    loadMore: 'Load more products',
+    loadingMore: 'Loading products…',
+    retryMore: 'Retry loading products',
+    showingProducts: 'Showing {visible} of {total} pieces',
     footnoteAED:
       'All pieces are set with natural diamonds only. Prices are in UAE dirhams. Orders are confirmed personally by Gabriella, including availability, sizing and delivery.',
     footnoteUSD:

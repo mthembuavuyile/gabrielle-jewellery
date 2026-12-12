@@ -21,6 +21,21 @@ import {
 } from '../state/store.js';
 import { showToast } from './toast.js';
 
+const SHOP_PAGE_SIZE = 12;
+let visibleProductCount = SHOP_PAGE_SIZE;
+let filteredProductCount = 0;
+let cataloguePagination = {
+  hasNextPage: false,
+  loading: false,
+  error: false,
+  retryAppend: false
+};
+
+export function setCatalogPaginationState(nextState) {
+  cataloguePagination = { ...cataloguePagination, ...nextState };
+  renderProducts();
+}
+
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
     '&': '&amp;',
@@ -189,13 +204,21 @@ export function renderProducts() {
   const catalogType = grid.dataset.catalog || 'boutique';
   let list = getCatalogProducts(catalogType);
   const { status } = getCatalogStatus();
+  const isShopListing = grid.dataset.filterable === 'true';
+  const supportsLoadMore = isShopListing || grid.dataset.loadMore === 'true';
 
-  if (grid.dataset.filterable === 'true') {
+  if (isShopListing) {
     const search = (document.getElementById('shop-search')?.value || '').trim().toLocaleLowerCase();
     const category = document.getElementById('shop-category')?.value || 'all';
+    const collection = document.querySelector(
+      '[data-collection-filter][aria-pressed="true"]'
+    )?.dataset.collectionFilter || 'all';
     const availableOnly = document.getElementById('shop-available')?.checked || false;
     const sort = document.getElementById('shop-sort')?.value || 'featured';
 
+    if (collection !== 'all') {
+      list = list.filter((product) => product.storefront === collection);
+    }
     syncShopCategories(list, category);
     list = list.filter((product) => {
       const searchableText = [
@@ -216,19 +239,45 @@ export function renderProducts() {
     } else if (sort === 'title-asc') {
       list.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
     }
-
-    const count = document.getElementById('shop-result-count');
-    if (count) {
-      count.textContent = status === 'loading'
-        ? 'Loading collection…'
-        : status === 'error'
-          ? 'Collection unavailable'
-          : `${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
-    }
   }
 
-  if (list.length > 0) {
-    renderProductCards(grid, list);
+  filteredProductCount = list.length;
+  const count = document.getElementById('shop-result-count');
+  if (count && isShopListing) {
+    const visibleCount = Math.min(visibleProductCount, list.length);
+    count.textContent = status === 'loading' && !list.length
+      ? 'Loading collection…'
+      : status === 'error' && !list.length
+        ? 'Collection unavailable'
+        : t('shop.showingProducts', {
+          visible: visibleCount,
+          total: `${list.length}${cataloguePagination.hasNextPage ? '+' : ''}`
+        });
+  }
+
+  const pageLimit = Number.parseInt(grid.dataset.limit || '', 10);
+  const productsToRender = supportsLoadMore
+    ? list.slice(0, visibleProductCount)
+    : Number.isInteger(pageLimit) && pageLimit > 0
+      ? list.slice(0, pageLimit)
+      : list;
+
+  const loadMoreButton = document.getElementById('catalog-load-more');
+  if (loadMoreButton && supportsLoadMore) {
+    const hasLocalProducts = visibleProductCount < list.length;
+    loadMoreButton.hidden =
+      !hasLocalProducts && !cataloguePagination.hasNextPage && !cataloguePagination.error;
+    loadMoreButton.disabled = cataloguePagination.loading;
+    loadMoreButton.textContent = cataloguePagination.loading
+      ? t('shop.loadingMore')
+      : cataloguePagination.error
+        ? t('shop.retryMore')
+        : t('shop.loadMore');
+    loadMoreButton.setAttribute('aria-busy', String(cataloguePagination.loading));
+  }
+
+  if (productsToRender.length > 0) {
+    renderProductCards(grid, productsToRender);
     return;
   }
 
@@ -237,11 +286,13 @@ export function renderProducts() {
     return;
   }
 
-  if (grid.dataset.filterable === 'true' && status === 'ready') {
+  if (isShopListing && status === 'ready') {
     grid.innerHTML = `
       <div class="catalog-state shop-empty-state" role="status">
         <h2 class="section-title catalog-state-title">No pieces found</h2>
-        <p class="section-subtitle catalog-state-desc">Try another search or adjust your filters to explore the collection.</p>
+        <p class="section-subtitle catalog-state-desc">${cataloguePagination.hasNextPage
+          ? 'No loaded pieces match these filters yet. Load more to continue exploring.'
+          : 'Try another search or adjust your filters to explore the collection.'}</p>
         <div class="catalog-state-actions">
           <button type="button" class="btn btn-outline" data-action="reset-shop-filters">Clear filters</button>
         </div>
@@ -309,7 +360,7 @@ export function renderSpectrum() {
   ).join('');
 }
 
-export function initCatalogue({ onOpenEnquiry, onRetryCatalog } = {}) {
+export function initCatalogue({ onOpenEnquiry, onRetryCatalog, onLoadMoreCatalog } = {}) {
   const grid = document.getElementById('products-grid');
   if (grid) {
     const searchInput = document.getElementById('shop-search');
@@ -319,10 +370,48 @@ export function initCatalogue({ onOpenEnquiry, onRetryCatalog } = {}) {
     const filterToggle = document.getElementById('shop-filter-toggle');
     const filterPanel = document.getElementById('shop-filters');
     const clearFiltersButton = document.getElementById('shop-clear-filters');
+    const loadMoreButton = document.getElementById('catalog-load-more');
+    const collectionFilters = document.querySelectorAll('[data-collection-filter]');
 
     [searchInput, categorySelect, availabilityFilter, sortSelect].forEach((control) => {
-      control?.addEventListener('input', renderProducts);
-      control?.addEventListener('change', renderProducts);
+      control?.addEventListener('input', () => {
+        visibleProductCount = SHOP_PAGE_SIZE;
+        renderProducts();
+      });
+      control?.addEventListener('change', () => {
+        visibleProductCount = SHOP_PAGE_SIZE;
+        renderProducts();
+      });
+    });
+
+    collectionFilters.forEach((button) => {
+      button.addEventListener('click', () => {
+        collectionFilters.forEach((filter) => {
+          filter.setAttribute('aria-pressed', String(filter === button));
+        });
+        if (categorySelect) categorySelect.value = 'all';
+        visibleProductCount = SHOP_PAGE_SIZE;
+        renderProducts();
+        if (
+          button.dataset.collectionFilter !== 'all' &&
+          getCatalogProducts(button.dataset.collectionFilter).length === 0 &&
+          cataloguePagination.hasNextPage
+        ) {
+          onLoadMoreCatalog?.({ append: true });
+        }
+      });
+    });
+
+    loadMoreButton?.addEventListener('click', () => {
+      if (cataloguePagination.loading) return;
+      if (visibleProductCount < filteredProductCount) {
+        visibleProductCount += SHOP_PAGE_SIZE;
+        renderProducts();
+      } else {
+        onLoadMoreCatalog?.({
+          append: cataloguePagination.error ? cataloguePagination.retryAppend : true
+        });
+      }
     });
 
     filterToggle?.addEventListener('click', () => {
@@ -336,6 +425,10 @@ export function initCatalogue({ onOpenEnquiry, onRetryCatalog } = {}) {
       if (categorySelect) categorySelect.value = 'all';
       if (availabilityFilter) availabilityFilter.checked = false;
       if (sortSelect) sortSelect.value = 'featured';
+      collectionFilters.forEach((filter) => {
+        filter.setAttribute('aria-pressed', String(filter.dataset.collectionFilter === 'all'));
+      });
+      visibleProductCount = SHOP_PAGE_SIZE;
       renderProducts();
     }
 

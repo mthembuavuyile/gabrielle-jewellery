@@ -34,18 +34,28 @@ async function callShopifyProxy(payload) {
  * Fetches published products from Shopify via `/api/shopify` using the active
  * language (`EN`/`AR`) and market country (`AE`/`US`) context.
  */
-export async function fetchShopifyProducts(limit = 50, context = getShopifyContext()) {
-  if (!isShopifyConfigured()) return [];
+export async function fetchShopifyProducts(limit = 24, context = getShopifyContext(), after = null) {
+  if (!isShopifyConfigured()) {
+    return { products: [], pageInfo: { hasNextPage: false, endCursor: null } };
+  }
 
   const data = await callShopifyProxy({
     action: 'products',
     limit,
+    after,
     language: context.language,
     country: context.country
   });
-  const edges = data?.edges || [];
+  const edges = Array.isArray(data?.edges) ? data.edges : [];
+  const pageInfo = data?.pageInfo;
+  if (
+    typeof pageInfo?.hasNextPage !== 'boolean' ||
+    (pageInfo.hasNextPage && typeof pageInfo.endCursor !== 'string')
+  ) {
+    throw new Error('Shopify returned invalid product pagination data.');
+  }
 
-  return edges.map(({ node }) => {
+  const products = edges.map(({ node }) => {
     const variantNodes = (node.variants?.edges || []).map((e) => e.node);
     const firstVariant = variantNodes[0] || null;
     const primaryOption = (node.options || []).find(
@@ -99,6 +109,8 @@ export async function fetchShopifyProducts(limit = 50, context = getShopifyConte
       tags
     };
   });
+
+  return { products, pageInfo };
 }
 
 /**

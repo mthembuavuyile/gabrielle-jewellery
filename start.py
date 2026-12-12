@@ -27,10 +27,11 @@ ALLOWED_LANGUAGES = {"EN", "AR"}
 ALLOWED_COUNTRIES = {"AE", "US"}
 
 PRODUCTS_QUERY = """
-  query GetCatalogProducts($first: Int!, $country: CountryCode!, $language: LanguageCode!)
+  query GetCatalogProducts($first: Int!, $after: String, $country: CountryCode!, $language: LanguageCode!)
   @inContext(country: $country, language: $language) {
-    products(first: $first) {
+    products(first: $first, after: $after) {
       edges {
+        cursor
         node {
           id
           handle
@@ -69,6 +70,10 @@ PRODUCTS_QUERY = """
             }
           }
         }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
       }
     }
   }
@@ -267,10 +272,31 @@ class MaisonRequestHandler(SimpleHTTPRequestHandler):
             context = resolve_context(body)
 
             if action == "products":
-                limit = min(max(int(body.get("limit") or 50), 1), 100)
-                data = shopify_graphql(PRODUCTS_QUERY, {"first": limit, **context})
-                edges = (data.get("products") or {}).get("edges") or []
-                self.send_json(HTTPStatus.OK, {"edges": edges, "context": context})
+                limit = min(max(int(body.get("limit") or 24), 1), 100)
+                after = body.get("after")
+                if after is not None and (
+                    not isinstance(after, str) or not after or len(after) > 2048
+                ):
+                    self.send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": "Invalid product page cursor."},
+                    )
+                    return
+
+                data = shopify_graphql(
+                    PRODUCTS_QUERY,
+                    {"first": limit, "after": after, **context},
+                )
+                products = data.get("products") or {}
+                self.send_json(
+                    HTTPStatus.OK,
+                    {
+                        "edges": products.get("edges") or [],
+                        "pageInfo": products.get("pageInfo")
+                        or {"hasNextPage": False, "endCursor": None},
+                        "context": context,
+                    },
+                )
                 return
 
             if action == "checkout":

@@ -10,3 +10,8 @@ Options:
     python start.py --port 3000
 
 The Shopify catalogue requires SHOPIFY_STORE_DOMAIN and SHOPIFY_STOREFRONT_TOKEN in .env.local. Do not use python -m http.server, VS Code Live Server, or npx serve for catalogue testing; static servers do not support the /api/shopify POST endpoint.
+
+
+python -m http.server
+
+npm run dev

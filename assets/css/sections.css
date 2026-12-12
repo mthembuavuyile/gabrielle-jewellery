@@ -177,21 +177,23 @@
 }
 
 .shop-collection-filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   padding-top: 20px;
 }
 
 .shop-collection-filters button {
+  min-width: 0;
   min-height: 40px;
-  padding: 9px 14px;
+  padding: 9px 6px;
   border: 1px solid var(--border-light);
   color: var(--ink-secondary);
   background: var(--bg-card);
   font: inherit;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
+  white-space: nowrap;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
@@ -228,11 +230,18 @@
 }
 
 .shop-section-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  max-width: 620px;
   margin-top: 30px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.shop-section-actions .btn {
+  width: 100%;
+  min-width: 0;
 }
 
 .shop-catalogue .products-grid {

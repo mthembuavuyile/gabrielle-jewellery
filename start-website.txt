@@ -1,13 +1,12 @@
-open with live server is static not everything might work
+Run from the project root:
 
-try 
+    python start.py
 
-python -m http.server 8000
+Then open http://127.0.0.1:8000.
 
-python start.py
+Options:
 
-npm run dev
+    python start.py --open
+    python start.py --port 3000
 
-python start.py --open
-
-python start.py --port 3000
+The Shopify catalogue requires SHOPIFY_STORE_DOMAIN and SHOPIFY_STOREFRONT_TOKEN in .env.local. Do not use python -m http.server, VS Code Live Server, or npx serve for catalogue testing; static servers do not support the /api/shopify POST endpoint.

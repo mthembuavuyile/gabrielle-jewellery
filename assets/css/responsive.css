@@ -235,6 +235,27 @@
     padding: 15px 0 20px;
   }
 
+  .shop-collection-filters {
+    gap: 4px;
+  }
+
+  .shop-collection-filters button {
+    padding: 8px 2px;
+    font-size: clamp(0.52rem, 3vw, 0.62rem);
+    letter-spacing: 0.01em;
+  }
+
+  .shop-section-actions {
+    gap: 8px;
+  }
+
+  .shop-section-actions .btn {
+    padding: 11px 6px;
+    font-size: clamp(0.5rem, 2.8vw, 0.62rem);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
   .product-title {
     font-size: 1rem;
     line-height: 1.3;

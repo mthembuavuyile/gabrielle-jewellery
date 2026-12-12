@@ -11,6 +11,7 @@ import { initNewsletter } from './components/newsletter.js';
 import { showToast } from './components/toast.js';
 import {
   getAllProducts,
+  getCart,
   getCatalogProducts,
   getProductById,
   getShopifyVariantId,
@@ -154,7 +155,8 @@ async function bootstrap() {
         : 0;
       const needsMorePages = () =>
         (targetHandle && !getProductById(targetHandle)) ||
-        (targetCollection && getCatalogProducts(targetCollection).length <= targetCollectionCount);
+        (targetCollection && getCatalogProducts(targetCollection).length <= targetCollectionCount) ||
+        getCart().some((item) => !item.shopifyVariantId && !getProductById(item.id));
       let page;
       do {
         const requestCursor = nextProductCursor;

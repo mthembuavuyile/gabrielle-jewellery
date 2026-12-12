@@ -8,6 +8,7 @@ Static editorial storefront and private concierge website for **Maison Gabriella
 maison-gabriella-jewellery/
 ├── index.html                        # Semantic HTML markup only
 ├── README.md                         # Project documentation
+├── start.py                          # Local development server and Shopify API proxy
 ├── .gitignore                        # Ignored OS / editor artifacts
 └── assets/
     ├── partials/
@@ -51,17 +52,15 @@ maison-gabriella-jewellery/
 
 ## Local Development
 
-Because the JavaScript uses native ES Modules (`<script type="module">`), serve the directory over HTTP rather than opening `index.html` directly via `file://`:
+Run the included server from the project root. It serves the site and proxies Shopify requests through `/api/shopify`:
 
 ```bash
-# Using Python
-python -m http.server 8000
-
-# Or using Node.js
-npx serve .
+python start.py
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `http://127.0.0.1:8000`. For another port or to open the browser automatically, use `python start.py --port 3000` or `python start.py --open`.
+
+The Shopify proxy needs `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_TOKEN` in `.env.local`. Do not use a static server such as `python -m http.server`, VS Code Live Server, or `npx serve` to test the live catalogue: those servers cannot handle the `/api/shopify` POST requests, so the collection will show as unavailable.
 
 The shared footer lives in `assets/partials/site-footer.html`. Storefront pages load it through `assets/js/main.js`; standalone pages include `assets/js/components/siteFooter.js` directly.
 

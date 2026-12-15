@@ -99,7 +99,7 @@ export function initProductDetail({
       }
 
       if (status === 'error' && handle) {
-        document.title = `${t('catalog.errorTitle')} — Maison Gabriella Jewellery`;
+        document.title = `${t('catalog.errorTitle')} | Maison Gabriella Jewellery`;
         root.innerHTML = `
           <div class="product-detail-state">
             <p class="eyebrow">${t('catalog.errorEyebrow')}</p>
@@ -113,7 +113,7 @@ export function initProductDetail({
         return;
       }
 
-      document.title = `${t('product.notFoundTitle')} — Maison Gabriella Jewellery`;
+      document.title = `${t('product.notFoundTitle')} | Maison Gabriella Jewellery`;
       setMetaContent('meta[name="robots"]', 'noindex');
       root.innerHTML = `
         <div class="product-detail-state">
@@ -158,7 +158,7 @@ export function initProductDetail({
     }
     const activeGalleryImage = galleryImages[selectedGalleryImageIndex] || null;
 
-    document.title = `${display.title} — Maison Gabriella Jewellery`;
+    document.title = `${display.title} | Maison Gabriella Jewellery`;
     setMetaContent('meta[name="robots"]', 'index, follow');
     setMetaContent('meta[name="description"]', display.description);
 
@@ -172,11 +172,11 @@ export function initProductDetail({
         ? `${SITE_ORIGIN}${primaryImage.startsWith('/') ? '' : '/'}${primaryImage}`
         : `${SITE_ORIGIN}/assets/images/hero/maison-gabriella-hero-desktop.jpg`;
 
-    setMetaContent('meta[property="og:title"]', `${display.title} — Maison Gabriella Jewellery`);
+    setMetaContent('meta[property="og:title"]', `${display.title} | Maison Gabriella Jewellery`);
     setMetaContent('meta[property="og:description"]', display.description);
     setMetaContent('meta[property="og:url"]', canonicalUrl);
     setMetaContent('meta[property="og:image"]', absoluteImage);
-    setMetaContent('meta[name="twitter:title"]', `${display.title} — Maison Gabriella Jewellery`);
+    setMetaContent('meta[name="twitter:title"]', `${display.title} | Maison Gabriella Jewellery`);
     setMetaContent('meta[name="twitter:description"]', display.description);
     setMetaContent('meta[name="twitter:image"]', absoluteImage);
     updateProductStructuredData(product, display, canonicalUrl, absoluteImage, displayPrice, anyAvailable);

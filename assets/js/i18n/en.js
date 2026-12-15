@@ -1,12 +1,12 @@
 export const EN_DICT = {
   meta: {
-    homeTitle: 'Maison Gabriella Jewellery — Rare Gems · Fine Jewellery · Private Sourcing',
+    homeTitle: 'Maison Gabriella Jewellery | Rare Gems · Fine Jewellery · Private Sourcing',
     homeDesc:
       'Independent jewellery consultancy and private sourcing by Gabriella Holstenson. Rare coloured gemstones, natural diamond fine jewellery, and bespoke commissions.',
-    vaultTitle: "Maison Gabriella — Rare Gems & Collectors' Vault",
+    vaultTitle: "Maison Gabriella | Rare Gems & Collectors' Vault",
     vaultDesc:
       "Maison Gabriella Rare Gems & Collectors' Vault — Investment-grade coloured diamonds, unheated sapphires, Colombian emeralds, and private reservations.",
-    notFoundTitle: 'Page Not Found — Maison Gabriella Jewellery',
+    notFoundTitle: 'Page Not Found | Maison Gabriella Jewellery',
     notFoundDesc: 'The requested page could not be found at Maison Gabriella Jewellery.'
   },
   brand: {

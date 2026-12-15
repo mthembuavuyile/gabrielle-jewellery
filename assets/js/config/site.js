@@ -24,9 +24,9 @@ export const SITE_CONFIG = Object.freeze({
     apiEndpoint: '/api/shopify'
   },
   social: {
-    instagramHandle: '@gabriellaholstenson',
-    instagramUrl: 'https://instagram.com/gabriellaholstenson',
-    instagramSalesUrl: 'https://ig.me/m/gabriellaholstenson',
+    instagramHandle: '@gabrielleholstenson',
+    instagramUrl: 'https://www.instagram.com/gabrielleholstenson/',
+    instagramSalesUrl: 'https://ig.me/m/gabrielleholstenson',
     whatsappUrl: 'https://wa.me/27645280800',
     facebookUrl: 'https://facebook.com/maisongabriellajewellery',
     linkedinUrl: 'https://linkedin.com/in/gabriellaholstenson',

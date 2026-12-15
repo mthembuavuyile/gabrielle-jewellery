@@ -24,6 +24,50 @@ import {
 import { renderProductMedia } from './catalogue.js';
 import { showToast } from './toast.js';
 
+const SITE_ORIGIN = 'https://maisongabriellajewellery.com';
+
+function setMetaContent(selector, content) {
+  if (!content) return;
+  document.querySelector(selector)?.setAttribute('content', content);
+}
+
+function updateProductStructuredData(product, display, canonicalUrl, imageUrl, price, available) {
+  let script = document.getElementById('product-json-ld');
+  if (!script) {
+    script = document.createElement('script');
+    script.id = 'product-json-ld';
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: display.title,
+    description: display.description || undefined,
+    url: canonicalUrl,
+    image: imageUrl ? [imageUrl] : undefined,
+    brand: {
+      '@type': 'Brand',
+      name: 'Maison Gabriella Jewellery'
+    }
+  };
+
+  if (typeof price === 'number' && Number.isFinite(price) && price > 0) {
+    schema.offers = {
+      '@type': 'Offer',
+      url: canonicalUrl,
+      priceCurrency: 'AED',
+      price: price.toFixed(2),
+      availability: available
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/SoldOut'
+    };
+  }
+
+  script.textContent = JSON.stringify(schema);
+}
+
 /**
  * Renders and manages the dedicated Product Detail Page (`/products/<handle>`).
  */
@@ -70,6 +114,7 @@ export function initProductDetail({
       }
 
       document.title = `${t('product.notFoundTitle')} — Maison Gabriella Jewellery`;
+      setMetaContent('meta[name="robots"]', 'noindex');
       root.innerHTML = `
         <div class="product-detail-state">
           <p class="eyebrow">${SITE_CONFIG.brandName}</p>
@@ -114,10 +159,27 @@ export function initProductDetail({
     const activeGalleryImage = galleryImages[selectedGalleryImageIndex] || null;
 
     document.title = `${display.title} — Maison Gabriella Jewellery`;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && display.description) {
-      metaDesc.setAttribute('content', display.description);
-    }
+    setMetaContent('meta[name="robots"]', 'index, follow');
+    setMetaContent('meta[name="description"]', display.description);
+
+    const canonicalUrl = `${SITE_ORIGIN}/products/${encodeURIComponent(product.id)}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+
+    const primaryImage = activeGalleryImage?.url || selectedVariantImage || product.imageUrl || '';
+    const absoluteImage = primaryImage.startsWith('http')
+      ? primaryImage
+      : primaryImage
+        ? `${SITE_ORIGIN}${primaryImage.startsWith('/') ? '' : '/'}${primaryImage}`
+        : `${SITE_ORIGIN}/assets/images/hero/maison-gabriella-hero-desktop.jpg`;
+
+    setMetaContent('meta[property="og:title"]', `${display.title} — Maison Gabriella Jewellery`);
+    setMetaContent('meta[property="og:description"]', display.description);
+    setMetaContent('meta[property="og:url"]', canonicalUrl);
+    setMetaContent('meta[property="og:image"]', absoluteImage);
+    setMetaContent('meta[name="twitter:title"]', `${display.title} — Maison Gabriella Jewellery`);
+    setMetaContent('meta[name="twitter:description"]', display.description);
+    setMetaContent('meta[name="twitter:image"]', absoluteImage);
+    updateProductStructuredData(product, display, canonicalUrl, absoluteImage, displayPrice, anyAvailable);
 
     const variantsHTML = product.variants?.length
       ? `<div class="variant-group">

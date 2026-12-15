@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /000/
+
+Sitemap: https://maisongabriellajewellery.com/sitemap.xml

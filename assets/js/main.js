@@ -1,5 +1,6 @@
 import { t } from './config/i18n.js';
 import { initCatalogue, setCatalogPaginationState } from './components/catalogue.js';
+import { siteHeaderReady } from './components/siteHeader.js';
 import { siteFooterReady } from './components/siteFooter.js';
 import { initProductDetail } from './components/productDetail.js';
 import { initCartDrawer } from './components/cartDrawer.js';
@@ -31,7 +32,7 @@ const SHOPIFY_PRODUCT_PAGE_SIZE = 24;
  * Application bootstrap — Maison Gabriella Jewellery (live Shopify storefront).
  */
 async function bootstrap() {
-  await siteFooterReady;
+  await Promise.all([siteHeaderReady, siteFooterReady]);
 
   const drawerBackdrop = document.getElementById('drawer-backdrop');
   const conciergeLauncher = document.getElementById('concierge-launcher');

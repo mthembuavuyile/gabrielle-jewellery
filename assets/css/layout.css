@@ -3,6 +3,12 @@
    ========================================================================== */
 
 /* Header & Navigation */
+[data-site-header] {
+  min-height: 156px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #EFECE8;
+}
+
 .site-header {
   background-color: #FFFFFF;
   border-bottom: 1px solid #EFECE8;

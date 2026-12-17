@@ -471,6 +471,10 @@
       <div class="container">
         <h2 class="newsletter-title" id="newsletter-heading" data-i18n="newsletter.title">Monthly newsletter updates</h2>
         <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-name" class="sr-only">First name</label>
+          <input type="text" id="newsletter-name" class="newsletter-input newsletter-input-name" name="firstName"
+            placeholder="First name (optional)" data-i18n-placeholder="newsletter.namePlaceholder"
+            autocomplete="given-name" />
           <label for="newsletter-email" class="sr-only">Email address</label>
           <input type="email" id="newsletter-email" class="newsletter-input" name="email" placeholder="Email"
             data-i18n-placeholder="newsletter.emailPlaceholder" autocomplete="email" required />

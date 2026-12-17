@@ -184,6 +184,7 @@ export const AR_DICT = {
   },
   newsletter: {
     title: 'النشرة الشهرية الخاصة',
+    namePlaceholder: 'الاسم الأول (اختياري)',
     emailPlaceholder: 'البريد الإلكتروني',
     register: 'تسجيل',
     readIssue: 'اقرأ العدد الأخير',
@@ -192,6 +193,23 @@ export const AR_DICT = {
     invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح للاشتراك في النشرة الشهرية.',
     successMsg: 'شكراً لك — تم تسجيلك في النشرة الشهرية لميزون غابرييلا.',
     successToast: 'تم التسجيل في النشرة الشهرية'
+  },
+  leadModal: {
+    eyebrow: 'ميزون غابرييلا · القائمة الخاصة',
+    heading: 'معاينات الخزنة الخاصة',
+    subtitle: 'اطلاع مبكر على أندر الأحجار الكريمة الملونة والمجوهرات الراقية والرسائل الشهرية من برج الماس.',
+    firstNameLabel: 'الاسم الأول',
+    firstNamePlaceholder: 'اختياري',
+    lastNameLabel: 'اسم العائلة',
+    lastNamePlaceholder: 'اختياري',
+    emailLabel: 'البريد الإلكتروني',
+    emailPlaceholder: 'you@example.com',
+    interestsLabel: 'الاهتمامات',
+    interestVault: 'الأحجار النادرة',
+    interestFine: 'المجوهرات الفاخرة',
+    interestBespoke: 'تصميم خاص',
+    submit: 'انضم إلى القائمة الخاصة',
+    privacy: 'رسالة شهرية خاصة فقط. يمكنك إلغاء الاشتراك في أي وقت.'
   },
   footer: {
     brand: 'ميزون غابرييلا للمجوهرات',

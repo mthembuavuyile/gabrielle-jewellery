@@ -184,6 +184,7 @@ export const EN_DICT = {
   },
   newsletter: {
     title: 'Monthly newsletter updates',
+    namePlaceholder: 'First name (optional)',
     emailPlaceholder: 'Email',
     register: 'Register',
     readIssue: 'Read latest issue',
@@ -192,6 +193,23 @@ export const EN_DICT = {
     invalidEmail: 'Please enter a valid email address for monthly updates.',
     successMsg: "Thank you — you are registered for Maison Gabriella's monthly newsletter updates.",
     successToast: 'Registered for Monthly Newsletter Updates'
+  },
+  leadModal: {
+    eyebrow: 'Maison Gabriella · Private Dispatch',
+    heading: 'Private Vault Previews',
+    subtitle: 'First look at newly sourced rare gemstones, fine diamond pieces, and monthly notes from Almas Tower.',
+    firstNameLabel: 'First Name',
+    firstNamePlaceholder: 'Optional',
+    lastNameLabel: 'Surname',
+    lastNamePlaceholder: 'Optional',
+    emailLabel: 'Email Address',
+    emailPlaceholder: 'you@example.com',
+    interestsLabel: 'Interests',
+    interestVault: 'Rare Gems',
+    interestFine: 'Fine Jewellery',
+    interestBespoke: 'Bespoke',
+    submit: 'Join Private List',
+    privacy: 'Discreet monthly dispatch only. Unsubscribe at any time.'
   },
   footer: {
     brand: 'MAISON GABRIELLA JEWELLERY',

@@ -50,7 +50,8 @@ async function bootstrap() {
       (navigation?.isMobileNavOpen() ?? false) ||
       (enquiryModal?.isOpen() ?? false) ||
       (localeModal?.isOpen() ?? false) ||
-      (newsletter?.isIssueOpen() ?? false)
+      (newsletter?.isIssueOpen() ?? false) ||
+      (newsletter?.isLeadOpen() ?? false)
     );
   }
 
@@ -109,7 +110,8 @@ async function bootstrap() {
   });
 
   newsletter = initNewsletter({
-    onOverlayChange: syncOverlays
+    onOverlayChange: syncOverlays,
+    hasActiveOverlay
   });
 
   drawerBackdrop?.addEventListener('click', () => {
@@ -239,6 +241,7 @@ async function bootstrap() {
     if (enquiryModal.isOpen()) enquiryModal.close();
     if (localeModal.isOpen()) localeModal.close();
     if (newsletter.isIssueOpen()) newsletter.closeIssue();
+    if (newsletter.isLeadOpen()) newsletter.closeLead();
     if (conciergeWidget.isOpen()) conciergeWidget.close();
   });
 

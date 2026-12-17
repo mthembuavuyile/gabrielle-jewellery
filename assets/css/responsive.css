@@ -361,8 +361,17 @@
     padding: 50px 0;
   }
 
+  .newsletter-form {
+    flex-direction: column;
+    gap: 14px;
+  }
+
   .newsletter-submit {
     padding: 12px 20px;
+  }
+
+  .lead-form-row {
+    grid-template-columns: 1fr;
   }
 
   .modal-card {

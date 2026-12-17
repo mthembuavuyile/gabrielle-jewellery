@@ -209,7 +209,8 @@ export const EN_DICT = {
     interestFine: 'Fine Jewellery',
     interestBespoke: 'Bespoke',
     submit: 'Join Private List',
-    privacy: 'Discreet monthly dispatch only. Unsubscribe at any time.'
+    privacyPrefix: 'By subscribing, you agree to our',
+    privacyLink: 'Privacy Policy'
   },
   footer: {
     brand: 'MAISON GABRIELLA JEWELLERY',

@@ -125,7 +125,10 @@ function ensureLeadCaptureModal() {
           </div>
           <p class="newsletter-feedback" id="lead-modal-feedback" role="status" aria-live="polite"></p>
           <button type="submit" class="btn btn-primary btn-full" id="lead-modal-submit" data-i18n="leadModal.submit">${t('leadModal.submit')}</button>
-          <p class="lead-modal-privacy" data-i18n="leadModal.privacy">${t('leadModal.privacy')}</p>
+          <p class="lead-modal-privacy">
+            <span data-i18n="leadModal.privacyPrefix">${t('leadModal.privacyPrefix')}</span>
+            <a href="/privacy-policy.html" data-i18n-href="/privacy-policy.html" data-i18n="leadModal.privacyLink">${t('leadModal.privacyLink')}</a>.
+          </p>
         </form>
       </div>
     </div>

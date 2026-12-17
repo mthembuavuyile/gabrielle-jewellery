@@ -209,7 +209,8 @@ export const AR_DICT = {
     interestFine: 'المجوهرات الفاخرة',
     interestBespoke: 'تصميم خاص',
     submit: 'انضم إلى القائمة الخاصة',
-    privacy: 'رسالة شهرية خاصة فقط. يمكنك إلغاء الاشتراك في أي وقت.'
+    privacyPrefix: 'باشتراكك، فإنك توافق على',
+    privacyLink: 'سياسة الخصوصية'
   },
   footer: {
     brand: 'ميزون غابرييلا للمجوهرات',

@@ -30,7 +30,7 @@ function configureVaultHeader(header) {
   if (whatsappLink) {
     whatsappLink.setAttribute(
       'href',
-      'https://wa.me/27645280800?text=Hello%20Gabriella%2C%20I%27d%20like%20to%20discuss%20a%20rare%20gem%20enquiry.'
+      'https://wa.me/27645280800?text=Hello%20Gabrielle%2C%20I%27d%20like%20to%20discuss%20a%20rare%20gem%20enquiry.'
     );
   }
 

@@ -1,4 +1,4 @@
-# Maison Gabrielle Jewellery — Project Notes
+# Maison Gabriella Jewellery | Project Notes
 
 ## Live & Staging URLs
 - **Live Site:** https://maisongabriellajewellery.com/

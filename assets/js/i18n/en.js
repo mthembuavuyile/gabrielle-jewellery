@@ -2,7 +2,7 @@ export const EN_DICT = {
   meta: {
     homeTitle: 'Maison Gabriella Jewellery | Rare Gems · Fine Jewellery · Private Sourcing',
     homeDesc:
-      'Independent jewellery consultancy and private sourcing by Gabriella Holstenson. Rare coloured gemstones, natural diamond fine jewellery, and bespoke commissions.',
+      'Independent jewellery consultancy and private sourcing by Gabrielle Holstenson. Rare coloured gemstones, natural diamond fine jewellery, and bespoke commissions.',
     vaultTitle: "Maison Gabriella | Rare Gems & Collectors' Vault",
     vaultDesc:
       "Maison Gabriella Rare Gems & Collectors' Vault — Investment-grade coloured diamonds, unheated sapphires, Colombian emeralds, and private reservations.",
@@ -44,14 +44,14 @@ export const EN_DICT = {
   hero: {
     eyebrow: 'Rare gems · Fine jewellery · Private sourcing',
     title: 'A world of rare<br />and remarkable.',
-    copy: 'Independent jewellery consultancy and private sourcing by Gabriella Holstenson. Connecting discerning clients with exceptional coloured gemstones, fine jewellery and bespoke creations across international markets.',
+    copy: 'Independent jewellery consultancy and private sourcing by Gabrielle Holstenson. Connecting discerning clients with exceptional coloured gemstones, fine jewellery and bespoke creations across international markets.',
     ctaPrimary: 'Discuss a private enquiry',
     ctaSecondary: 'Shop the collection'
   },
   vaultHero: {
     eyebrow: 'Rare gems · Coloured diamonds · Private sourcing',
     title: 'Rare stones and<br />collector pieces.',
-    copy: 'Selected coloured diamonds, unheated sapphires and fine gemstones available for private acquisition or bespoke commissions with Gabriella Holstenson.',
+    copy: 'Selected coloured diamonds, unheated sapphires and fine gemstones available for private acquisition or bespoke commissions with Gabrielle Holstenson.',
     ctaPrimary: 'View available stones',
     ctaSecondary: 'Request a viewing'
   },
@@ -86,17 +86,17 @@ export const EN_DICT = {
     retryMore: 'Retry loading products',
     showingProducts: 'Showing {visible} of {total} pieces',
     footnoteAED:
-      'All pieces are set with natural diamonds only. Prices are in UAE dirhams. Orders are confirmed personally by Gabriella, including availability, sizing and delivery.',
+      'All pieces are set with natural diamonds only. Prices are in UAE dirhams. Orders are confirmed personally by Gabrielle, including availability, sizing and delivery.',
     footnoteUSD:
-      'All pieces are set with natural diamonds only. Prices are shown in US dollars. Orders are confirmed personally by Gabriella, including availability, sizing and delivery.'
+      'All pieces are set with natural diamonds only. Prices are shown in US dollars. Orders are confirmed personally by Gabrielle, including availability, sizing and delivery.'
   },
   vaultShop: {
     eyebrow: 'Rare gems · Certified natural stones',
     title: 'Selected for private acquisition.',
     subtitle:
-      'Each stone is accompanied by independent laboratory certification and can be reserved directly or discussed personally with Gabriella.',
+      'Each stone is accompanied by independent laboratory certification and can be reserved directly or discussed personally with Gabrielle.',
     footnoteStart:
-      'Deposit reservations hold a stone exclusively for 72 hours while Gabriella shares videos, grading reports and delivery arrangements. Looking for ready-to-wear pieces? Visit our',
+      'Deposit reservations hold a stone exclusively for 72 hours while Gabrielle shares videos, grading reports and delivery arrangements. Looking for ready-to-wear pieces? Visit our',
     footnoteLink: 'Fine Jewellery',
     footnoteEnd: 'page.'
   },
@@ -129,7 +129,7 @@ export const EN_DICT = {
     subtitle:
       'From delicate blush to vivid blue, green and golden yellow, coloured diamonds are prized for their rarity, colour and individuality. Tell us what you are looking for and we can discuss a tailored search.',
     vaultSubtitle:
-      'Seeking a specific carat weight, colour intensity, or origin? Share your brief and Gabriella will search our international trade networks on your behalf.',
+      'Seeking a specific carat weight, colour intensity, or origin? Share your brief and Gabrielle will search our international trade networks on your behalf.',
     footnote:
       'Illustrative gemstone categories, not representations of specific stones currently available. Historic diamonds such as the Hope Diamond, Dresden Green and Tiffany Diamond are celebrated references, not offered for sale here. Availability, origin documentation, grading and pricing are confirmed individually for each sourcing enquiry.'
   },
@@ -160,7 +160,7 @@ export const EN_DICT = {
     eyebrow: 'For private clients & trade',
     title: 'Knowledge. Discernment. Trust.',
     subtitle:
-      'With experience across the international jewellery trade and luxury markets, Gabriella offers a personal, relationship-led service for private clients and businesses.',
+      'With experience across the international jewellery trade and luxury markets, Gabrielle offers a personal, relationship-led service for private clients and businesses.',
     p1Title: 'For collectors',
     p1Text:
       'Source a particular coloured diamond, gemstone, signed jewel or distinctive gift with a brief tailored to your priorities.',
@@ -177,8 +177,8 @@ export const EN_DICT = {
     copy: 'Whether you are seeking a rare stone, a special jewel, a bespoke creation or expert support for a jewellery project, enquiries are welcomed from around the world.',
     vaultTitle: 'Private Vault Desk.<br />Direct access worldwide.',
     vaultCopy:
-      'Reach Gabriella directly via WhatsApp, Instagram Sales, or email to request stone videos, dossiers, or a custom sourcing search.',
-    emailBtn: 'Email Gabriella',
+      'Reach Gabrielle directly via WhatsApp, Instagram Sales, or email to request stone videos, dossiers, or a custom sourcing search.',
+    emailBtn: 'Email Gabrielle',
     whatsappBtn: 'WhatsApp',
     briefBtn: 'Send a brief online'
   },
@@ -220,7 +220,7 @@ export const EN_DICT = {
     address: 'Floor 52, Almas Tower, Jumeirah Lakes Towers (JLT), Dubai, UAE',
     cities: 'Dubai · Doha · Riyadh · London · Hong Kong · South Africa · Worldwide',
     paymentsAria: 'Accepted payment methods',
-    copy: '© Maison Gabriella Jewellery · Gabriella Holstenson · All enquiries by appointment',
+    copy: '© Maison Gabriella Jewellery · Gabrielle Holstenson · All enquiries by appointment',
     credit: 'Website by'
   },
   product: {
@@ -245,7 +245,7 @@ export const EN_DICT = {
     notFoundDesc: 'This piece may have been privately acquired or moved. Explore our current collections below.',
     depositNote: 'Private reservation deposit: {amount} (holds piece exclusively for 72 hours)',
     pdpMeta:
-      'All pieces are set with natural diamonds only. Orders are confirmed personally by Gabriella, including availability, sizing, certification, and insured delivery.',
+      'All pieces are set with natural diamonds only. Orders are confirmed personally by Gabrielle, including availability, sizing, certification, and insured delivery.',
     addedToCart: 'Added {title} to your cart',
     soldOut: 'Sold out',
     enquireSimilar: 'Enquire about similar piece',
@@ -256,7 +256,7 @@ export const EN_DICT = {
     errorEyebrow: 'Collection · Temporarily Unavailable',
     errorTitle: 'Live collection unavailable right now.',
     errorDesc:
-      'We could not connect to our live inventory. Please try again shortly or reach out to Gabriella directly.',
+      'We could not connect to our live inventory. Please try again shortly or reach out to Gabrielle directly.',
     retry: 'Retry',
     enquireCta: 'Request private sourcing',
     emptyBoutiqueEyebrow: 'The Collection · Curated Releases',
@@ -267,7 +267,7 @@ export const EN_DICT = {
     emptyVaultEyebrow: 'Rare Gems Vault · Private Acquisition',
     emptyVaultTitle: 'No vault stones are currently available online.',
     emptyVaultDesc:
-      "Collectors' stones are sourced individually by brief. Contact Gabriella for off-market availability or browse Fine Jewellery.",
+      "Collectors' stones are sourced individually by brief. Contact Gabrielle for off-market availability or browse Fine Jewellery.",
     exploreBoutique: 'Explore Fine Jewellery'
   },
   cart: {
@@ -276,7 +276,7 @@ export const EN_DICT = {
     shopCollection: 'Shop the collection',
     remove: 'Remove',
     estimatedTotal: 'Estimated Total',
-    note: 'Confirmed personally by Gabriella.',
+    note: 'Confirmed personally by Gabrielle.',
     vaultNote: 'Cart syncs across both storefronts.',
     proceedCheckout: 'Proceed to Checkout',
     requestConfirmation: 'Request Confirmation'
@@ -314,7 +314,7 @@ export const EN_DICT = {
     whatsappEyebrow: 'Direct Message',
     whatsappTitle: 'Continue on WhatsApp',
     whatsappCopy:
-      'Prefer to speak directly with Gabriella? Start a private WhatsApp conversation for stone sourcing, sizing, or order confirmation.',
+      'Prefer to speak directly with Gabrielle? Start a private WhatsApp conversation for stone sourcing, sizing, or order confirmation.',
     whatsappCta: 'Message on WhatsApp'
   },
   notFound: {

@@ -170,16 +170,15 @@ function renderProductCards(grid, list) {
             <button type="button" class="product-quick-add"
               data-action="${hasVariantChoices && !showSwatches ? 'open-quick-add' : 'quick-add'}"
               data-product="${escapeHTML(product.id)}"
-              aria-label="${escapeHTML(t('product.quickAddLabel'))}"
-              title="${escapeHTML(t('product.quickAddLabel'))}"
+              aria-label="${escapeHTML(t('product.addToCart'))}"
+              title="${escapeHTML(t('product.addToCart'))}"
               ${!anyAvailable ? 'disabled' : ''}>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <path d="M16 10a4 4 0 0 1-8 0" />
-                <path d="M12 13v4m-2-2h4" stroke-width="2" />
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="1.5" x2="6" y2="10.5" />
+                <line x1="1.5" y1="6" x2="10.5" y2="6" />
               </svg>
+              <span class="product-quick-add-label">${escapeHTML(t('product.addToCart'))}</span>
             </button>
           </div>
           <div class="product-card-info">

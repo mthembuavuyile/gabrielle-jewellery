@@ -277,6 +277,7 @@ export const AR_DICT = {
     remove: 'إزالة',
     estimatedTotal: 'الإجمالي التقديري',
     note: 'تؤكده غابرييل شخصياً.',
+    clearAll: 'مسح الكل',
     vaultNote: 'تتزامن السلة بين المتجرين.',
     proceedCheckout: 'المتابعة إلى الدفع',
     requestConfirmation: 'طلب تأكيد الطلب'

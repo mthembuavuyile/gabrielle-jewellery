@@ -678,6 +678,13 @@
   text-decoration: underline;
 }
 
+.cart-clear-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
 .qty-box {
   display: inline-flex;
   align-items: center;

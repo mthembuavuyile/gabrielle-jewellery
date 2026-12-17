@@ -277,6 +277,7 @@ export const EN_DICT = {
     remove: 'Remove',
     estimatedTotal: 'Estimated Total',
     note: 'Confirmed personally by Gabrielle.',
+    clearAll: 'Clear all',
     vaultNote: 'Cart syncs across both storefronts.',
     proceedCheckout: 'Proceed to Checkout',
     requestConfirmation: 'Request Confirmation'

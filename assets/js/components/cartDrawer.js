@@ -11,6 +11,7 @@ import {
   getVariantDisplayName,
   updateCartItemQty,
   removeCartItem,
+  clearCart,
   subscribeCart
 } from '../state/store.js';
 
@@ -82,7 +83,7 @@ export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquir
       cartSubtotalEl.textContent = formatPrice(getCartSubtotal(), { isLiveCurrency: true });
     }
 
-    cartBody.innerHTML = items
+    const itemsHTML = items
       .map((item) => {
         const product = getProductById(item.id);
         const display = product ? getProductDisplay(product) : { title: item.title, variantLabel: item.variantLabel };
@@ -118,6 +119,14 @@ export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquir
       </div>`;
       })
       .join('');
+
+    cartBody.innerHTML = `
+      <div class="cart-clear-row">
+        <button type="button" class="variant-label cart-remove-btn" data-cart-action="clear">
+          ${t('cart.clearAll')}
+        </button>
+      </div>
+      ${itemsHTML}`;
   }
 
   cartBody?.addEventListener('click', (e) => {
@@ -128,6 +137,7 @@ export function initCartDrawer({ onBeforeOpen, onOverlayChange, onCheckoutEnquir
     if (cartAction === 'inc') updateCartItemQty(key, 1);
     if (cartAction === 'dec') updateCartItemQty(key, -1);
     if (cartAction === 'remove') removeCartItem(key);
+    if (cartAction === 'clear') clearCart();
   });
 
   openCartBtn?.addEventListener('click', open);

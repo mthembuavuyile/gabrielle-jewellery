@@ -83,20 +83,19 @@
   .concierge-launcher {
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    min-height: 48px;
+    width: 46px;
+    height: 46px;
+    min-height: 46px;
     margin: 0;
-    padding: 0 17px;
+    padding: 0;
+    justify-content: center;
     border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 999px;
-    gap: 9px;
-    font-size: 0.68rem;
-    letter-spacing: 0.045em;
-    box-shadow: 0 8px 24px rgba(30, 28, 26, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px rgba(30, 28, 26, 0.22);
   }
 
   .concierge-launcher > span:not(.concierge-launcher-icon) {
-    display: inline;
-    white-space: nowrap;
+    display: none;
   }
 
   .concierge-launcher-icon svg {
@@ -172,6 +171,23 @@
   .inspiration-grid,
   .spectrum-grid {
     grid-template-columns: 1fr;
+  }
+
+  .inspiration-grid {
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 20px;
+  }
+
+  .inspo-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .concept-photo-box {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    aspect-ratio: 4 / 4.4;
   }
 
   .container {

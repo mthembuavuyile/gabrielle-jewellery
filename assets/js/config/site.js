@@ -4,7 +4,7 @@
  */
 export const SITE_CONFIG = Object.freeze({
   brandName: 'Maison Gabriella',
-  email: 'holstensongabrielle@gmail.com',
+  email: 'info@maisongabriellajewellery.com',
   whatsappNumber: '27645280800',
   currency: 'AED',
   defaultLocale: 'en',

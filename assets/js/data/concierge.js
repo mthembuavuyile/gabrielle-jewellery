@@ -43,7 +43,7 @@ const CONCIERGE_EN = {
     {
       keywords: ['dubai', 'appointment', 'visit', 'almas', 'consult', 'trade', 'meet', 'book', 'office'],
       reply:
-        'Private consultations are held by appointment at Floor 52, Almas Tower, JLT, Dubai, as well as virtually for international clients across Doha, Riyadh, London, Hong Kong, and South Africa.',
+        'Private consultations are held by appointment at Almas Tower, JLT, Dubai, as well as virtually for international clients across Doha, Riyadh, London, Hong Kong, and South Africa.',
       action: { label: 'Request an appointment', type: 'enquiry', subject: 'Private Consultation Appointment' }
     },
     {
@@ -104,7 +104,7 @@ const CONCIERGE_AR = {
     {
       keywords: ['دبي', 'موعد', 'زيارة', 'برج الماس', 'dubai', 'appointment'],
       reply:
-        'تُعقد الاستشارات الخاصة بموعد مسبق في الطابق 52، برج الماس، JLT دبي، وكذلك عبر الإنترنت للعملاء الدوليين في الدوحة والرياض ولندن وهونغ كونغ وجنوب أفريقيا.',
+        'تُعقد الاستشارات الخاصة بموعد مسبق في برج الماس، JLT دبي، وكذلك عبر الإنترنت للعملاء الدوليين في الدوحة والرياض ولندن وهونغ كونغ وجنوب أفريقيا.',
       action: { label: 'طلب موعد', type: 'enquiry', subject: 'طلب موعد استشارة خاصة' }
     }
   ],

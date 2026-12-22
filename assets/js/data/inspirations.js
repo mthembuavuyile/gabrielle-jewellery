@@ -3,13 +3,13 @@
  */
 export const INSPIRATIONS = [
   {
-    image: '/assets/images/inspiration/toi-et-moi-diamond-ring.jpg',
-    title: 'Toi et Moi diamond ring',
-    desc: 'A 1.01-carat emerald-cut and a 1.50-carat oval diamond, wrapped in a winding pavé band with green rough diamonds and cabochons.',
+    image: '/assets/images/inspiration/sapphire-oval-diamond-ring.jpg',
+    title: 'Sapphire oval ring with diamonds',
+    desc: 'An oval royal-blue sapphire framed by a luminous halo of natural diamonds.',
     priceNote: 'Price upon request',
     ar: {
-      title: 'خاتم «توا إي موا» بالألماس',
-      desc: 'ألماسة بقصة الزمرد بوزن 1.01 قيراط وأخرى بيضاوية بوزن 1.50 قيراط يلتف حولهما طوق مرصع بألماس خام أخضر وكابوشون.',
+      title: 'خاتم ياقوت أزرق بيضاوي بالألماس',
+      desc: 'ياقوتة زرقاء ملكية بقصة بيضاوية تحيط بها هالة متألقة من الألماس الطبيعي.',
       priceNote: 'السعر عند الطلب'
     }
   },
@@ -25,14 +25,14 @@ export const INSPIRATIONS = [
     }
   },
   {
-    image: '/assets/images/inspiration/blue-chalcedony-diamond-sautoir.jpg',
-    title: 'Blue chalcedony sautoir',
-    desc: 'Double-strand beads gathered by a pavé diamond knot and pear-shaped diamond.',
-    priceNote: '',
+    image: '/assets/images/inspiration/diamond-briolette-sautoir.jpg',
+    title: 'Diamond briolette sautoir',
+    desc: 'Multi-strand cascading diamond briolettes draped in a fluid, high-jewellery silhouette.',
+    priceNote: 'Price upon request',
     ar: {
-      title: 'عقد طويل من الكالسيدوني الأزرق',
-      desc: 'سلسلتان من الخرز يجمعهما عقد مرصع بالألماس مع ماسة بقصة الإجاصة.',
-      priceNote: ''
+      title: 'عقد سوتوار طويل من ألماس البريوليت',
+      desc: 'طبقات متعددة من ألماس البريوليت المتدلي بتصميم راقٍ ينسدل بانسيابية.',
+      priceNote: 'السعر عند الطلب'
     }
   },
   {

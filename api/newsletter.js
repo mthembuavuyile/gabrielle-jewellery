@@ -140,7 +140,7 @@ async function syncToShopifyCustomer({ email, firstName, lastName, interests, so
 
 async function sendResendNotification({ email, firstName, lastName, interests, source }) {
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.NEWSLETTER_NOTIFY_EMAIL || 'holstensongabrielle@gmail.com';
+  const toEmail = process.env.NEWSLETTER_NOTIFY_EMAIL || 'info@maisongabriellajewellery.com';
   const fromEmail = process.env.RESEND_FROM_EMAIL || 'Maison Gabriella <onboarding@resend.dev>';
 
   if (!apiKey) {

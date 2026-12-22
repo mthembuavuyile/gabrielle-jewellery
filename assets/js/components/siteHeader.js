@@ -82,7 +82,7 @@ function adaptHeaderToPage(header, isMinimal) {
     const enquiryBtn = header.querySelector('[data-enquiry]');
     if (enquiryBtn) {
       const mailtoLink = document.createElement('a');
-      mailtoLink.href = 'mailto:holstensongabrielle@gmail.com';
+      mailtoLink.href = 'mailto:info@maisongabriellajewellery.com';
       mailtoLink.className = 'header-utility-link';
       mailtoLink.setAttribute('data-i18n', 'nav.enquire');
       mailtoLink.textContent = enquiryBtn.textContent.trim() || 'Enquire';

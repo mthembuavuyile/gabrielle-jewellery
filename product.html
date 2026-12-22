@@ -57,7 +57,7 @@
     <nav class="mobile-nav-body" aria-label="Mobile Primary Navigation">
       <ul class="mobile-nav-list">
         <li>
-          <a href="/index.html#approach" data-i18n-href="/index.html#approach" class="mobile-nav-link">
+          <a href="/#approach" data-i18n-href="/#approach" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.approach">Our approach</span>
             <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -66,7 +66,7 @@
           </a>
         </li>
         <li>
-          <a href="/shop.html" data-i18n-href="/shop.html" class="mobile-nav-link">
+          <a href="/shop" data-i18n-href="/shop" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.shop">Shop</span>
             <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -75,7 +75,7 @@
           </a>
         </li>
         <li>
-          <a href="/index.html#inspiration" data-i18n-href="/index.html#inspiration" class="mobile-nav-link">
+          <a href="/#inspiration" data-i18n-href="/#inspiration" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.inspiration">Jewellery inspiration</span>
             <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -84,7 +84,7 @@
           </a>
         </li>
         <li>
-          <a href="/rare-gems.html" data-i18n-href="/rare-gems.html" class="mobile-nav-link">
+          <a href="/rare-gems" data-i18n-href="/rare-gems" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.rareGemsVaultLink">Rare Gems &amp; Vault &#8599;</span>
             <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -93,7 +93,7 @@
           </a>
         </li>
         <li>
-          <a href="/index.html#bespoke" data-i18n-href="/index.html#bespoke" class="mobile-nav-link">
+          <a href="/#bespoke" data-i18n-href="/#bespoke" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.bespoke">Bespoke</span>
             <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -102,7 +102,7 @@
           </a>
         </li>
         <li>
-          <a href="/index.html#consultancy" data-i18n-href="/index.html#consultancy" class="mobile-nav-link">
+          <a href="/#consultancy" data-i18n-href="/#consultancy" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.consultancy">Consultancy</span>
             <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -111,7 +111,7 @@
           </a>
         </li>
         <li>
-          <a href="/index.html#contact" data-i18n-href="/index.html#contact" class="mobile-nav-link">
+          <a href="/#contact" data-i18n-href="/#contact" class="mobile-nav-link">
             <span class="mobile-nav-link-text" data-i18n="nav.contact">Contact</span>
             <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -349,68 +349,6 @@
       <button type="button" class="btn btn-primary btn-full" id="apply-locale-btn" data-i18n="localeModal.apply">
         Continue
       </button>
-    </div>
-  </div>
-
-  <!-- STRIPE PAYMENT LINK DEMO MODAL -->
-  <div class="modal-overlay" id="stripe-modal" role="dialog" aria-modal="true" aria-labelledby="stripe-modal-heading">
-    <div class="modal-card modal-card-stripe">
-      <button type="button" class="modal-close" id="close-stripe-modal-btn"
-        aria-label="Close Stripe checkout">&times;</button>
-
-      <div class="stripe-header-row">
-        <p class="eyebrow">Stripe Payment Link &middot; Secure Checkout</p>
-        <span class="stripe-badge">Powered by Stripe</span>
-      </div>
-
-      <div id="stripe-form-view">
-        <div class="stripe-summary-box">
-          <div class="stripe-summary-top">
-            <div>
-              <h3 class="stripe-item-title" id="stripe-item-title">Maison Gabriella Piece</h3>
-              <p class="stripe-item-meta" id="stripe-item-meta">Natural diamonds</p>
-            </div>
-            <div class="stripe-amount" id="stripe-amount">AED 0.00</div>
-          </div>
-          <div class="stripe-link-preview">
-            <span class="stripe-link-url" id="stripe-link-url">https://buy.stripe.com/test_maisongabriella</span>
-            <button type="button" class="stripe-copy-btn" id="stripe-copy-link-btn">Copy link</button>
-          </div>
-        </div>
-
-        <form id="stripe-demo-form">
-          <div class="form-field">
-            <label for="stripe-email">Client Email (for receipt &amp; confirmation)</label>
-            <input type="email" id="stripe-email" placeholder="client@example.com" required />
-          </div>
-          <div class="stripe-card-row">
-            <div class="form-field">
-              <label for="stripe-card">Card Details (Demo Preview)</label>
-              <input type="text" id="stripe-card" value="4242 •••• •••• 4242" readonly />
-            </div>
-            <div class="form-field stripe-card-exp">
-              <label for="stripe-exp">Expiry</label>
-              <input type="text" id="stripe-exp" value="12 / 29" readonly />
-            </div>
-          </div>
-          <p class="stripe-demo-note">
-            Interactive Stripe Payment Link demo. Once connected to Gabrielle&rsquo;s Stripe account, each button opens
-            her live hosted <code>buy.stripe.com</code> checkout page with Apple Pay &amp; card support.
-          </p>
-          <button type="submit" class="btn btn-primary btn-full" id="stripe-pay-btn">
-            <span id="stripe-pay-btn-label">Pay via Stripe</span>
-          </button>
-        </form>
-      </div>
-
-      <div id="stripe-success-view" hidden>
-        <div class="stripe-success-box">
-          <div class="stripe-success-mark" aria-hidden="true">&#10003;</div>
-          <h3 class="section-title modal-heading" id="stripe-modal-heading">Payment link demo confirmed</h3>
-          <p class="stripe-success-copy" id="stripe-success-summary"></p>
-          <button type="button" class="btn btn-primary btn-full" id="stripe-done-btn">Return to Maison Gabriella</button>
-        </div>
-      </div>
     </div>
   </div>
 

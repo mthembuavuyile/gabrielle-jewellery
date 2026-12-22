@@ -1066,9 +1066,9 @@ body[data-page="home"] .hero-actions .btn-outline {
 /* Section: Jewellery Inspiration */
 .inspiration-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
-  max-width: 920px;
+  max-width: 620px;
   margin: 0 auto;
 }
 
@@ -1208,6 +1208,13 @@ body[data-page="home"] .hero-actions .btn-outline {
   height: 128px;
   object-fit: cover;
   margin-bottom: 12px;
+}
+
+.concept-plaque-photo {
+  width: 176px;
+  height: 146px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .concept-plaque-title {

@@ -14,11 +14,6 @@ export const SITE_CONFIG = Object.freeze({
   localeStorageKey: 'mg_locale',
   currencyStorageKey: 'mg_currency',
   defaultEnquirySubject: 'Private Sourcing & Jewellery Enquiry',
-  stripe: {
-    mode: 'demo', // Fallback if an item is not yet published in Shopify
-    baseCheckoutUrl: 'https://buy.stripe.com/test_maisongabriella',
-    merchantLabel: 'Maison Gabriella Jewellery LLC · Dubai'
-  },
   shopify: {
     enabled: true,
     apiEndpoint: '/api/shopify'

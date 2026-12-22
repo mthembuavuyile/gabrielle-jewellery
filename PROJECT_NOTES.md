@@ -3,8 +3,9 @@
 ## Live & Staging URLs
 - **Live Site:** https://maisongabriellajewellery.com/
 - **Initial Reach Draft / Shell (Netlify):** https://gleeful-axolotl-9a8754.netlify.app/
-- **Public Shopify Storefront:** https://maison-gabrielle-pdsbc5dq.myshopify.com/
-- **Shopify Admin (Products):** https://admin.shopify.com/store/maison-gabrielle-pdsbc5dq/products
+- **Public Shopify Storefront:** https://45hmfp-rc.myshopify.com/
+- **Shopify Admin (Products):** https://admin.shopify.com/store/45hmfp-rc/products
+- **Shopify Headless Channel:** https://admin.shopify.com/store/45hmfp-rc/headless/458555
 
 ## Store Ownership & Accounts
 - **Current Account:** `mthembuavuyile@gmail.com` (store was under and is still under this account)

@@ -2,17 +2,67 @@ import { SITE_CONFIG } from '../config/site.js';
 import { getLocale, subscribeLocale } from '../config/i18n.js';
 import { getConciergeContent } from '../data/concierge.js';
 
+function isMenuIntent(normalized, content) {
+  return content.menuKeywords.some(
+    (kw) => normalized === kw || (kw.length > 2 && normalized.startsWith(`${kw} `))
+  );
+}
+
+function resolveById(id, content) {
+  if (id === 'menu') {
+    return {
+      reply: content.menuMessage,
+      action: null,
+      chips: content.quickReplies
+    };
+  }
+
+  const entry = content.responses.find((item) => item.id === id);
+  if (!entry) return null;
+
+  return {
+    reply: entry.reply,
+    action: entry.action || null,
+    chips: entry.followUps || [{ id: 'menu', label: content.mainMenuLabel, style: 'ghost' }]
+  };
+}
+
 function resolveConciergeReply(text, content) {
-  const normalized = text.toLowerCase();
+  const normalized = text.trim().toLowerCase().replace(/[!?.,]+$/g, '');
+
+  // Quiet numeric shortcut (1-5) for anyone who types a number
+  if (/^[1-5]$/.test(normalized)) {
+    const pick = content.quickReplies[Number(normalized) - 1];
+    if (pick) {
+      return resolveById(pick.id, content);
+    }
+  }
+
+  // Greetings, menu, back, help, reset -> always return to options instead of dead-ending
+  if (isMenuIntent(normalized, content)) {
+    return resolveById('menu', content);
+  }
+
+  // Exact match against any topic label
+  const exactLabel = content.responses.find(
+    (entry) => entry.label.toLowerCase() === normalized
+  );
+  if (exactLabel) {
+    return resolveById(exactLabel.id, content);
+  }
+
+  // Keyword match
   const match = content.responses.find((entry) =>
     entry.keywords.some((kw) => normalized.includes(kw))
   );
   if (match) {
-    return { reply: match.reply, action: match.action };
+    return resolveById(match.id, content);
   }
+
   return {
     reply: content.fallbackReply,
-    action: content.fallbackAction
+    action: content.fallbackAction,
+    chips: content.fallbackFollowUps || content.quickReplies
   };
 }
 
@@ -22,7 +72,8 @@ function formatTime() {
 
 /**
  * Initializes the Private Concierge launcher and floating chat widget
- * with integrated Chat / WhatsApp channel switcher.
+ * with integrated Chat / WhatsApp channel switcher, tap-to-send menu chips,
+ * contextual follow-ups, and a header reset control.
  */
 export function initConciergeWidget({ onOpenEnquiry }) {
   const launcher = document.getElementById('concierge-launcher');
@@ -46,6 +97,36 @@ export function initConciergeWidget({ onOpenEnquiry }) {
 
   function getContent() {
     return getConciergeContent(getLocale());
+  }
+
+  function ensureResetButton() {
+    const header = widget.querySelector('.concierge-header');
+    if (!header || !closeBtn) return null;
+
+    let resetBtn = widget.querySelector('#concierge-reset-btn');
+    if (!resetBtn) {
+      let actions = header.querySelector('.concierge-header-actions');
+      if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'concierge-header-actions';
+        closeBtn.parentNode?.insertBefore(actions, closeBtn);
+        actions.appendChild(closeBtn);
+      }
+
+      resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.id = 'concierge-reset-btn';
+      resetBtn.className = 'concierge-reset';
+      resetBtn.innerHTML =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+      actions.insertBefore(resetBtn, closeBtn);
+      resetBtn.addEventListener('click', resetChat);
+    }
+
+    const label = getContent().resetLabel;
+    resetBtn.setAttribute('aria-label', label);
+    resetBtn.setAttribute('title', label);
+    return resetBtn;
   }
 
   function isOpen() {
@@ -81,11 +162,18 @@ export function initConciergeWidget({ onOpenEnquiry }) {
       actionBtn.textContent = action.label;
       actionBtn.addEventListener('click', () => {
         if (action.type === 'scroll') {
+          const targetEl = document.querySelector(action.target);
           close();
-          document.querySelector(action.target)?.scrollIntoView({ behavior: 'smooth' });
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          } else if (action.fallbackHref) {
+            window.location.href = action.fallbackHref;
+          }
         } else if (action.type === 'enquiry') {
           close();
           onOpenEnquiry?.(action.subject || SITE_CONFIG.defaultEnquirySubject);
+        } else if (action.type === 'whatsapp') {
+          switchTab('whatsapp');
         }
       });
       row.appendChild(actionBtn);
@@ -108,15 +196,21 @@ export function initConciergeWidget({ onOpenEnquiry }) {
     return typing;
   }
 
-  function renderQuickReplies() {
+  function renderChips(chips) {
     if (!quickRepliesEl) return;
-    const content = getContent();
-    quickRepliesEl.innerHTML = content.quickReplies
-      .map(
-        (prompt) =>
-          `<button type="button" class="concierge-chip" data-quick-reply="${prompt}">${prompt}</button>`
-      )
-      .join('');
+    const list = Array.isArray(chips) && chips.length ? chips : getContent().quickReplies;
+    quickRepliesEl.innerHTML = '';
+    list.forEach((chip) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = chip.style === 'ghost' ? 'concierge-chip concierge-chip--ghost' : 'concierge-chip';
+      btn.dataset.chipId = chip.id || '';
+      btn.dataset.chipLabel = chip.label;
+      btn.textContent = chip.label;
+      quickRepliesEl.appendChild(btn);
+    });
+    quickRepliesEl.hidden = false;
+    scrollToBottom();
   }
 
   function syncWhatsAppLink() {
@@ -128,21 +222,41 @@ export function initConciergeWidget({ onOpenEnquiry }) {
     }
   }
 
-  function handleUserMessage(rawText) {
-    const text = rawText.trim();
-    if (!text) return;
-
-    if (quickRepliesEl) quickRepliesEl.hidden = true;
-    appendMessage('user', text);
-
+  function respondWith(result) {
     clearTimeout(replyTimer);
+    if (quickRepliesEl) quickRepliesEl.hidden = true;
     const typingNode = showTyping();
 
     replyTimer = setTimeout(() => {
       typingNode?.remove();
-      const { reply, action } = resolveConciergeReply(text, getContent());
-      appendMessage('bot', reply, action);
-    }, 520);
+      appendMessage('bot', result.reply, result.action);
+      renderChips(result.chips);
+    }, 380);
+  }
+
+  function handleUserMessage(rawText, chipId = '') {
+    const text = rawText.trim();
+    if (!text) return;
+
+    if (chipId === 'whatsapp') {
+      switchTab('whatsapp');
+      return;
+    }
+
+    appendMessage('user', text);
+
+    const content = getContent();
+    const resolved = chipId ? resolveById(chipId, content) : resolveConciergeReply(text, content);
+    respondWith(resolved || resolveConciergeReply(text, content));
+  }
+
+  function resetChat() {
+    clearTimeout(replyTimer);
+    const content = getContent();
+    if (messagesEl) messagesEl.innerHTML = '';
+    appendMessage('bot', content.welcomeMessage);
+    renderChips(content.quickReplies);
+    switchTab('chat');
   }
 
   function switchTab(tabName) {
@@ -162,10 +276,10 @@ export function initConciergeWidget({ onOpenEnquiry }) {
   }
 
   function open() {
+    ensureResetButton();
     if (!initialized) {
-      appendMessage('bot', getContent().welcomeMessage);
-      renderQuickReplies();
       syncWhatsAppLink();
+      resetChat();
       initialized = true;
     }
 
@@ -185,13 +299,14 @@ export function initConciergeWidget({ onOpenEnquiry }) {
     launcher.focus();
   }
 
+  ensureResetButton();
   launcher.addEventListener('click', open);
   closeBtn?.addEventListener('click', close);
 
   quickRepliesEl?.addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-quick-reply]');
+    const chip = e.target.closest('[data-chip-label]');
     if (!chip) return;
-    handleUserMessage(chip.dataset.quickReply);
+    handleUserMessage(chip.dataset.chipLabel, chip.dataset.chipId);
   });
 
   form?.addEventListener('submit', (e) => {
@@ -207,12 +322,10 @@ export function initConciergeWidget({ onOpenEnquiry }) {
   });
 
   subscribeLocale(() => {
+    ensureResetButton();
     syncWhatsAppLink();
     if (initialized) {
-      if (messagesEl) messagesEl.innerHTML = '';
-      if (quickRepliesEl) quickRepliesEl.hidden = false;
-      appendMessage('bot', getContent().welcomeMessage);
-      renderQuickReplies();
+      resetChat();
     }
   });
 

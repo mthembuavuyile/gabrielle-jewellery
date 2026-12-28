@@ -547,6 +547,34 @@
   border-color: var(--ink-primary);
 }
 
+.mobile-nav-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0 8px;
+}
+
+.mobile-nav-social-link {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-primary);
+  margin-inline-start: -8px;
+  transition: color var(--transition);
+}
+
+.mobile-nav-social-link + .mobile-nav-social-link {
+  margin-inline-start: 0;
+}
+
+.mobile-nav-social-link:hover,
+.mobile-nav-social-link:focus-visible {
+  color: var(--accent-bronze);
+  outline: none;
+}
+
 .mobile-nav-footer {
   padding: 16px 22px 22px;
   border-top: 1px solid #EFECE8;

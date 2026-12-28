@@ -354,6 +354,15 @@
   }
 
   .hero-actions,
+  .contact-details {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .contact-details span[aria-hidden="true"] {
+    display: none;
+  }
+
   .contact-actions {
     display: flex;
     flex-direction: column;

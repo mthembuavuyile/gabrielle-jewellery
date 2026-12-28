@@ -3,6 +3,10 @@
    ========================================================================== */
 
 @media (max-width: 860px) {
+  [data-site-header] {
+    min-height: 72px;
+  }
+
   .mobile-menu-trigger {
     display: inline-flex;
   }
@@ -122,6 +126,10 @@
 }
 
 @media (max-width: 640px) {
+  [data-site-header] {
+    min-height: 58px;
+  }
+
   .brand-bar {
     padding: 12px 54px 10px;
   }
@@ -429,6 +437,10 @@
 }
 
 @media (max-width: 400px) {
+  [data-site-header] {
+    min-height: 54px;
+  }
+
   .brand-bar {
     padding: 11px 48px 9px;
   }
